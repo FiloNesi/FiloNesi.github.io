@@ -780,13 +780,71 @@ const LESSONS=[
   {t:'summary',lead:'Ya sabes cazar el ad hominem, también cuando llega disfrazado, y distinguirlo de una duda legítima sobre un testigo o un experto.',
     rule:'Separa el mensaje del mensajero: la verdad de una idea no depende de quién la diga. Ataca el argumento, no a la persona… salvo cuando su credibilidad es justo lo que está en juego.',
     biblio:'Douglas Walton, Ad Hominem Arguments (University of Alabama Press, 1998). Anthony Weston, Las claves de la argumentación (Ariel).'}
+]},
+{ title:'Todos lo hacen', sub:'Apelación a la mayoría (ad populum)', steps:[
+  {t:'intro',title:'Todos lo hacen',text:'Que algo arrase no significa que sea verdad ni que sea bueno. Hoy aprendes a separar lo popular de lo cierto.',cast:['lia','pili','carmen','vega','iker']},
+  {t:'mcq',q:'Predice: ¿qué noticias se compartían más?',quote:'Un equipo del MIT siguió unas 126 000 noticias compartidas en Twitter (hoy X) entre 2006 y 2017. Seis organizaciones de verificación comprobaron cuáles eran ciertas.',opts:[
+    'Las verdaderas.',
+    'Las falsas.',
+    'Más o menos igual.'],correct:1,
+    exp:'Las falsas. Tenían un 70 % más de probabilidades de que alguien las volviera a compartir, y las verdaderas tardaban unas seis veces más en llegar a 1500 personas. Que algo corra mucho no dice que sea verdad.',sol:'Las falsas: un 70 % más de probabilidades de volver a compartirse.'},
+  {t:'theory',title:'La verdad no se vota',text:'La apelación a la mayoría da algo por cierto, bueno o correcto solo porque mucha gente lo cree o lo hace. En latín se llama ad populum («al pueblo»).',
+    foot:'Cuántos lo apoyan no es una prueba: es un recuento de votos.'},
+  {t:'mcq',q:'«Millones de personas lo compran, así que será bueno». ¿Dónde está el fallo?',opts:[
+    'Da solo dos opciones cuando hay más.',
+    'Confunde popular con bueno.',
+    'Ataca a quienes no lo compran.'],correct:1,
+    exp:'Que se venda mucho dice que es popular, no que sea bueno: puede ser barato, estar de moda o tener mucha publicidad. Las otras dos opciones describen el falso dilema y el ad hominem.',sol:'Confunde popular con bueno.'},
+  {t:'theory',title:'Por qué muchos pueden equivocarse a la vez',text:'Muchas creencias mayoritarias resultaron falsas. La cantidad no basta:',ordered:true,items:[
+    {k:'La historia',v:'Durante siglos casi todos creyeron que el Sol giraba alrededor de la Tierra… y se equivocaban.'},
+    {k:'Las modas',v:'Una moda puede arrastrar a millones sin que nadie compruebe nada.'},
+    {k:'La comodidad',v:'Solemos copiar a los demás porque es cómodo, no porque lo hayamos analizado.'}]},
+  {t:'mcq',row:true,q:'«Si tanta gente lo cree, algo de verdad tendrá». ¿Es un buen razonamiento?',opts:['Sí','No'],correct:1,
+    exp:'Que mucha gente lo crea no añade ninguna prueba. Casi todo el mundo creyó durante siglos que el Sol giraba alrededor de la Tierra, y no tenía «algo de verdad».',sol:'No: que mucha gente lo crea no es una prueba.'},
+  {t:'match',q:'Repaso de trampas: empareja cada frase con la suya.',hint:'Toca una frase y luego su trampa.',heads:['Frase','Trampa'],left:[
+    '«Lo usa todo el mundo, así que funciona».',
+    '«No le hagas caso, que es un pesado».',
+    '«O estás con nosotros o contra nosotros».',
+    '«¿Menos deberes? O sea, que no quieres estudiar».'],right:[
+    'Apelación a la mayoría',
+    'Falso dilema',
+    'Ad hominem',
+    'Hombre de paja'],pairs:[0,2,1,3],
+    exp:'Cada trampa tiene su firma: contar cabezas (mayoría), atacar a la persona (ad hominem), reducirlo todo a dos opciones (falso dilema) o deformar lo que dijo el otro (hombre de paja).',sol:'Todo el mundo: mayoría. Pesado: ad hominem. Con nosotros o contra: falso dilema. Menos deberes: hombre de paja.'},
+  {t:'mcq',q:'¿En cuál de estos casos el número sí decide algo de forma legítima?',opts:[
+    'Para saber si un medicamento cura: basta con que mucha gente lo tome.',
+    'Para saber qué significa una palabra: cómo la usa la mayoría.',
+    'Para saber si la Tierra es plana: lo que crea la mayoría.'],correct:1,
+    exp:'En cuestiones de convención (el idioma, las normas de cortesía, por qué lado se conduce), el acuerdo de la mayoría sí es lo que decide. En cuestiones de hechos (si un fármaco cura, la forma de la Tierra), los votos no cambian la realidad.',sol:'El significado de una palabra: es una convención.'},
+  {t:'theory',title:'El truco: «¿y en qué se basan?»',text:'Cuando oigas «todo el mundo lo hace» o «lo piensa todo el mundo», pregunta: «¿Y en qué se basan?».',
+    foot:'Si la única razón es que son muchos, no te han dado ninguna razón.'},
+  {t:'fill',pre:'Que algo sea muy popular solo demuestra que',post:': para saber si es cierto, hacen falta razones.',opts:['tiene que ser verdad','lo apoya mucha gente','es lo mejor que hay'],correct:1,
+    exp:'La popularidad mide cuánta gente apoya algo, nada más. Para saber si es verdad o si es bueno hay que mirar las razones y las pruebas.',sol:'Lo apoya mucha gente.'},
+  {t:'chatPick',q:'¿Qué mensaje se apoya en la mayoría en vez de en razones?',title:'Familia',members:['lia','pili','carmen'],msgs:[
+    {who:'lia',text:'Un estudio con 500 pacientes dice que este jarabe baja la fiebre.'},
+    {who:'pili',text:'Pues lo toma todo mi grupo de pilates, así que seguro que es el mejor.'},
+    {who:'carmen',text:'¿Y lo compararon con un placebo, un jarabe igual pero sin medicina? Si no, no me convence.'},
+    {who:'lia',text:'Sí, y los que tomaron el jarabe de verdad mejoraron bastante más.'}],correct:1,
+    exp:'Lía se apoya en un estudio y la abuela pregunta por el método, que es lo que importa. Tía Pili solo cuenta cuántas personas lo toman: eso dice que es popular en su grupo, no que funcione.',sol:'El mensaje de Tía Pili (lo toma todo su grupo de pilates).'},
+  {t:'build',q:'Tu amiga: «Es la serie más vista del mes, así que es la mejor». Monta una respuesta con cabeza.',hint:'Toca las fichas para colocarlas. Sobran dos.',
+    slots:['a','b'],labels:['Separa','Pide razones'],chips:[
+    {x:'Que la vea mucha gente la hace popular, no buena.',r:'a'},
+    {x:'Tú es que tienes un gusto horrible.',r:'x'},
+    {x:'¿Qué tiene la serie en sí que te guste?',r:'b'},
+    {x:'Si la ve todo el mundo, será verdad.',r:'x'}],
+    exp:'Primero separas «popular» de «buena» y luego pides razones sobre la serie misma. «Tienes un gusto horrible» es un ad hominem, y «si la ve todo el mundo, será verdad» repite la misma trampa.',sol:'Que la vea mucha gente la hace popular, no buena. → ¿Qué tiene la serie en sí que te guste?'},
+  {t:'versus',q:'Los dos se apoyan en que mucha gente coincide. ¿Quién da una razón de verdad?',a:{who:'vega',text:'Los climatólogos, tras décadas de datos, coinciden: el planeta se calienta.'},b:{who:'iker',text:'Si medio insti va a la huelga, por algo será.'},correct:'a',
+    exp:'El acuerdo de los expertos sí cuenta, porque detrás hay décadas de datos y comprobaciones. «Por algo será» solo cuenta cabezas: no dice cuál es ese algo.',sol:'Vega: el acuerdo de expertos se basa en datos.'},
+  {t:'summary',lead:'Ya distingues lo popular de lo cierto, y sabes cuándo el número sí decide: en las convenciones, no en los hechos.',
+    rule:'Que muchos lo crean o lo hagan no lo hace verdad: la realidad no se vota. Pregunta siempre en qué se basan, no cuántos son.',
+    biblio:'S. Vosoughi, D. Roy y S. Aral, «The spread of true and false news online», Science (2018). Douglas Walton, Appeal to Popular Opinion (Penn State University Press, 1999). Anthony Weston, Las claves de la argumentación (Ariel, 1994).'}
 ]}
 
 ];
 const GROUPS=[
   {name:'Fundamentos',sub:'Qué es un argumento y cómo se juzga',col:'--c2',ids:[0,1,2,4,6]},
   {name:'Sesgos',sub:'Las trampas de tu propia cabeza',col:'--c3',ids:[3]},
-  {name:'Falacias',sub:'Argumentos que parecen buenos y no lo son',col:'--c4',ids:[5,7,8]}];
+  {name:'Falacias',sub:'Argumentos que parecen buenos y no lo son',col:'--c4',ids:[5,7,8,9]}];
 function groupOf(n){const g=GROUPS.find(g=>g.ids.includes(n));return g?g.name:''}
 
 /* ---------- Utilidades ---------- */
