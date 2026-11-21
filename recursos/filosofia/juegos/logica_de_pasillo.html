@@ -214,6 +214,16 @@ mark{background:linear-gradient(transparent 52%, var(--mark) 52%);color:inherit;
 .lesson.done .st{color:var(--ok)}
 .credit{color:var(--muted);font-size:13px;margin:8px 0 0}
 
+.post{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 18px;display:flex;flex-direction:column;gap:6px}
+.post-h{display:flex;align-items:center;gap:10px}
+.post-av{width:32px;height:32px;border-radius:50%;background:var(--c5);color:#fff;display:grid;place-items:center;font-weight:700}
+.post p{margin:0}.post small{color:var(--muted)}
+.clues{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.clue{background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.clue p{margin:0;font-size:15px}.clue .opt{padding:8px 12px;font-size:15px;align-self:flex-start}
+.clue .opt:disabled{opacity:.45;pointer-events:none}
+.clue.key{border-color:var(--mark)}
+@media (max-width:520px){.clues{grid-template-columns:1fr}}
 /* Pie */
 footer{position:sticky;bottom:0;background:var(--paper);padding-block:10px calc(16px + env(safe-area-inset-bottom,0px));z-index:5}
 #fb{border-radius:18px;padding:12px 16px;margin-bottom:10px}
@@ -838,13 +848,79 @@ const LESSONS=[
   {t:'summary',lead:'Ya distingues lo popular de lo cierto, y sabes cuándo el número sí decide: en las convenciones, no en los hechos.',
     rule:'Que muchos lo crean o lo hagan no lo hace verdad: la realidad no se vota. Pregunta siempre en qué se basan, no cuántos son.',
     biblio:'S. Vosoughi, D. Roy y S. Aral, «The spread of true and false news online», Science (2018). Douglas Walton, Appeal to Popular Opinion (Penn State University Press, 1999). Anthony Weston, Las claves de la argumentación (Ariel, 1994).'}
+]},
+{ title:'Apelación a la autoridad', sub:'Un nombre no es una prueba', steps:[
+  {t:'intro',title:'Apelación a la autoridad',text:'Fiarse de quien sabe es razonable; fiarse de cualquiera con fama, no. Hoy aprendes a distinguir una cosa de la otra.',cast:['pili','papa','lia','carmen','iker']},
+  {t:'chat',title:'Familia',members:['pili','papa','lia','carmen'],msgs:[
+    {who:'pili',text:'¡Mirad! El actor de la serie del hospital anuncia unas pastillas para dormir. Dice que son las mejores.'},
+    {who:'papa',text:'Bueno, si sale con bata blanca, algo sabrá.'},
+    {who:'lia',text:'Tía, en la serie hace de médico. ¿Quién más dice que funcionan?'},
+    {who:'carmen',text:'Y el que hace de policía tampoco te puede poner una multa, Pili.'}],
+    note:'Aquí huele a algo raro. ¿Lo notas?'},
+  {t:'theory',title:'Un nombre no es una prueba',text:'La apelación a la autoridad trata «lo dijo alguien importante» como si fuera una demostración. Falla si esa persona no es experta en el tema, si los expertos discrepan entre sí o si solo aporta su prestigio, sin razones.',
+    foot:'Fiarse de quien sabe de verdad no es una falacia: lo tramposo es que el nombre sustituya a las razones.'},
+  {t:'mcq',q:'«Este suplemento funciona: lo recomienda un actor muy famoso». ¿Dónde está el fallo?',opts:[
+    'Trata la fama del actor como si fuera una prueba.',
+    'En ningún sitio: si es famoso, sabrá de lo que habla.',
+    'Lo cree porque lo usa mucha gente.'],correct:0,
+    exp:'Ser famoso no te hace experto en suplementos. Y nadie ha dicho que lo use mucha gente: eso sería la apelación a la mayoría, que ya conoces.',sol:'Trata la fama del actor como si fuera una prueba.'},
+  {t:'theory',title:'Tres preguntas para pesar a una autoridad',text:'La autoridad orienta, pero no demuestra. Tu filtro:',ordered:true,items:[
+    {k:'¿Es experto EN ESTO?',v:'Un gran físico no es una autoridad en nutrición.'},
+    {k:'¿Aporta razones o solo su nombre?',v:'Un buen experto explica el porqué.'},
+    {k:'¿Qué dicen los demás expertos?',v:'Si discrepan, una sola voz no zanja la cuestión.'}]},
+  {t:'mcq',row:true,q:'«Una arquitecta con premios internacionales dice que esta dieta adelgaza, así que es verdad». ¿Es un buen argumento?',opts:['Sí','No'],correct:1,
+    exp:'Sus premios son de arquitectura, no de nutrición. Falla la primera pregunta del filtro: ¿es experta EN ESTO?',sol:'No: es experta, pero no en dietas.'},
+  {t:'match',q:'Empareja cada frase con lo que falla en ella.',hint:'Toca una frase y luego su fallo.',heads:['Frase','Qué falla'],left:[
+    '«Lo anuncia una cantante con millones de seguidores, será bueno».',
+    '«Lo dice un campeón de ajedrez… sobre dietas».',
+    '«Es un gran médico: hay que creerle sin más».'],right:[
+    'Da su nombre, no sus razones',
+    'Experto, pero no en ESTO',
+    'Ser famoso no es ser experto'],pairs:[2,1,0],
+    exp:'La cantante tiene fama, no conocimientos sobre el producto. El campeón de ajedrez es experto, pero en otra cosa. Y del gran médico no se discute que sepa, sino que te pidan creerle sin que explique nada.',sol:'Cantante: ser famoso no es ser experto. Ajedrez: experto, pero no en esto. Médico: da su nombre, no sus razones.'},
+  {t:'mcq',q:'¿En cuál sí tiene sentido apoyarse en el experto?',opts:[
+    'Un foro anónimo asegura que no hace falta ir nunca al dentista.',
+    'Un cantante famoso te dice qué empaste necesitas.',
+    'Tu dentista te revisa y te explica por qué necesitas un empaste.'],correct:2,
+    exp:'Tu dentista es experta en eso, te ha examinado y te da razones: pasa las tres preguntas. El foro anónimo no tiene ninguna autoridad comprobable, y el cantante es famoso, pero no dentista.',sol:'Tu dentista, que te revisa y te explica el porqué.'},
+  {t:'theory',title:'El truco: «¿experto en qué?»',text:'Cuando alguien apele a un experto, pregúntate «¿experto en qué?» y «¿por qué lo dice?».',
+    foot:'Si solo te dan un nombre y ninguna razón, desconfía.'},
+  {t:'probe',q:'Te sale este vídeo. Antes de creértelo, investiga: tienes 2 lupas.',
+    post:{who:'@doctor.vital',text:'Soy doctor y os lo digo claro: un vaso de agua con limón en ayunas limpia el hígado. ¡Compartidlo!',meta:'Vídeo · 3,4 M de visualizaciones'},
+    lupas:2,clues:[
+      {k:'¿Doctor en qué?',v:'Su perfil dice: «Doctor en Economía». No ha estudiado Medicina.',key:true},
+      {k:'¿Qué dicen los especialistas?',v:'Los médicos del hígado explican que el hígado se limpia solo y que ninguna bebida lo «desintoxica».',key:true},
+      {k:'Los comentarios',v:'Miles de «¡gracias, doctor!» y «¡yo ya lo hago!». Nadie enlaza un estudio.'}],
+    ask:'¿Cuánto vale aquí su «soy doctor»?',opts:[
+      'Bastante: lo han visto millones de personas.',
+      'Mucho: un doctor siempre sabe de salud.',
+      'Casi nada: es doctor, pero no en esto.'],correct:2,
+    exp:'Las dos pistas que deciden son su título (Economía, no Medicina) y lo que dicen los especialistas. Los comentarios solo cuentan cabezas: eso es apelar a la mayoría, no una prueba.',sol:'Casi nada: es doctor, pero no en esto.'},
+  {t:'cards',q:'¿Uso razonable de la autoridad o apelación tramposa?',labels:['Uso razonable','Trampa'],items:[
+    {x:'«Un gran novelista dice que este coche es el mejor».',a:1},
+    {x:'«Lo recomienda una actriz, será sano».',a:1},
+    {x:'Una cardióloga te explica, con datos, por qué bajar la sal.',a:0},
+    {x:'Tu mecánica, tras mirar el motor, te dice qué falla.',a:0},
+    {x:'El consenso de los climatólogos sobre el calentamiento global.',a:0},
+    {x:'Un médico de la tele jura que una infusión cura el cáncer, sin un solo estudio.',a:1}],
+    exp:'Es razonable fiarse de quien es experto en ese tema y da razones: la cardióloga, la mecánica, el consenso de los climatólogos. Es tramposo cuando la autoridad es de otro campo (novelista, actriz) o cuando no hay ninguna prueba detrás, aunque sea médico.',sol:'Razonable: cardióloga, mecánica y climatólogos. Trampa: novelista, actriz y médico de la tele.'},
+  {t:'chatPick',q:'¿Qué mensaje usa la fama como si fuera una prueba?',title:'Pandilla',members:['iker','vega','nora'],msgs:[
+    {who:'iker',text:'Esta crema la usa el mejor futbolista del mundo. Por algo será.'},
+    {who:'vega',text:'El envase dice que hidrata la piel durante doce horas.'},
+    {who:'nora',text:'Lo he mirado: lo dice un estudio independiente con 300 voluntarios.'}],correct:0,
+    exp:'Que un futbolista la use no dice nada sobre si la crema funciona: es experto en fútbol, no en piel. Nora, en cambio, busca un estudio independiente, que es una razón de verdad.',sol:'El mensaje de Iker (el mejor futbolista del mundo).'},
+  {t:'versus',q:'Los dos citan a una autoridad. ¿Quién se apoya en ella con razón?',a:{who:'vega',text:'Linus Pauling, que ganó dos premios Nobel, decía que tomar mucha vitamina C evita los resfriados. Con eso me basta.'},b:{who:'samu',text:'Mi médica me ha explicado que los ensayos con miles de personas no ven que la vitamina C evite los resfriados.'},correct:'b',
+    exp:'Pauling fue un químico brillante, pero sus Nobel no eran de medicina y los estudios posteriores no le dieron la razón. La médica de Samu es experta en el tema y se apoya en ensayos con miles de personas.',sol:'Samu: su médica da razones y datos.'},
+  {t:'summary',lead:'Ya sabes distinguir cuándo fiarte de un experto y cuándo te están colando un nombre en lugar de una razón.',
+    rule:'La autoridad orienta, pero no demuestra. Pregunta siempre: ¿es experto EN ESTO y aporta razones, o solo su nombre?',
+    biblio:'Douglas Walton, Appeal to Expert Opinion (Penn State University Press, 1997). H. Hemilä y E. Chalker, «Vitamin C for preventing and treating the common cold», Cochrane Database of Systematic Reviews (2013). Carl Sagan, El mundo y sus demonios (Planeta, 1997).'}
 ]}
 
 ];
 const GROUPS=[
   {name:'Fundamentos',sub:'Qué es un argumento y cómo se juzga',col:'--c2',ids:[0,1,2,4,6]},
   {name:'Sesgos',sub:'Las trampas de tu propia cabeza',col:'--c3',ids:[3]},
-  {name:'Falacias',sub:'Argumentos que parecen buenos y no lo son',col:'--c4',ids:[5,7,8,9]}];
+  {name:'Falacias',sub:'Argumentos que parecen buenos y no lo son',col:'--c4',ids:[5,7,8,9,10]}];
 function groupOf(n){const g=GROUPS.find(g=>g.ids.includes(n));return g?g.name:''}
 
 /* ---------- Utilidades ---------- */
@@ -990,6 +1066,18 @@ const R={
     const mk=o=>{const b=btn('opt');whoColor(b,o.who);const d=el('div');d.append(el('span','who',CH[o.who].n),el('span','',o.text));b.append(av(o.who),d);return b};
     const a=mk(s.a),b=mk(s.b);wrap.append(a,el('span','vs-badge','vs'),b);main.append(wrap);
     return single([a,b],s.correct==='a'?0:1);
+  },
+  probe(s){
+    head(s);
+    const post=el('div','post'),ph=el('div','post-h');ph.append(el('span','post-av',s.post.who.replace('@','')[0].toUpperCase()),el('b','',s.post.who));
+    post.append(ph,el('p','',s.post.text),el('small','',s.post.meta));main.append(post);
+    let left=s.lupas;const cnt=el('p','col-h');const upd=()=>{cnt.textContent=left>0?'Te quedan '+left+' lupa'+(left>1?'s':''):'Sin lupas: decide con lo que has visto'};upd();
+    const grid=el('div','clues');
+    const boxes=s.clues.map(c=>{const b=el('div','clue');b.append(el('b','',c.k));const o=btn('opt interactive','🔍 Abrir');o.onclick=()=>{if(left<=0)return;left--;o.replaceWith(el('p','',c.v));b.classList.add('open');upd();if(left<=0)boxes.forEach(x=>{const r=x.querySelector('button');if(r)r.disabled=true})};b.append(o);grid.append(b);return b});
+    main.append(cnt,grid,el('h2','q',s.ask));
+    const box=el('div','opts');const bs=s.opts.map(o=>{const b=btn('opt',o);box.append(b);return b});main.append(box);
+    const sg=single(bs,s.correct);
+    return{ready:sg.ready,check(){s.clues.forEach((c,i)=>{const b=boxes[i];if(!b.classList.contains('open')){const r=b.querySelector('button');if(r)r.remove();b.append(el('p','',c.v));b.classList.add('open')}if(c.key)b.classList.add('key')});return sg.check()}};
   },
   mcq(s){
     head(s);const box=el('div','opts'+(s.row?' two':''));const bs=s.opts.map(o=>{const b=btn('opt',o);box.append(b);return b});main.append(box);
