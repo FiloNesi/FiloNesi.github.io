@@ -224,6 +224,11 @@ mark{background:linear-gradient(transparent 52%, var(--mark) 52%);color:inherit;
 .clue .opt:disabled{opacity:.45;pointer-events:none}
 .clue.key{border-color:var(--mark)}
 @media (max-width:520px){.clues{grid-template-columns:1fr}}
+.conf{display:flex;flex-direction:column;gap:8px}
+.conf-h{display:flex;justify-content:space-between;font-weight:700;font-size:15px}.conf-h b{color:var(--c1)}
+.conf-r{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-items:end}
+.conf-r .opt{padding:0;box-shadow:none}.conf-r .opt:nth-child(1){height:30px}.conf-r .opt:nth-child(2){height:34px}.conf-r .opt:nth-child(3){height:38px}.conf-r .opt:nth-child(4){height:42px}.conf-r .opt:nth-child(5){height:46px}.conf-r .opt:nth-child(6){height:50px}
+.rev.exam h2{margin:0}.rev.exam.pass{border-color:var(--ok);background:var(--ok-bg)}
 /* Pie */
 footer{position:sticky;bottom:0;background:var(--paper);padding-block:10px calc(16px + env(safe-area-inset-bottom,0px));z-index:5}
 #fb{border-radius:18px;padding:12px 16px;margin-bottom:10px}
@@ -914,13 +919,61 @@ const LESSONS=[
   {t:'summary',lead:'Ya sabes distinguir cuándo fiarte de un experto y cuándo te están colando un nombre en lugar de una razón.',
     rule:'La autoridad orienta, pero no demuestra. Pregunta siempre: ¿es experto EN ESTO y aporta razones, o solo su nombre?',
     biblio:'Douglas Walton, Appeal to Expert Opinion (Penn State University Press, 1997). H. Hemilä y E. Chalker, «Vitamin C for preventing and treating the common cold», Cochrane Database of Systematic Reviews (2013). Carl Sagan, El mundo y sus demonios (Planeta, 1997).'}
+]},
+{ title:'Examen de Falacias', sub:'Las cinco trampas, todo mezclado', steps:[
+  {t:'intro',title:'Examen de Falacias',text:'Lo que has aprendido en el bloque, todo mezclado: hombre de paja, falso dilema, ad hominem, apelación a la mayoría y apelación a la autoridad. Son 12 preguntas y apruebas si aciertas 9 a la primera.',cast:['vega','iker','nora','lia','papa','pili']},
+  {t:'mcq',q:'Vega propone que el autobús del insti salga diez minutos más tarde, porque muchos llegan corriendo a la parada. Iker responde: «Claro, lo pide porque a ella le toca la primera parada y quiere dormir más». ¿Qué hace Iker?',opts:[
+    'Ataca sus motivos en vez de su razón.',
+    'Rebate la propuesta con un argumento.',
+    'Le reprocha hacer lo mismo que ella critica.'],correct:0,
+    exp:'Es un ad hominem del tipo «sospecha de intenciones». Aunque fuera verdad que a Vega le conviene, eso no dice nada sobre si muchos llegan corriendo a la parada. No es un «tú también»: Iker no le echa en cara que haga lo que critica.',sol:'Ataca sus motivos en vez de su razón (ad hominem).'},
+  {t:'versus',q:'Lía propone que, después de comer, cada uno lave su propio plato. ¿Quién le monta un hombre de paja, y no solo se burla?',a:{who:'pili',text:'¿Cada uno su plato? Jajaja, qué cosas se te ocurren.'},b:{who:'papa',text:'O sea, que quieres que cada uno cocine lo suyo y comamos por separado.'},correct:'b',
+    exp:'Tía Pili se ríe de la idea, pero no la cambia. Papá la deforma: de «cada uno lava su plato» pasa a «cada uno cocina y come por separado», y discute esa versión. Burlarse no es lo mismo que montar un hombre de paja.',sol:'Papá: cambia la propuesta por otra mucho más exagerada.'},
+  {t:'mcq',row:true,q:'«Si no te gusta el reguetón, es que no te gusta bailar» también es un falso dilema, aunque no use «o… o…».',opts:['Verdadero','Falso'],correct:0,
+    exp:'Es el «si no…, entonces…»: te deja solo dos casillas (te gusta el reguetón o no te gusta bailar) y esconde todas las demás, como bailar salsa, rock o lo que sea.',sol:'Verdadero: es un «si no…, entonces…».'},
+  {t:'mcq',conf:true,q:'Han abierto un restaurante nuevo en tu barrio. ¿Qué te dice más sobre si su cocina está limpia?',opts:[
+    'Que tenga miles de seguidores en redes sociales.',
+    'El informe de la última inspección de sanidad.',
+    'Que siempre esté lleno de gente.'],correct:1,
+    exp:'La inspección la hacen especialistas en eso y mira justo la cocina. Los seguidores y el local lleno solo dicen que el restaurante es popular: sería apelar a la mayoría.',sol:'El informe de la inspección de sanidad.'},
+  {t:'scale',n:7,ends:['Nada','Lo demuestra'],q:'¿Cuánto vale la opinión de ese pediatra como razón para creerlo?',quote:'En una entrevista en la radio, un pediatra con muchos años de experiencia dice que a los niños pequeños les conviene dormir la siesta. No da datos ni explica por qué.',ok:[3,4,5],
+    exp:'Algo vale: es experto justo en eso, así que su opinión orienta. Pero no da razones ni datos, y una sola voz no lo demuestra. Por eso, ni 1 ni 7: un valor intermedio, del 3 al 5.',sol:'Un valor intermedio: del 3 al 5 sobre 7.'},
+  {t:'mcq',row:true,q:'Nora propone que en el viaje de fin de curso haya una hora libre cada tarde. Iker le contesta, muy amable: «Te entiendo: quieres un viaje sin normas ni horarios». Aunque lo diga con educación, Iker le monta un hombre de paja.',opts:['Verdadero','Falso'],correct:0,
+    exp:'El tono no cambia nada. Nora pide una hora libre al día e Iker lo convierte en «sin normas ni horarios». Deformar la idea con buenas palabras sigue siendo un hombre de paja.',sol:'Verdadero: la educación no quita la deformación.'},
+  {t:'multi',q:'¿En cuáles es legítimo que decida lo que prefiere la mayoría?',opts:[
+    'Si una dieta de moda hace adelgazar.',
+    'Qué saludo usa el equipo antes de cada partido.',
+    'Qué día se hace la fiesta de fin de curso.',
+    'Si un remedio casero cura la gripe.'],correct:[1,2],
+    exp:'El saludo del equipo y el día de la fiesta son cuestiones de acuerdo: ahí votar es justo lo que toca. Si una dieta adelgaza o un remedio cura son hechos, y los hechos no se votan.',sol:'El saludo del equipo y el día de la fiesta.'},
+  {t:'scale',ends:['Nada','Muchísimo'],q:'¿Cuánto debería pesar el comentario del vecino para creer o no lo del agua?',quote:'Vega avisa en el grupo del barrio de que el agua de la fuente del parque sale turbia, y adjunta una foto. Un vecino contesta: «Esta es la que se pasa el día quejándose de todo».',ok:[1,2],
+    exp:'El vecino ataca a Vega, no a lo que dice: es un ad hominem. Que se queje mucho no hace que el agua salga limpia, y además hay una foto que se puede mirar. Su comentario no debería pesar casi nada.',sol:'Casi nada: 1 o 2 sobre 5.'},
+  {t:'versus',q:'Vega e Iker discuten si los precios de la comida bajarán este año. ¿Quién usa mejor la opinión de los expertos?',a:{who:'iker',text:'Un economista famosísimo dijo en la tele que bajarán. Si lo dice él, seguro que pasa.'},b:{who:'vega',text:'Los economistas no se ponen de acuerdo: unos dicen que bajarán y otros que subirán. Una sola voz no lo zanja.'},correct:'b',
+    exp:'Iker se queda con un solo nombre famoso. Vega aplica la tercera pregunta del filtro: ¿qué dicen los demás expertos? Si discrepan, una sola voz no decide la cuestión.',sol:'Vega: mira si los expertos están de acuerdo.'},
+  {t:'mcq',q:'Vega propone que la pista del recreo no sea solo para el fútbol, sino que se reparta con otros deportes. ¿Qué respuesta le lleva la contraria sin montarle un hombre de paja?',opts:[
+    '«Repartir la pista suena bien, pero es pequeña: no caben dos juegos a la vez».',
+    '«Tú lo que quieres es que nadie juegue a nada. Así no hay quien se divierta».',
+    '«O sea, que quieres prohibir el fútbol en el recreo. Pues a mí el fútbol me encanta».'],correct:0,
+    exp:'Se puede no estar de acuerdo sin deformar: la primera discute la propuesta real con una razón (el tamaño de la pista). Las otras dos la convierten en «que nadie juegue» o «prohibir el fútbol».',sol:'«Repartir la pista suena bien, pero es pequeña…»'},
+  {t:'versus',q:'En un vídeo, una mujer que se presenta como ingeniera asegura que el tobogán gigante del parque acuático no es seguro. ¿Quién duda de ella con un motivo que sí viene al caso?',a:{who:'papa',text:'No le hagas caso: ella misma se tira por ese tobogán cada verano.'},b:{who:'lia',text:'Dice que es ingeniera, pero no lo es: nunca ha estudiado nada parecido.'},correct:'b',
+    exp:'Lía señala algo que toca justo lo que pedía el vídeo: que la creyeras por ser ingeniera. Eso no prueba que el tobogán sea seguro, pero quita esa razón. Que ella se tire por él es un «tú también»: su incoherencia no dice nada del tobogán.',sol:'Lía: su falso título es justo lo que está en juego.'},
+  {t:'multi',q:'¿Cuáles de estas frases plantean un falso dilema?',opts:[
+    '«El examen o lo has entregado o no lo has entregado».',
+    '«Si no te sabes todas las capitales, no tienes ni idea de Geografía».',
+    '«O vienes a todas las salidas del grupo o es que no te caemos bien».',
+    '«¿Pides bajar la música? O sea, que no quieres que nadie se divierta».'],correct:[1,2],
+    exp:'Las capitales y las salidas esconden opciones intermedias: ir a unas salidas y a otras no, o saber mucha Geografía sin saberte todas las capitales. «Entregado o no» lo cubre todo: es un dilema real. Y lo de la música no te pone a elegir: deforma lo que pediste, es un hombre de paja.',sol:'Las capitales y las salidas del grupo.'},
+  {t:'summary',exam:12,pass:9,lead:'Has repasado las cinco trampas del bloque, mezcladas como aparecen en la vida real.',
+    rule:'Antes de aceptar un argumento, pregúntate: ¿responde a lo que se dijo de verdad?, ¿hay más opciones?, ¿habla de la idea o de la persona?, ¿cuenta razones o cabezas?, ¿el experto lo es en esto y da razones?',
+    biblio:'Douglas Walton, Informal Logic: A Pragmatic Approach (Cambridge University Press, 2008). Anthony Weston, Las claves de la argumentación (Ariel).'}
 ]}
+
 
 ];
 const GROUPS=[
   {name:'Fundamentos',sub:'Qué es un argumento y cómo se juzga',col:'--c2',ids:[0,1,2,4,6]},
   {name:'Sesgos',sub:'Las trampas de tu propia cabeza',col:'--c3',ids:[3]},
-  {name:'Falacias',sub:'Argumentos que parecen buenos y no lo son',col:'--c4',ids:[5,7,8,9,10]}];
+  {name:'Falacias',sub:'Argumentos que parecen buenos y no lo son',col:'--c4',ids:[5,7,8,9,10,11]}];
 function groupOf(n){const g=GROUPS.find(g=>g.ids.includes(n));return g?g.name:''}
 
 /* ---------- Utilidades ---------- */
@@ -1081,6 +1134,9 @@ const R={
   },
   mcq(s){
     head(s);const box=el('div','opts'+(s.row?' two':''));const bs=s.opts.map(o=>{const b=btn('opt',o);box.append(b);return b});main.append(box);
+    if(s.conf){const cw=el('div','conf');const ch=el('div','conf-h');const pv=el('b','','');ch.append(el('span','','¿Cuánta seguridad tienes?'),pv);const cr=el('div','conf-r');
+      [0,20,40,60,80,100].forEach(p=>{const c=btn('opt interactive','');c.title=p+' %';c.onclick=()=>{cr.querySelectorAll('button').forEach(x=>x.classList.remove('is-sel'));c.classList.add('is-sel');pv.textContent=p+' %'};cr.append(c)});
+      const ce=el('div','scale-l');ce.append(el('span','','A ciegas'),el('span','','Total'));cw.append(ch,cr,ce);main.append(cw)}
     return single(bs,s.correct);
   },
   multi(s){
@@ -1130,8 +1186,9 @@ const R={
   },
   scale(s){
     head(s);const box=el('div','scale');
-    const bs=[1,2,3,4,5].map(n=>{const b=btn('opt',String(n));b.style.height=(52+n*14)+'px';b.style.background='color-mix(in srgb, var(--mark) '+(n*18)+'%, var(--surface))';box.append(b);return b});
-    const lab=el('div','scale-l');lab.append(el('span','','Nada'),el('span','','Totalmente'));
+    const N=s.n||5,E=s.ends||['Nada','Totalmente'];box.style.gridTemplateColumns='repeat('+N+',1fr)';
+    const bs=Array.from({length:N},(_,k)=>k+1).map(n=>{const b=btn('opt',String(n));b.style.height=(52+n*70/N)+'px';b.style.background='color-mix(in srgb, var(--mark) '+Math.round(n*90/N)+'%, var(--surface))';box.append(b);return b});
+    const lab=el('div','scale-l');lab.append(el('span','',E[0]),el('span','',E[1]));
     main.append(box,lab);
     let sel=null;
     bs.forEach((b,i)=>{b.classList.add('interactive');b.onclick=()=>{bs.forEach(x=>x.classList.remove('is-sel'));b.classList.add('is-sel');sel=i+1;update()}});
@@ -1174,6 +1231,7 @@ const R={
     const k=el('p','kicker');k.append(el('span','','Lección completada'));
     main.append(k,el('h2','','Lo que te llevas'),el('p','lead',s.lead));
     const rule=el('div','rule');rule.append(el('p','kicker','La regla'),el('p','',s.rule));main.append(rule);
+    if(s.exam){const n=s.exam-wrong.length,ok=n>=s.pass;const r=el('div','rev exam');r.append(el('p','kicker','Resultado'),el('h2','',n+' de '+s.exam+' a la primera'),el('p','',ok?'¡Aprobado! Dominas las trampas del bloque.':'Te faltan '+(s.pass-n)+' para aprobar. Repasa las lecciones de las preguntas que has fallado y vuelve a intentarlo.'));if(ok)r.classList.add('pass');main.append(r)}
     const rev=el('div','rev');rev.append(el('p','kicker','Para repasar'));
     if(!wrong.length)rev.append(el('p','','No has fallado ninguna. Vuelve a hacerla dentro de unos días para comprobar que se te ha quedado.'));
     wrong.forEach(w=>{const d=el('div');d.append(el('p','',w.q),el('p','sol','Solución: '+w.sol));rev.append(d)});
