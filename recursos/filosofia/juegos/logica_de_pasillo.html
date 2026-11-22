@@ -966,14 +966,69 @@ const LESSONS=[
   {t:'summary',exam:12,pass:9,lead:'Has repasado las cinco trampas del bloque, mezcladas como aparecen en la vida real.',
     rule:'Antes de aceptar un argumento, pregúntate: ¿responde a lo que se dijo de verdad?, ¿hay más opciones?, ¿habla de la idea o de la persona?, ¿cuenta razones o cabezas?, ¿el experto lo es en esto y da razones?',
     biblio:'Douglas Walton, Informal Logic: A Pragmatic Approach (Cambridge University Press, 2008). Anthony Weston, Las claves de la argumentación (Ariel).'}
+]},
+{ title:'Es natural', sub:'Apelación a la naturaleza', steps:[
+  {t:'intro',title:'Es natural',text:'«Natural» vende muchísimo: en cremas, zumos y remedios. Hoy aprendes qué te dice esa palabra y, sobre todo, qué no te dice.',cast:['pili','papa','carmen','vega','iker']},
+  {t:'chat',title:'Familia',members:['pili','papa','carmen'],msgs:[
+    {who:'yo',text:'Estoy en el súper: dos cremas casi iguales, una de 9 euros y otra de 18.'},
+    {who:'pili',text:'¡Llévate la más cara! Pone «100 % natural» en letras enormes.'},
+    {who:'papa',text:'Lo natural nunca falla. Lo químico, quién sabe qué lleva.'},
+    {who:'carmen',text:'Las setas que cogió tu abuelo también eran naturales, y acabó en urgencias.'}],
+    note:'¿Qué te dice de verdad la etiqueta «natural»?'},
+  {t:'theory',title:'Natural no es sinónimo de bueno',text:'La apelación a la naturaleza da por hecho que lo natural es bueno o sano y lo artificial es malo o peligroso. Pero «natural» y «artificial» solo dicen de dónde viene algo, no si te conviene.',
+    foot:'La clave: natural no es sinónimo de bueno.'},
+  {t:'mcq',q:'«Este té es totalmente natural, así que es seguro tomarlo a diario». ¿Dónde está el fallo?',opts:[
+    'Da por hecho que lo natural es seguro.',
+    'En ningún sitio: si es natural, no puede hacer daño.',
+    'Se fía de lo que dice un famoso.'],correct:0,
+    exp:'Que el té sea natural dice de dónde viene, no qué efecto tiene ni cuánto se puede tomar. Hay plantas naturales que, tomadas a diario, sientan mal. Y aquí no aparece ningún famoso: eso sería apelar a la autoridad.',sol:'Da por hecho que lo natural es seguro.'},
+  {t:'theory',title:'El origen no decide el efecto',text:'«Natural» y «bueno» no siempre van de la mano:',ordered:true,items:[
+    {k:'Naturales y peligrosos',v:'Las setas venenosas, la cicuta, el arsénico.'},
+    {k:'Fabricados y muy útiles',v:'Las gafas, el paracetamol, el protector solar.'},
+    {k:'Lo que decide',v:'Qué efecto tiene y en qué dosis, no de dónde viene.'}]},
+  {t:'mcq',q:'Predice: ¿cuánto protegió de media el repelente de citronela?',quote:'En 2002, dos investigadores de EE. UU. compararon repelentes de mosquitos con voluntarios. Uno era de citronela, una planta; otro llevaba DEET, una sustancia fabricada.',opts:[
+    'Mucho menos: minutos.',
+    'Más o menos lo mismo.',
+    'Más horas que el de DEET.'],correct:0,
+    exp:'Los de citronela protegieron menos de 20 minutos; el más fuerte con DEET, unas cinco horas. Y uno de aceite de soja, también natural, hora y media. La etiqueta no predice el efecto: lo dicen las pruebas.',sol:'Mucho menos: como mucho, unos 20 minutos.'},
+  {t:'cards',q:'¿Se apoya en una razón concreta o solo en la etiqueta?',labels:['Razón concreta','Solo la etiqueta'],items:[
+    {x:'«Elijo la crema sin perfume porque tengo alergia a los perfumes».',a:0},
+    {x:'«Como es artificial, seguro que es tóxico».',a:1},
+    {x:'«Este champú es mejor porque es 100 % natural».',a:1},
+    {x:'«Es natural, así que no puede sentarte mal».',a:1},
+    {x:'«Compro la madera sin barnizar: el olor del barniz me da dolor de cabeza».',a:0}],
+    exp:'Las razones concretas hablan de un efecto que se puede comprobar: una alergia, un dolor de cabeza. Las otras solo cuelgan la etiqueta «natural» o «artificial» y sacan de ella una conclusión, sin decir qué hace el producto.',sol:'Razón concreta: la alergia al perfume y el olor del barniz. Solo la etiqueta: las otras tres.'},
+  {t:'match',q:'Empareja cada cosa con su efecto real.',hint:'Toca una cosa y luego su efecto.',heads:['Cosa','Efecto real'],left:[
+    'Miel (natural)',
+    'Cicuta (natural)',
+    'Paracetamol (fabricado)'],right:[
+    'Baja la fiebre',
+    'Buena con moderación',
+    'Mortal'],pairs:[1,2,0],
+    exp:'Dos cosas naturales con efectos opuestos (la miel, buena con moderación; la cicuta, mortal) y una fabricada que baja la fiebre. Saber de dónde viene no te dice nada de lo que hace.',sol:'Miel: buena con moderación. Cicuta: mortal. Paracetamol: baja la fiebre.'},
+  {t:'theory',title:'El truco: «¿y eso qué efecto tiene?»',text:'Cuando algo se venda como «natural», pregunta: «¿Y eso qué efecto tiene?».',
+    foot:'La cicuta es natural. Lo que importa no es de dónde viene, sino qué te hace.'},
+  {t:'fill',pre:'«Natural» o «artificial» solo dicen de dónde viene algo. Para saber si te hace bien, fíjate en su',post:'y en la dosis.',opts:['precio','origen','efecto'],correct:2,
+    exp:'El origen es justo lo que la etiqueta ya te dice, y no basta. El precio tampoco dice nada de si te sienta bien. Lo que cuenta es el efecto que tiene y cuánto tomas.',sol:'Efecto.'},
+  {t:'chatPick',q:'¿Qué mensaje usa «natural» como prueba?',title:'Pandilla',members:['vega','iker','nora'],msgs:[
+    {who:'vega',text:'He visto en TikTok una mascarilla de limón para las manchas. Me la pongo antes de ir a la playa.'},
+    {who:'iker',text:'Seguro que es mejor que cualquier crema de farmacia: es todo natural.'},
+    {who:'nora',text:'¿Y cuánto rato hay que dejarla puesta?'}],correct:1,
+    exp:'Iker no da ningún dato sobre la mascarilla: solo que es natural, y de ahí saca que es mejor. Ojo, además: el limón en la piel antes de tomar el sol puede provocar manchas y quemaduras. Natural, sí; inofensivo, no.',sol:'El mensaje de Iker («es todo natural»).'},
+  {t:'versus',q:'De excursión, se acaba el agua. ¿Quién usa «natural» como si fuera una prueba?',a:{who:'samu',text:'Yo bebo del arroyo, que es agua natural: más sana que la del grifo.'},b:{who:'nora',text:'Yo aguanto hasta el pueblo: el agua del grifo la analizan y la tratan.'},correct:'a',
+    exp:'Samu cree que el agua del arroyo es más sana solo porque es natural, pero puede llevar bacterias o parásitos. Nora se fija en algo comprobable: el agua del grifo pasa controles.',sol:'Samu: «natural» no garantiza que el agua sea potable.'},
+  {t:'summary',lead:'Ya sabes que «natural» solo dice de dónde viene algo: el origen no decide el efecto.',
+    rule:'Natural no significa bueno, ni artificial significa malo. Pregunta por el efecto, no por la etiqueta.',
+    biblio:'Alan Levinovitz, Natural (Beacon Press, 2020). M. S. Fradin y J. F. Day, «Comparative efficacy of insect repellents against mosquito bites», New England Journal of Medicine (2002).'}
 ]}
+
 
 
 ];
 const GROUPS=[
   {name:'Fundamentos',sub:'Qué es un argumento y cómo se juzga',col:'--c2',ids:[0,1,2,4,6]},
   {name:'Sesgos',sub:'Las trampas de tu propia cabeza',col:'--c3',ids:[3]},
-  {name:'Falacias',sub:'Argumentos que parecen buenos y no lo son',col:'--c4',ids:[5,7,8,9,10,11]}];
+  {name:'Falacias',sub:'Argumentos que parecen buenos y no lo son',col:'--c4',ids:[5,7,8,9,10,11,12]}];
 function groupOf(n){const g=GROUPS.find(g=>g.ids.includes(n));return g?g.name:''}
 
 /* ---------- Utilidades ---------- */
