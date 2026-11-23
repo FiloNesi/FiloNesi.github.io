@@ -287,7 +287,7 @@ const CH={
   samu:{n:'Samu',i:'S',c:'--c4'}, julia:{n:'Profe Julia',i:'J',c:'--c5'},
   papa:{n:'Papá',i:'P',c:'--c6'}, carmen:{n:'Abuela Carmen',i:'C',c:'--c7'}, marta:{n:'Prima Marta',i:'M',c:'--c1'},
   rafa:{n:'Tío Rafa',i:'R',c:'--c2'}, lia:{n:'Lía',i:'L',c:'--c3'}, pili:{n:'Tía Pili',i:'P',c:'--c5'}, tomas:{n:'Abuelo Tomás',i:'T',c:'--c7'},
-  entrenadora:{n:'Entrenadora',i:'E',c:'--c6'}, vecino:{n:'Vecino del 4.º',i:'V',c:'--c4'}
+  entrenadora:{n:'Entrenadora',i:'E',c:'--c6'}, vecino:{n:'Vecino del 4.º',i:'V',c:'--c4'}, conserje:{n:'El conserje',i:'C',c:'--c3'}
 };
 
 /* ---------- Contenido ---------- */
@@ -1020,7 +1020,54 @@ const LESSONS=[
   {t:'summary',lead:'Ya sabes que «natural» solo dice de dónde viene algo: el origen no decide el efecto.',
     rule:'Natural no significa bueno, ni artificial significa malo. Pregunta por el efecto, no por la etiqueta.',
     biblio:'Alan Levinovitz, Natural (Beacon Press, 2020). M. S. Fradin y J. F. Day, «Comparative efficacy of insect repellents against mosquito bites», New England Journal of Medicine (2002).'}
+]},
+{ title:'A la fuerza', sub:'Apelación a la fuerza (ad baculum)', steps:[
+  {t:'intro',title:'A la fuerza',text:'Hay quien no te convence: te aprieta. Hoy aprendes a separar las razones de la presión.',cast:['vega','iker','nora','papa','pili']},
+  {t:'chat',title:'Trabajo de Ciencias',members:['vega','iker','nora'],msgs:[
+    {who:'vega',text:'Para el trabajo de Ciencias propongo una maqueta del sistema solar.'},
+    {who:'iker',text:'Mejor un vídeo. Y votad el vídeo… o el viernes no os paso mis apuntes.'},
+    {who:'nora',text:'¿Y eso qué tiene que ver con cuál es mejor idea?'},
+    {who:'vega',text:'Vale, vale… el vídeo. Que el examen es el lunes.'}],
+    note:'Aquí huele a algo raro. ¿Lo notas?'},
+  {t:'theory',title:'Amenazar no es argumentar',text:'La apelación a la fuerza sustituye las razones por una amenaza o presión. En latín se llama ad baculum («al bastón»). Puede hacerte CEDER, pero no hace que la afirmación sea CIERTA.',
+    foot:'Vega ha cedido, pero nadie ha demostrado que el vídeo sea mejor que la maqueta.'},
+  {t:'mcq',q:'La administradora del grupo de la clase: «Las normas nuevas están perfectas. Y a quien diga lo contrario, lo saco del grupo». ¿Qué ha hecho?',opts:[
+    'Demostrar que las normas están bien.',
+    'Cambiar las razones por una amenaza.',
+    'Desacreditar a quien critique las normas.'],correct:1,
+    exp:'No da ni una razón a favor de las normas: solo anuncia un castigo para quien no esté de acuerdo. Tampoco ataca a nadie por cómo es (eso sería un ad hominem): amenaza con lo que le hará.',sol:'Cambiar las razones por una amenaza.'},
+  {t:'theory',title:'Amenaza o advertencia',text:'No toda consecuencia es una amenaza:',ordered:true,items:[
+    {k:'Amenaza',v:'La pone quien habla, para que cedas: «Dame la razón o te echo del equipo».'},
+    {k:'Advertencia',v:'No depende de quien habla: «Si no riegas la planta, se secará».'},
+    {k:'Ojo',v:'Si exagera el peligro sin pruebas, es otra trampa: la apelación al miedo.'}]},
+  {t:'mcq',row:true,q:'«Si tocas ese cable pelado, te dará una descarga» es una apelación a la fuerza. ¿Verdadero o falso?',opts:['Verdadero','Falso'],correct:1,
+    exp:'La descarga no la pone quien habla: es lo que pasa con un cable pelado, lo diga quien lo diga. Es una advertencia, y además verdadera.',sol:'Falso: es una advertencia, no una amenaza.'},
+  {t:'cards',q:'¿Es una amenaza o una advertencia?',labels:['Amenaza (falaz)','Advertencia'],items:[
+    {x:'«Si conduces habiendo bebido, puedes tener un accidente».',a:1},
+    {x:'«Dame la razón o lo vas a pasar mal en el equipo».',a:0},
+    {x:'«Vota mi idea; si no, no te invito a mi cumpleaños».',a:0},
+    {x:'«Si no guardas el archivo, perderás los cambios».',a:1}],
+    exp:'El accidente y los cambios perdidos ocurren solos, sin que nadie los decida. Pasarlo mal en el equipo o quedarte sin invitación son castigos que pone quien habla para que cedas.',sol:'Amenazas: el equipo y el cumpleaños. Advertencias: conducir bebido y el archivo.'},
+  {t:'chatPick',q:'¿Qué mensaje cambia las razones por una amenaza?',title:'Vecinos del edificio',members:['papa','pili','carmen'],msgs:[
+    {who:'papa',text:'Propongo pintar la entrada del edificio: la pintura se cae a trozos. Tengo tres presupuestos.'},
+    {who:'pili',text:'Pues sin pintar, con la humedad, irá a peor.'},
+    {who:'carmen',text:'¿Y cuál de los tres presupuestos sale más barato?'},
+    {who:'papa',text:'Ya lo veremos. Y al que vote en contra, le aparco la furgoneta delante de su garaje.'}],correct:3,
+    exp:'Papá empezó bien: dio una razón (la pintura se cae) y tenía presupuestos. Pero al final cambia las razones por una represalia contra quien vote en contra. Lo de Tía Pili es una advertencia: la humedad empeora la pared la diga quien la diga.',sol:'El último mensaje de Papá (la furgoneta delante del garaje).'},
+  {t:'tap',q:'Samu escribe en el grupo de la clase. Toca la frase que cambia las razones por presión.',parts:[
+    {x:'Propongo hacer la fiesta de fin de curso en mi casa.'},{x:' ',f:1},
+    {x:'El patio es grande y cabemos todos.'},{x:' ',f:1},
+    {x:'Y si elegís otro sitio, la consola no la traigo.'}],correct:4,
+    exp:'Las dos primeras frases son una propuesta y una razón (el patio es grande). La tercera ya no explica por qué su casa es mejor: amenaza con un castigo si no se elige.',sol:'«Y si elegís otro sitio, la consola no la traigo».'},
+  {t:'theory',title:'El truco: aparta la amenaza',text:'Si te convencen con una amenaza, no te han dado una razón. Sepáralo: dejando la amenaza a un lado, ¿qué pruebas hay?',
+    foot:'Puede que tengas que ceder por prudencia, pero eso no convierte en verdad lo que te dicen.'},
+  {t:'versus',q:'Antes de votar, dos avisos que se parecen mucho. ¿Cuál es una amenaza disimulada?',a:{who:'entrenadora',text:'Votad lo que queráis… Eso sí, quién juega el sábado lo decido yo.'},b:{who:'conserje',text:'Votad lo que queráis… Eso sí, si no se cambia la caldera, las duchas se quedarán sin agua caliente en pleno invierno.'},correct:'a',
+    exp:'Los dos empiezan igual, pero la entrenadora recuerda que ella decide quién juega: un castigo que depende de ella. Lo que dice el conserje pasará con la caldera vieja lo diga él o no: es una advertencia.',sol:'La entrenadora: el castigo lo pone ella.'},
+  {t:'summary',lead:'Ya distingues una amenaza, que pone quien habla para que cedas, de una advertencia sobre lo que pasará de todos modos.',
+    rule:'Una amenaza puede hacerte ceder, pero nunca demuestra que algo sea verdad. Aparta la presión y pregúntate: dejando el miedo a un lado, ¿qué razones hay?',
+    biblio:'Douglas Walton, Scare Tactics: Arguments that Appeal to Fear and Threats (Kluwer, 2000). Anthony Weston, Las claves de la argumentación (Ariel, 1994).'}
 ]}
+
 
 
 
@@ -1028,7 +1075,7 @@ const LESSONS=[
 const GROUPS=[
   {name:'Fundamentos',sub:'Qué es un argumento y cómo se juzga',col:'--c2',ids:[0,1,2,4,6]},
   {name:'Sesgos',sub:'Las trampas de tu propia cabeza',col:'--c3',ids:[3]},
-  {name:'Falacias',sub:'Argumentos que parecen buenos y no lo son',col:'--c4',ids:[5,7,8,9,10,11,12]}];
+  {name:'Falacias',sub:'Argumentos que parecen buenos y no lo son',col:'--c4',ids:[5,7,8,9,10,11,12,13]}];
 function groupOf(n){const g=GROUPS.find(g=>g.ids.includes(n));return g?g.name:''}
 
 /* ---------- Utilidades ---------- */
