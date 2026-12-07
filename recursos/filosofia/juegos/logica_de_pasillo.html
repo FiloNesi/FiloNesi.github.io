@@ -1066,14 +1066,79 @@ const LESSONS=[
   {t:'summary',lead:'Ya distingues una amenaza, que pone quien habla para que cedas, de una advertencia sobre lo que pasará de todos modos.',
     rule:'Una amenaza puede hacerte ceder, pero nunca demuestra que algo sea verdad. Aparta la presión y pregúntate: dejando el miedo a un lado, ¿qué razones hay?',
     biblio:'Douglas Walton, Scare Tactics: Arguments that Appeal to Fear and Threats (Kluwer, 2000). Anthony Weston, Las claves de la argumentación (Ariel, 1994).'}
+]},
+{ title:'Construir un argumento', sub:'El método Toulmin: afirmación, evidencia y vínculo', steps:[
+  {t:'intro',title:'Construir un argumento',text:'Ya sabes reconocer un argumento. Ahora toca construir uno que se sostenga. Ojo: no vas a escribir una disertación entera, sino una sola pieza bien montada, con tres partes.',cast:['iker','nora','vega','samu']},
+  {t:'chat',title:'1º Bach B',members:['iker','nora','vega'],msgs:[
+    {who:'iker',text:'El insti debería abrir la biblioteca por las tardes.'},
+    {who:'nora',text:'Vale, ¿y por qué?'},
+    {who:'iker',text:'Pues porque sí. Porque estaría bien.'},
+    {who:'vega',text:'Puede que tengas razón, pero así no convences a dirección. Dame algo que se pueda comprobar.'}],
+    note:'Iker tiene una buena idea y ningún argumento. Al final de la lección sabrás montárselo.'},
+  {t:'theory',title:'Un argumento no es una disertación',text:'Hoy construyes una sola pieza, no un texto completo.',items:[
+    {k:'Argumento',v:'Una afirmación con su apoyo. Cabe en un párrafo.'},
+    {k:'Disertación',v:'Un texto entero: introducción, tesis, varios argumentos, objeciones y conclusión.'},
+    {k:'La relación',v:'Cuando escribas una disertación, cada argumento será una de las razones que defienden tu tesis. Lo que aprendes hoy es el ladrillo; la disertación, el edificio.'}]},
+  {t:'theory',title:'Las tres piezas de Toulmin',text:'El filósofo Stephen Toulmin propuso en 1958 un esquema para montar argumentos como los de la vida real. Tiene tres piezas básicas:',ordered:true,items:[
+    {k:'Afirmación (tesis o pretensión)',v:'Tu posición: lo que quieres que el otro acepte. «El insti debería abrir la biblioteca por las tardes».'},
+    {k:'Evidencia (hechos y pruebas)',v:'Los datos, hechos o elementos que la respaldan: cifras, citas de filósofos, ejemplos, experimentos mentales…'},
+    {k:'Vínculo (nexo lógico)',v:'El puente que une la evidencia con la afirmación. Responde a: ¿por qué esos hechos llevan a esa afirmación?'}],
+    foot:'Si recuerdas la lección 1: la afirmación es la conclusión, y la evidencia y el vínculo son las premisas. El vínculo es justo la premisa que solemos dejar sin decir.'},
+  {t:'match',q:'Iker lo intenta de nuevo. Empareja cada frase con su pieza.',hint:'Toca una frase y luego su pieza.',heads:['Frase','Pieza'],left:[
+    '«El insti debería abrir la biblioteca por las tardes».',
+    '«En la encuesta del AMPA, seis de cada diez alumnos dicen que no tienen un sitio tranquilo para estudiar en casa».',
+    '«Si muchos alumnos no tienen dónde estudiar, el instituto debe ofrecer ese espacio, porque su función es facilitar que aprendan».'],right:[
+    'Vínculo','Afirmación','Evidencia'],pairs:[1,2,0],
+    exp:'La primera es lo que Iker quiere conseguir. La segunda es un dato que se puede comprobar. La tercera explica por qué ese dato obliga al instituto: une la encuesta con la propuesta.',sol:'Biblioteca: afirmación. Encuesta: evidencia. «Si muchos alumnos no tienen dónde estudiar…»: vínculo.'},
+  {t:'cards',q:'¿Sirve como evidencia o no?',labels:['Sirve como evidencia','No es evidencia'],items:[
+    {x:'Un dato oficial: el porcentaje de jóvenes que leen por placer según una encuesta del Ministerio de Cultura.',a:0},
+    {x:'Una cita de un filósofo: John Stuart Mill sostiene que silenciar una opinión nos priva de la ocasión de corregir nuestros errores.',a:0},
+    {x:'«Porque lo digo yo».',a:1},
+    {x:'Un experimento mental: el velo de ignorancia de Rawls, en el que eliges las normas sin saber qué lugar ocuparás en la sociedad.',a:0},
+    {x:'«Eso lo sabe todo el mundo».',a:1},
+    {x:'Un ejemplo concreto: lo que pasó en otro instituto que ya abre su biblioteca por las tardes.',a:0}],
+    exp:'La evidencia puede ser de muchos tipos: datos, citas, ejemplos o experimentos mentales. Lo que tienen en común es que se pueden examinar. «Porque lo digo yo» y «lo sabe todo el mundo» no aportan nada que comprobar: son autoridad y mayoría, dos trampas que ya conoces.',sol:'Evidencia: el dato, la cita de Mill, el velo de ignorancia y el ejemplo. No lo son: «porque lo digo yo» y «lo sabe todo el mundo».'},
+  {t:'mcq',q:'¿Qué frase es el vínculo que falta?',quote:'Afirmación: «La primera clase debería empezar a las 9». Evidencia: «Los estudios sobre el sueño muestran que en la adolescencia el reloj biológico se retrasa: se tiene sueño más tarde y se despierta más tarde».',opts:[
+    '«Si el horario choca con el sueño de los alumnos, aprenden peor, y el horario del instituto debe estar al servicio del aprendizaje».',
+    '«Además, a mí me cuesta muchísimo madrugar».',
+    '«En otros países, muchos institutos ya empiezan más tarde».'],correct:0,
+    exp:'Solo la primera explica por qué el dato sobre el sueño obliga a cambiar el horario. Lo de madrugar es un caso personal, y lo de otros países es otra evidencia: suma apoyo, pero no hace de puente.',sol:'«Si el horario choca con el sueño de los alumnos, aprenden peor…»'},
+  {t:'theory',title:'El vínculo: la pieza que más se olvida',text:'Su función es justificar la relevancia de la prueba. Sin él, el dato se queda suelto y el otro puede preguntar: «¿Y eso qué tiene que ver?».',items:[
+    {k:'Cómo encontrarlo',v:'Pregúntate: ¿por qué esos hechos llevan a esa afirmación?'},
+    {k:'Cómo suele sonar',v:'«Si…, entonces…», «Lo que importa es…», «La función de X es…».'},
+    {k:'Cómo comprobarlo',v:'Si alguien no acepta tu vínculo, tu evidencia deja de servir. Por eso conviene decirlo en voz alta.'}],
+    foot:'Es la misma idea que la relevancia de la lección 3: el vínculo es donde demuestras que tu prueba viene al caso.'},
+  {t:'tap',q:'Toca el vínculo de este argumento.',parts:[
+    {x:'El insti debería poner fuentes de agua en cada planta.'},{x:' ',f:1},
+    {x:'En verano las aulas pasan de 30 grados y solo hay una fuente, en el patio.'},{x:' ',f:1},
+    {x:'Con ese calor hace falta beber a menudo, y si beber obliga a salir de clase, se pierde tiempo de aprendizaje.'}],correct:4,
+    exp:'La primera frase es la afirmación y la segunda, la evidencia (calor y una sola fuente). La tercera explica por qué esos hechos llevan a poner más fuentes: es el vínculo.',sol:'«Con ese calor hace falta beber a menudo…»'},
+  {t:'versus',q:'Las dos defienden «Deberían mandarnos menos deberes». ¿Quién construye el argumento completo?',a:{who:'nora',text:'Según el informe PISA de la OCDE, a partir de unas cuatro horas semanales, más deberes apenas mejoran los resultados.'},b:{who:'vega',text:'Según el informe PISA de la OCDE, a partir de unas cuatro horas semanales, más deberes apenas mejoran los resultados. Si los deberes sirven para aprender, mandar más de los que ayudan no tiene sentido.'},correct:'b',
+    exp:'Las dos tienen la misma evidencia, y es buena. Pero Nora deja el dato suelto. Vega añade el vínculo: los deberes están para aprender, así que, si pasado un punto no ayudan, sobran.',sol:'Vega: añade el vínculo.'},
+  {t:'build',q:'Ahora tú. Monta un argumento completo con las tres piezas.',hint:'Toca las fichas para colocarlas. Sobran dos.',
+    slots:['a','e','v'],labels:['Afirmación','Evidencia','Vínculo'],chips:[
+    {x:'El móvil debería quedarse en la mochila durante las clases.',r:'a'},
+    {x:'Todo el mundo sabe que el móvil es malo.',r:'x'},
+    {x:'Cada notificación nos saca de lo que estamos haciendo, y cuesta un rato volver a concentrarse.',r:'e'},
+    {x:'A mis padres tampoco les gusta que lo use en la cena.',r:'x'},
+    {x:'Si en clase hay que concentrarse para aprender, lo que rompe la concentración no debería estar a mano.',r:'v'}],
+    exp:'Primero tu posición, luego el hecho que la apoya y, por último, el puente que explica por qué ese hecho lleva a tu posición. «Lo sabe todo el mundo» apela a la mayoría, y lo de tus padres es un caso personal que no prueba nada.',sol:'El móvil en la mochila → cada notificación nos saca de lo que hacemos → si hay que concentrarse, lo que la rompe no debería estar a mano.'},
+  {t:'fill',pre:'La función del vínculo es justificar la',post:'de la prueba: explica por qué esos hechos apoyan la afirmación.',opts:['relevancia','cantidad','originalidad'],correct:0,
+    exp:'Puedes tener muchas pruebas y muy originales, pero si no explicas por qué vienen al caso, no sostienen nada. El vínculo es lo que las conecta con tu afirmación.',sol:'Relevancia.'},
+  {t:'reflect',q:'Tu turno, en tu cabeza o en tu cuaderno: monta un argumento a favor o en contra de llevar uniforme en el instituto, con sus tres piezas.',hint:'Afirmación, evidencia y vínculo. Pulsa Revelar para ver un modelo.',
+    reveal:'Afirmación: «No debería haber uniforme en el instituto». Evidencia: «En nuestra encuesta de clase, la mayoría dice que elegir su ropa es una de las pocas formas que tiene de expresarse en el centro». Vínculo: «Si el instituto quiere formar personas autónomas, no debería quitarles sin una buena razón una de sus formas de expresarse». Fíjate en que alguien podría discutir tu vínculo: eso es buena señal, porque ahora sí hay algo concreto que discutir.'},
+  {t:'summary',lead:'Ya sabes montar un argumento con sus tres piezas: afirmación, evidencia y vínculo. Iker ya tiene con qué ir a dirección.',
+    rule:'Un argumento no es una disertación: es una pieza. Di qué defiendes (afirmación), con qué hechos (evidencia) y por qué esos hechos te dan la razón (vínculo). Si falta el vínculo, tu prueba se queda suelta.',
+    biblio:'Stephen Toulmin, Los usos de la argumentación (Península, 2007; ed. orig. 1958). Anthony Weston, Las claves de la argumentación (Ariel). OCDE, «Does homework perpetuate inequities in education?», PISA in Focus 46 (2014).'}
 ]}
+
 
 
 
 
 ];
 const GROUPS=[
-  {name:'Fundamentos',sub:'Qué es un argumento y cómo se juzga',col:'--c2',ids:[0,1,2,4,6]},
+  {name:'Fundamentos',sub:'Qué es un argumento y cómo se juzga',col:'--c2',ids:[0,14,1,2,4,6]},
   {name:'Sesgos',sub:'Las trampas de tu propia cabeza',col:'--c3',ids:[3]},
   {name:'Falacias',sub:'Argumentos que parecen buenos y no lo son',col:'--c4',ids:[5,7,8,9,10,11,12,13]}];
 function groupOf(n){const g=GROUPS.find(g=>g.ids.includes(n));return g?g.name:''}
