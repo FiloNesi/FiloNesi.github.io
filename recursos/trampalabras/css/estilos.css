@@ -201,3 +201,7 @@ dd { margin: .1rem 0 0 1rem; }
   .barra-superior, .solo-pantalla { display: none; }
   .panel, .ficha-ayuda, .reglas .cajita { border: 1px solid #999; break-inside: avoid; }
 }
+
+/* Robo de maldición del genio maligno */
+.robo-genio { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--gris-2); text-align: center; }
+.robo-genio .carta-grande { margin: .6rem auto; max-width: 520px; }

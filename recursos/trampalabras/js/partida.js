@@ -43,11 +43,53 @@ function empezarRonda() {
   S.orden = ordenRonda();
   S.salaInicio = S.equipos.map((e) => e.sala);
   S.turno = 0; S.resultados = {}; S.paso = "trampas";
-  /* Genio maligno: cada equipo que lo combate roba una maldición al azar para esta ronda. */
+  /* Genio maligno: cada equipo que lo combate roba una maldición con el botón de su carta. */
   S.genio = {};
-  if (S.monstruo.id === GENIO_MALIGNO) {
-    S.equipos.forEach((e, i) => { if (S.salaInicio[i] === S.monstruo.sala) S.genio[i] = barajar(MALDICIONES)[0].id; });
+}
+
+/* ---------- Genio maligno de Descartes ---------- */
+/* Equipos que combaten al monstruo esta ronda. */
+function combatientes() {
+  if (S.fase !== "juego") return [];
+  return S.equipos.map((e, i) => i).filter((i) => S.salaInicio[i] === S.monstruo.sala);
+}
+/* Equipo al que le toca robar: el del turno actual si está combatiendo; si no, el primero que aún no ha robado. */
+function equipoQueRoba() {
+  const cs = combatientes();
+  if (S.paso === "turno" && cs.includes(S.orden[S.turno])) return S.orden[S.turno];
+  return cs.find((i) => !(S.genio || {})[i]);
+}
+/* Maldición al azar que no esté ya en juego (en el tablero ni robada esta ronda). */
+function robarMaldicionGenio() {
+  const enJuego = new Set([...S.maldiciones.map((m) => m.id), ...Object.values(S.genio || {})]);
+  const libres = MALDICIONES.filter((m) => !enJuego.has(m.id));
+  if (!libres.length) return null;
+  const id = barajar(libres)[0].id;
+  const i = equipoQueRoba();
+  if (i !== undefined) {
+    S.genio = S.genio || {};
+    S.genio[i] = id;
+    anotar(`${S.equipos[i].nombre} roba la maldición «${maldicion(id).nombre}» para combatir al genio maligno.`);
+    guardar();
   }
+  return { id, i };
+}
+function htmlRoboGenio(robo) {
+  const i = robo ? robo.i : equipoQueRoba();
+  const ya = i !== undefined && (S.genio || {})[i];
+  if (robo || ya) {
+    const id = robo ? robo.id : ya;
+    const c = maldicion(id);
+    return `<div class="robo-genio">
+      <p><strong>Maldición robada${i !== undefined ? ` por ${esc(S.equipos[i].nombre)}` : ""}:</strong> ${esc(c.nombre)}</p>
+      ${htmlImagenCarta(c, "maldicion", "carta-grande")}
+      <p>${esc(c.regla)}</p>
+    </div>`;
+  }
+  return `<div class="robo-genio">
+    <button type="button" class="boton grande" id="btn-robar">🎲 Robar una maldición al azar</button>
+    <p class="nota">${i !== undefined ? `La roba ${esc(S.equipos[i].nombre)}. ` : ""}Sale una maldición que no esté ya en juego en esta ronda.</p>
+  </div>`;
 }
 const GENIO_MALIGNO = 4, ORACULO = 1, SOCRATES_TABANO = 3, GALILEO = 5;
 
@@ -275,7 +317,9 @@ function htmlPaso() {
       ${combate ? `<div class="alerta monstruo clicable" data-carta="monstruo" data-id="${S.monstruo.id}">
           ⚔️ <strong>¡Combate contra ${esc(monstruo().nombre)}!</strong> ${esc(monstruo().regla)} Si aciertan, ganan la partida.
           <span class="ver">Ver carta</span></div>` : ""}
-      ${S.monstruo.id === GENIO_MALIGNO && combate && (S.genio || {})[i] ? `<p class="nota">El genio maligno ha robado esta maldición para el combate:</p>` : ""}
+      ${S.monstruo.id === GENIO_MALIGNO && combate ? ((S.genio || {})[i]
+        ? `<p class="nota">Maldición robada para el combate contra el genio maligno:</p>`
+        : `<p class="nota"><button type="button" class="boton" data-carta="monstruo" data-id="${GENIO_MALIGNO}">🎲 Robar maldición del genio maligno</button></p>`) : ""}
       ${activas.map((id) => `<div class="alerta maldicion clicable" data-carta="maldicion" data-id="${id}">
           ☠️ <strong>Maldición: ${esc(maldicion(id).nombre)}</strong>. ${esc(maldicion(id).regla)}
           <span class="ver">Ver carta</span></div>`).join("")}
@@ -355,9 +399,25 @@ function abrirCarta(tipo, id, recienRevelada = false) {
         ${dudas}
         <p><a href="ayuda.html#${tipo}-${c.id}" target="_blank" rel="noopener">Abrir en la ayuda →</a></p>
       </div>
-    </div>`;
-  document.getElementById("modal-carta").showModal();
+    </div>
+    ${tipo === "monstruo" && c.id === GENIO_MALIGNO ? `<div id="zona-robo">${htmlRoboGenio()}</div>` : ""}`;
+  const dlg = document.getElementById("modal-carta");
+  if (!dlg.open) dlg.showModal();
 }
+
+document.getElementById("modal-contenido").addEventListener("click", (ev) => {
+  if (ev.target.closest("#btn-robar")) {
+    const robo = robarMaldicionGenio();
+    document.getElementById("zona-robo").innerHTML = robo
+      ? htmlRoboGenio(robo) : `<p>No quedan maldiciones libres.</p>`;
+    hayQueRepintar = true;
+  }
+});
+/* Al cerrar la carta, el turno muestra la maldición robada. */
+let hayQueRepintar = false;
+document.getElementById("modal-carta").addEventListener("close", () => {
+  if (hayQueRepintar) { hayQueRepintar = false; render(); }
+});
 
 /* ---------- eventos ---------- */
 app.addEventListener("click", (ev) => {
