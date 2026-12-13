@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trampalabras filosófico</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="barra-superior">
+    <h1>Trampalabras <span>filosófico</span></h1>
+    <nav>
+      <a class="boton" href="reglas.html" target="_blank" rel="noopener">📜 Reglas</a>
+      <a class="boton" href="ayuda.html" target="_blank" rel="noopener">❓ Ayuda</a>
+      <button type="button" class="boton secundario" id="btn-nueva">Nueva partida</button>
+    </nav>
+  </header>
+
+  <main id="app" aria-live="polite"></main>
+
+  <dialog id="modal-carta">
+    <div id="modal-contenido"></div>
+    <form method="dialog"><button class="boton">Cerrar</button></form>
+  </dialog>
+
+  <script src="js/datos.js"></script>
+  <script src="js/relojes.js"></script>
+  <script src="js/partida.js"></script>
+</body>
+</html>

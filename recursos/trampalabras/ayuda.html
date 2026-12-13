@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ayuda · Trampalabras filosófico</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="pagina">
+  <header class="barra-superior">
+    <h1>Trampalabras <span>filosófico</span> · Ayuda</h1>
+    <nav>
+      <a class="boton secundario" href="index.html">← Volver al juego</a>
+      <a class="boton" href="reglas.html">📜 Reglas</a>
+    </nav>
+  </header>
+  <main>
+    <div class="panel buscador">
+      <label for="buscador">Busca una carta, un filósofo o una duda</label>
+      <input type="text" id="buscador" placeholder="Por ejemplo: Sócrates, silencio, monstruo…" autocomplete="off">
+      <div class="filtros">
+        <label><input type="radio" name="tipo" value="todas" checked> Todas</label>
+        <label><input type="radio" name="tipo" value="maldicion"> Maldiciones</label>
+        <label><input type="radio" name="tipo" value="monstruo"> Monstruos</label>
+      </div>
+    </div>
+    <p id="sin-resultados" class="panel" hidden>No hay ninguna carta que coincida con la búsqueda.</p>
+    <div id="lista-cartas"></div>
+  </main>
+  <script src="js/datos.js"></script>
+  <script src="js/ayuda.js"></script>
+</body>
+</html>

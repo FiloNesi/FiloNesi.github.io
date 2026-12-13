@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hojas de trampalabras · Trampalabras filosófico</title>
+  <link rel="stylesheet" href="../css/estilos.css">
+  <style>
+    .hojas { display: grid; grid-template-columns: repeat(2, 1fr); gap: .6cm; background: #fff; color: #000; padding: .4cm; }
+    .hoja-t { border: 2px solid #333; border-radius: 8px; padding: .4cm .5cm; break-inside: avoid; }
+    .hoja-t h2 { margin: 0 0 .2cm; font-size: 14pt; color: #000; border: none; }
+    .hoja-t .cab { display: flex; justify-content: space-between; font-size: 10pt; margin-bottom: .2cm; }
+    .linea { border-bottom: 1px solid #999; height: .9cm; display: flex; align-items: flex-end; font-size: 9pt; color: #999; }
+    @media print { .hojas { padding: 0; } }
+  </style>
+</head>
+<body class="pagina">
+  <header class="barra-superior">
+    <h1>Hojas de trampalabras</h1>
+    <nav>
+      <a class="boton secundario" href="../index.html">← Volver al juego</a>
+      <button class="boton" onclick="print()">🖨 Imprimir</button>
+    </nav>
+  </header>
+  <main>
+    <section class="panel solo-pantalla">
+      <p>Una hoja por equipo y ronda. Tiene 6 líneas (el máximo, sala 4 del tablero B): cada equipo rellena solo las que marca la sala del equipo que recibe las trampas.</p>
+      <label>Hojas por equipo: <input type="number" id="rondas" min="1" max="10" value="5" style="width:5em"></label>
+    </section>
+    <div class="hojas" id="hojas"></div>
+  </main>
+  <script>
+    const eqs = ["A", "B", "C", "D"];
+    function pintar() {
+      const n = +document.getElementById("rondas").value || 5, out = [];
+      for (let r = 1; r <= n; r++) eqs.forEach((e, i) => {
+        const recibe = eqs[(i + 1) % 4];
+        out.push(`<div class="hoja-t"><h2>Trampalabras · Ronda ${r}</h2>
+          <div class="cab"><span>Escribe: <strong>Equipo ${e}</strong></span><span>Para: <strong>Equipo ${recibe}</strong></span><span>Sala: ____</span></div>
+          <div class="cab"><span>Palabra secreta de ${recibe}: ______________________</span></div>
+          ${[1,2,3,4,5,6].map((k) => `<div class="linea">${k}</div>`).join("")}</div>`);
+      });
+      document.getElementById("hojas").innerHTML = out.join("");
+    }
+    document.getElementById("rondas").addEventListener("input", pintar); pintar();
+  </script>
+</body>
+</html>

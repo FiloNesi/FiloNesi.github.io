@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reglas · Trampalabras filosófico</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="pagina">
+  <header class="barra-superior">
+    <h1>Trampalabras <span>filosófico</span> · Reglas</h1>
+    <nav>
+      <a class="boton secundario" href="index.html">← Volver al juego</a>
+      <a class="boton" href="ayuda.html">❓ Ayuda</a>
+      <button class="boton secundario" onclick="print()">🖨 Imprimir</button>
+    </nav>
+  </header>
+  <main class="reglas">
+    <section class="panel">
+      <h2>De qué va</h2>
+      <p>Cuatro equipos atraviesan una mazmorra filosófica. Para avanzar tienen que adivinar palabras secretas a partir de las pistas de su guía, pero el equipo rival ha escondido <strong>trampalabras</strong>: palabras prohibidas que el guía no puede decir. Al fondo espera un monstruo filosófico. Gana el primer equipo que lo venza; si nadie lo consigue en 5 rondas, gana el monstruo.</p>
+
+      <h2>Qué se necesita</h2>
+      <ul>
+        <li>Una pantalla o proyector con esta app (tablero, cartas y relojes).</li>
+        <li>En papel: las <a href="imprimibles/tarjetas.html">tarjetas de palabras secretas</a> y las <a href="imprimibles/hoja-trampas.html">hojas de trampalabras</a>. Las palabras secretas y las trampalabras <strong>nunca</strong> se muestran en la pantalla.</li>
+        <li>Cuatro equipos: A, B, C y D.</li>
+      </ul>
+
+      <h2>La mazmorra</h2>
+      <p>La mazmorra tiene 4 salas. El número grande de cada sala indica cuántas trampalabras recibe el equipo que está en ella: cuanto más avanzas, más difícil.</p>
+      <table>
+        <tr><th></th><th>Sala 1</th><th>Sala 2</th><th>Sala 3</th><th>Sala 4</th></tr>
+        <tr><th>Tablero A</th><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+        <tr><th>Tablero B</th><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+      </table>
+      <ul>
+        <li><strong>Sala 1:</strong> salida. Todos los equipos empiezan aquí.</li>
+        <li><strong>Salas 2 y 3:</strong> en cada una hay una maldición boca abajo (2 sacadas al azar de 10).</li>
+        <li><strong>Sala 4:</strong> la guarida del monstruo (1 sacado al azar de 6).</li>
+      </ul>
+
+      <h2>Cómo se juega una ronda</h2>
+      <p>La partida dura <strong>5 rondas</strong>. Cada ronda tiene dos fases.</p>
+      <h3>1. Trampas</h3>
+      <p>Las trampas pasan en rueda: <strong>A pone trampas a B, B a C, C a D y D a A</strong>. Cada equipo escribe en su hoja tantas trampalabras como marca la sala del equipo que las recibe. Todos escriben a la vez, con el reloj de trampas (entre 60 y 90 segundos, se ajusta al empezar).</p>
+      <h3>2. Pistas</h3>
+      <ul>
+        <li>Empieza el equipo <strong>más atrasado</strong>. Si hay empate, se sigue el orden de la rueda (A, B, C, D).</li>
+        <li>El guía del equipo da pistas para que su equipo adivine la palabra secreta, sin decir ninguna trampalabra. Reloj de pistas: entre 45 y 60 segundos. Hay hasta <strong>5 intentos</strong>.</li>
+        <li>Si el guía dice una trampalabra, el turno termina sin acierto.</li>
+        <li>Si aciertan, el equipo avanza una sala.</li>
+        <li>El guía cambia en cada ronda: todo el mundo tiene que hacer de guía.</li>
+      </ul>
+
+      <h2>Las maldiciones</h2>
+      <ul>
+        <li>Están boca abajo hasta que un equipo llega a su sala: entonces se revelan.</li>
+        <li>Una maldición se aplica <strong>solo en la primera ronda</strong> que el equipo pasa en esa sala.</li>
+        <li>La regla de cada maldición está en la <a href="ayuda.html#maldiciones">ayuda</a>. En el juego, toca la carta para verla en grande.</li>
+      </ul>
+
+      <h2>El monstruo</h2>
+      <ul>
+        <li>Al final de cada ronda, si ha fallado <strong>al menos la mitad de los equipos</strong>, el monstruo avanza una sala hacia los equipos.</li>
+        <li>Si el monstruo entra en una sala con maldición, la empuja una sala hacia los equipos.</li>
+        <li>El equipo que <strong>empieza la ronda</strong> en la sala del monstruo lo combate: juega su turno con la regla del monstruo. Si acierta, <strong>gana la partida</strong>.</li>
+        <li>Si nadie vence al monstruo al terminar la 5.ª ronda, gana el monstruo.</li>
+        <li>La regla de cada monstruo está en la <a href="ayuda.html#monstruos">ayuda</a>.</li>
+      </ul>
+
+      <h2>Casos que la app resuelve así</h2>
+      <div class="cajita">
+        <p class="nota">Estos detalles no estaban en el diseño original; la app los resuelve de esta forma y se pueden cambiar.</p>
+        <ul>
+          <li>Un equipo no puede pasar de largo al monstruo: si acierta estando justo antes de su sala, entra en ella y lo combate en la ronda siguiente.</li>
+          <li>Si ya hay equipos en la sala del monstruo, el monstruo no avanza (ya está combatiendo).</li>
+          <li>Si un monstruo empuja una maldición a una sala donde ya hay otra, conviven las dos.</li>
+          <li>Genio maligno: la app roba la maldición al azar para cada equipo que lo combate y la muestra en su turno.</li>
+          <li>Retractación de Galileo: en el turno aparece el botón «Palabra Maldita: retroceden», que cuenta como fallo y hace retroceder una sala.</li>
+          <li>En el tablero hay un apartado «Corregir posiciones» para arreglar a mano cualquier movimiento.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
