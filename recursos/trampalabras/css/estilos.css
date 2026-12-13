@@ -89,15 +89,16 @@ main:has(.juego) { max-width: none; padding: .6rem 1rem; }
 .marcador-ronda { text-align: center; font-size: 1.2rem; margin: 0 0 .4rem; color: var(--suave); }
 .marcador-ronda strong { color: var(--texto); font-size: 1.6rem; font-family: var(--titulos); font-weight: normal; }
 .tablero {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 0;
   width: min(100%, calc((100vh - 9rem) * 4 * .9)); margin: 0 auto;
 }
 .sala { display: flex; flex-direction: column; }
-.sala-imagen {
-  position: relative; aspect-ratio: 1 / 1; background-size: cover; background-position: center;
-  border-radius: var(--radio); box-shadow: var(--sombra); outline: 1px solid var(--gris-2);
-}
-.sala.con-monstruo .sala-imagen { outline: 4px solid var(--monstruo); }
+/* Las losetas se giran 90º para que el camino una unas salas con otras en horizontal. */
+.sala-imagen { position: relative; aspect-ratio: 1 / 1; overflow: hidden; }
+.sala-fondo { position: absolute; inset: 0; background-size: cover; background-position: center; transform: rotate(90deg); }
+.sala:first-child .sala-imagen { border-radius: var(--radio) 0 0 var(--radio); }
+.sala:last-child .sala-imagen { border-radius: 0 var(--radio) var(--radio) 0; }
+.sala.con-monstruo .sala-imagen::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 4px var(--monstruo); pointer-events: none; border-radius: inherit; }
 /* Cartas en el centro de la sala, sin tapar los escudos de las esquinas */
 .sala-cartas {
   position: absolute; inset: 22% 14% 28%; display: flex; gap: 4%; flex-wrap: wrap;
@@ -172,7 +173,7 @@ dialog form { text-align: right; margin-top: 1rem; }
 
 @media (max-width: 900px) {
   .columnas, .carta-ampliada { grid-template-columns: 1fr; }
-  .tablero { grid-template-columns: repeat(2, 1fr); width: 100%; }
+  .tablero { grid-template-columns: repeat(2, 1fr); width: 100%; row-gap: .8rem; }
 }
 
 /* Páginas de ayuda y reglas */
