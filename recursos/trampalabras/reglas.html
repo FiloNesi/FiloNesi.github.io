@@ -43,13 +43,19 @@
       <h2>Cómo se juega una ronda</h2>
       <p>La partida dura <strong>5 rondas</strong>. Cada ronda tiene dos fases.</p>
       <h3>1. Trampas</h3>
-      <p>Las trampas pasan en rueda: <strong>A pone trampas a B, B a C, C a D y D a A</strong>. Cada equipo escribe en su hoja tantas trampalabras como marca la sala del equipo que las recibe. Todos escriben a la vez, con el reloj de trampas (entre 60 y 90 segundos, se ajusta al empezar).</p>
+      <p>Las trampas pasan en rueda: <strong>A pone trampas a B, B a C, C a D y D a A</strong>.</p>
+      <ul>
+        <li>Un miembro del equipo que pone las trampas escoge la palabra secreta. Su equipo escribe en la hoja tantas trampalabras como marca la sala del equipo rival.</li>
+        <li>Todos los equipos escriben a la vez, con el reloj de trampas (entre 60 y 90 segundos, se ajusta al empezar).</li>
+        <li>Al terminar, entregan la palabra secreta al guía del equipo rival. Su equipo no la ve.</li>
+      </ul>
       <h3>2. Pistas</h3>
       <ul>
         <li>Empieza el equipo <strong>más atrasado</strong>. Si hay empate, se sigue el orden de la rueda (A, B, C, D).</li>
-        <li>El guía del equipo da pistas para que su equipo adivine la palabra secreta, sin decir ninguna trampalabra. Reloj de pistas: entre 45 y 60 segundos. Hay hasta <strong>5 intentos</strong>.</li>
+        <li>El guía da pistas para que su equipo adivine la palabra secreta, sin decir ninguna trampalabra. El reloj de pistas (entre 45 y 60 segundos) cuenta todo el turno.</li>
+        <li>Hay hasta <strong>5 intentos</strong>. Cuenta como intento <strong>cada palabra</strong> que dice cualquier miembro del equipo que adivina.</li>
         <li>Si el guía dice una trampalabra, el turno termina sin acierto.</li>
-        <li>Si aciertan, el equipo avanza una sala.</li>
+        <li>Si aciertan, el equipo avanza una sala. Nunca puede pasar de largo al monstruo.</li>
         <li>El guía cambia en cada ronda: todo el mundo tiene que hacer de guía.</li>
       </ul>
 
@@ -57,30 +63,28 @@
       <ul>
         <li>Están boca abajo hasta que un equipo llega a su sala: entonces se revelan.</li>
         <li>Una maldición se aplica <strong>solo en la primera ronda</strong> que el equipo pasa en esa sala.</li>
+        <li>Nunca hay maldición en la sala 1, y nunca hay dos maldiciones en la misma sala.</li>
         <li>La regla de cada maldición está en la <a href="ayuda.html#maldiciones">ayuda</a>. En el juego, toca la carta para verla en grande.</li>
       </ul>
 
       <h2>El monstruo</h2>
       <ul>
-        <li>Al final de cada ronda, si ha fallado <strong>al menos la mitad de los equipos</strong>, el monstruo avanza una sala hacia los equipos.</li>
-        <li>Si el monstruo entra en una sala con maldición, la empuja una sala hacia los equipos.</li>
-        <li>El equipo que <strong>empieza la ronda</strong> en la sala del monstruo lo combate: juega su turno con la regla del monstruo. Si acierta, <strong>gana la partida</strong>.</li>
+        <li>Al final de cada ronda, si han fallado <strong>3 equipos o más</strong>, el monstruo avanza una sala hacia los equipos.</li>
+        <li>No avanza si ya hay algún equipo en su sala.</li>
+        <li>Si entra en una sala con maldición, la empuja a la sala anterior. Si esa sala es la 1 o ya tiene otra maldición, la maldición se destruye.</li>
+        <li>El equipo que <strong>empieza la ronda</strong> en la sala del monstruo lo combate: juega su turno con la regla del monstruo. Si acierta, <strong>gana la partida</strong>. Si dos equipos lo vencen en la misma ronda, <strong>ganan los dos</strong>.</li>
         <li>Si nadie vence al monstruo al terminar la 5.ª ronda, gana el monstruo.</li>
         <li>La regla de cada monstruo está en la <a href="ayuda.html#monstruos">ayuda</a>.</li>
       </ul>
 
-      <h2>Casos que la app resuelve así</h2>
-      <div class="cajita">
-        <p class="nota">Estos detalles no estaban en el diseño original; la app los resuelve de esta forma y se pueden cambiar.</p>
-        <ul>
-          <li>Un equipo no puede pasar de largo al monstruo: si acierta estando justo antes de su sala, entra en ella y lo combate en la ronda siguiente.</li>
-          <li>Si ya hay equipos en la sala del monstruo, el monstruo no avanza (ya está combatiendo).</li>
-          <li>Si un monstruo empuja una maldición a una sala donde ya hay otra, conviven las dos.</li>
-          <li>Genio maligno: al ampliar su carta (o desde el turno del equipo que lo combate) hay un botón «Robar una maldición al azar». Sale una maldición que no esté ya en juego en esa ronda y se aplica en el turno de ese equipo.</li>
-          <li>Retractación de Galileo: en el turno aparece el botón «Palabra Maldita: retroceden», que cuenta como fallo y hace retroceder una sala.</li>
-          <li>En el tablero hay un apartado «Corregir posiciones» para arreglar a mano cualquier movimiento.</li>
-        </ul>
-      </div>
+      <h2>Ayudas de la app</h2>
+      <ul>
+        <li><strong>La Enciclopedia:</strong> en la fase de trampas aparece un reloj extra de 30 segundos.</li>
+        <li><strong>El genio maligno de Descartes:</strong> al ampliar su carta, o desde el turno del equipo que lo combate, hay un botón «Robar una maldición al azar». Cada equipo que lo combate roba la suya, y nunca sale una que ya esté en juego.</li>
+        <li><strong>La retractación de Galileo:</strong> en el turno aparece el botón «Palabra Maldita: retroceden», que cuenta como fallo y hace retroceder una sala.</li>
+        <li><strong>Volver al turno anterior</strong> deshace el último resultado por completo, también los movimientos.</li>
+        <li>En el tablero, «Corregir posiciones» permite arreglar a mano cualquier movimiento.</li>
+      </ul>
     </section>
   </main>
 </body>

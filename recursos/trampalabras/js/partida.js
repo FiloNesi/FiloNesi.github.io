@@ -16,7 +16,7 @@ function estadoNuevo() {
     equipos: NOMBRES_DEFECTO.map((n, i) => ({ nombre: n, sala: 1, color: COLORES[i] })),
     maldiciones: [], monstruo: null, ronda: 1,
     paso: "trampas", orden: [], turno: 0, salaInicio: [], resultados: {},
-    ganador: null, registro: []
+    ganador: null, ganadores: [], registro: [], deshacer: []
   };
 }
 function guardar() { localStorage.setItem(CLAVE, JSON.stringify(S)); }
@@ -33,9 +33,16 @@ const emblema = (i, clase = "emblema") => `<img class="${clase}" src="${EMBLEMAS
 const nombre = (i) => `<span class="ficha-nombre" style="--c:${COLORES[i]}">${emblema(i)}${esc(S.equipos[i].nombre)}</span>`;
 /* Ficha grande para el tablero: emblema y nombre debajo. */
 const fichaTablero = (i) => `<span class="ficha-tablero" style="--c:${COLORES[i]}" title="${esc(S.equipos[i].nombre)}">${emblema(i, "emblema-grande")}<span>${esc(S.equipos[i].nombre)}</span></span>`;
-function anotar(t) { S.registro.unshift(`Ronda ${S.ronda}: ${t}`); }
+const mayus = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+/* «al oráculo de Delfos», «a Guillermo de Ockham» */
+const aMonstruo = () => ("a " + enFrase(monstruo().nombre)).replace(/^a el /, "al ");
+function anotar(t) { S.registro.unshift(`Ronda ${S.ronda}: ${mayus(t)}`); }
 
-function pararReloj() { if (relojActivo) { relojActivo.destruir(); relojActivo = null; } }
+let relojExtra = null;
+function pararReloj() {
+  if (relojActivo) { relojActivo.destruir(); relojActivo = null; }
+  if (relojExtra) { relojExtra.destruir(); relojExtra = null; }
+}
 
 /* ---------- reglas de movimiento ---------- */
 function ordenRonda() {
@@ -94,7 +101,9 @@ function htmlRoboGenio(robo) {
     <p class="nota">${i !== undefined ? `La roba ${esc(S.equipos[i].nombre)}. ` : ""}Sale una maldición que no esté ya en juego en esta ronda.</p>
   </div>`;
 }
-const GENIO_MALIGNO = 4, ORACULO = 1, SOCRATES_TABANO = 3, GALILEO = 5;
+const GENIO_MALIGNO = 4, ORACULO = 1, SOCRATES_TABANO = 3, GALILEO = 5, ENCICLOPEDIA = 2;
+/* El monstruo avanza si fallan al menos estos equipos en una ronda. */
+const FALLOS_PARA_AVANZAR = 3;
 
 /* Todo lo que afecta al equipo i en esta ronda: maldiciones de su sala, monstruo y maldición del genio. */
 function efectos(i) {
@@ -133,8 +142,16 @@ function moverMonstruo() {
   const nueva = actual - 1;
   S.monstruo.sala = nueva;
   anotar(`el monstruo avanza a la sala ${nueva}.`);
+  /* Empuja la maldición a la sala anterior. Nunca hay maldición en la sala 1 ni dos en la misma sala:
+     si no cabe, se descarta. */
   S.maldiciones.filter((m) => m.sala === nueva).forEach((m) => {
-    if (nueva > 1) { m.sala = nueva - 1; anotar(`el monstruo empuja la maldición a la sala ${m.sala}.`); }
+    const destino = nueva - 1;
+    if (destino > 1 && !S.maldiciones.some((o) => o !== m && o.sala === destino)) {
+      m.sala = destino; anotar(`el monstruo empuja la maldición a la sala ${destino}.`);
+    } else {
+      S.maldiciones = S.maldiciones.filter((o) => o !== m);
+      anotar(`el monstruo destruye la maldición${m.revelada ? ` «${enFrase(maldicion(m.id).nombre)}»` : ""}: no cabe en la sala ${destino}.`);
+    }
   });
 }
 
@@ -152,6 +169,7 @@ const acciones = {
   empezar() { S.fase = "juego"; empezarRonda(); anotar("comienza la partida."); },
   aTurnos() { S.paso = "turno"; },
   resultado(acierto, retrocede = false) {
+    guardarParaDeshacer();
     const i = S.orden[S.turno];
     const e = S.equipos[i];
     S.resultados[i] = acierto;
@@ -159,11 +177,12 @@ const acciones = {
     const combate = S.salaInicio[i] === S.monstruo.sala;
     if (combate) {
       if (acierto) {
-        S.ganador = { tipo: "equipo", idx: i };
-        anotar(`${e.nombre} vence a ${monstruo().nombre}.`);
-        S.fase = "final"; return;
+        /* Si varios equipos vencen al monstruo en la misma ronda, ganan todos. */
+        S.ganadores = [...(S.ganadores || []), i];
+        anotar(`${e.nombre} vence ${aMonstruo()}.`);
+      } else {
+        anotar(`${e.nombre} no consigue vencer al monstruo.`);
       }
-      anotar(`${e.nombre} no consigue vencer al monstruo.`);
     } else if (acierto) {
       e.sala = Math.min(e.sala + 1, S.monstruo.sala, NUM_SALAS);
       anotar(`${e.nombre} acierta y pasa a la sala ${e.sala}.`);
@@ -180,10 +199,16 @@ const acciones = {
     if (S.turno >= S.orden.length) cerrarRonda();
   },
   deshacerTurno() {
-    /* Solo corrige la anotación del último resultado; las posiciones se ajustan a mano. */
-    if (S.turno > 0) { S.turno--; delete S.resultados[S.orden[S.turno]]; S.paso = "turno"; }
+    /* Vuelve al estado exacto de antes del último resultado: posiciones, monstruo y maldiciones. */
+    const pila = S.deshacer || [];
+    if (!pila.length) return;
+    const previo = JSON.parse(pila.pop());
+    previo.deshacer = pila;
+    S = previo;
   },
   siguienteRonda() {
+    S.deshacer = [];
+    if ((S.ganadores || []).length) { S.ganador = { tipo: "equipo", idx: S.ganadores }; S.fase = "final"; return; }
     if (S.ronda >= NUM_RONDAS) { S.ganador = { tipo: "monstruo" }; S.fase = "final"; return; }
     S.ronda++; empezarRonda();
   },
@@ -199,14 +224,20 @@ const acciones = {
   ajustarMonstruo(d) { S.monstruo.sala = Math.max(1, Math.min(NUM_SALAS, S.monstruo.sala + d)); }
 };
 
+function guardarParaDeshacer() {
+  const copia = { ...S, deshacer: [] };
+  S.deshacer = [...(S.deshacer || []), JSON.stringify(copia)].slice(-12);
+}
+
 function cerrarRonda() {
+  if ((S.ganadores || []).length) { anotar("¡el monstruo ha sido vencido!"); S.paso = "finRonda"; return; }
   const fallos = Object.values(S.resultados).filter((r) => !r).length;
-  if (fallos >= S.equipos.length / 2) {
+  if (fallos >= FALLOS_PARA_AVANZAR) {
     anotar(`han fallado ${fallos} de ${S.equipos.length} equipos.`);
     moverMonstruo();
     revelarMaldiciones();
   } else {
-    anotar(`solo han fallado ${fallos} equipos: el monstruo se queda quieto.`);
+    anotar(`han fallado ${fallos} de ${S.equipos.length} equipos: el monstruo se queda quieto (avanza con ${FALLOS_PARA_AVANZAR} fallos).`);
   }
   S.paso = "finRonda";
 }
@@ -309,6 +340,8 @@ function htmlPaso() {
         ${S.equipos.map((e, i) => `<li>${nombre(quienPone(i))} escribe <strong class="num">${trampasDeSala(S.salaInicio[i])}</strong> trampalabras para ${nombre(i)} <small>(sala ${S.salaInicio[i]})</small>${htmlEfectos(i, true)}</li>`).join("")}
       </ul>
       <div id="reloj"></div>
+      ${S.equipos.some((e, i) => efectos(i).maldiciones.includes(ENCICLOPEDIA))
+        ? `<p class="nota">La Enciclopedia da 30 segundos más al equipo que pone las trampas:</p><div id="reloj-extra"></div>` : ""}
       <button class="boton grande" data-accion="aTurnos">Pasar a las pistas →</button>`;
   }
   if (S.paso === "turno") {
@@ -318,7 +351,7 @@ function htmlPaso() {
       <p class="turno-de">Juega ${nombre(i)} <small>(sala ${S.salaInicio[i]} · ${trampasDeSala(S.salaInicio[i])} trampalabras)</small></p>
       <p class="nota">Cambiad de guía respecto a la ronda anterior. ${intentosMax(i)}</p>
       ${combate ? `<div class="alerta monstruo clicable" data-carta="monstruo" data-id="${S.monstruo.id}">
-          ⚔️ <strong>¡Combate contra ${esc(monstruo().nombre)}!</strong> ${esc(monstruo().regla)} Si aciertan, ganan la partida.
+          ⚔️ <strong>¡Combate contra ${esc(enFrase(monstruo().nombre))}!</strong> ${esc(monstruo().regla)} Si aciertan, ganan la partida.
           <span class="ver">Ver carta</span></div>` : ""}
       ${S.monstruo.id === GENIO_MALIGNO && combate ? ((S.genio || {})[i]
         ? `<p class="nota">Maldición robada para el combate contra el genio maligno:</p>`
@@ -332,7 +365,7 @@ function htmlPaso() {
         <button class="boton fallo grande" data-accion="resultado" data-valor="0">✘ No han acertado</button>
         ${activas.includes(GALILEO) ? `<button class="boton fallo grande" data-accion="resultado" data-valor="galileo">↩ Palabra Maldita: retroceden</button>` : ""}
       </div>
-      ${S.turno > 0 ? `<button class="enlace" data-accion="deshacerTurno">↶ Volver al turno anterior</button>` : ""}`;
+      ${(S.deshacer || []).length ? `<button class="enlace" data-accion="deshacerTurno">↶ Volver al turno anterior</button>` : ""}`;
   }
   /* finRonda */
   const res = S.orden.map((i) => `<li>${nombre(i)} ${S.resultados[i] ? "✔ acertó" : "✘ falló"}</li>`).join("");
@@ -367,10 +400,15 @@ function pantallaJuego() {
 function pantallaFinal() {
   const m = monstruo();
   const gana = S.ganador.tipo === "equipo";
+  const ids = gana ? [].concat(S.ganador.idx) : [];
+  const nombres = ids.map((i) => esc(S.equipos[i].nombre));
+  const lista = nombres.length > 1 ? nombres.slice(0, -1).join(", ") + " y " + nombres.at(-1) : nombres[0];
   return `<section class="panel final">
-    ${htmlImagenCarta(m, "monstruo")}
-    <h2>${gana ? `🏆 ¡${esc(S.equipos[S.ganador.idx].nombre)} gana!` : `👹 Gana ${esc(m.nombre)}`}</h2>
-    <p>${gana ? `Han vencido a ${esc(m.nombre)} en la ronda ${S.ronda}.` : `Ningún equipo ha vencido al monstruo en ${NUM_RONDAS} rondas.`}</p>
+    ${gana
+      ? `<div class="emblemas-ganadores">${ids.map((i) => `<figure>${emblema(i, "emblema-final")}<figcaption>${esc(S.equipos[i].nombre)}</figcaption></figure>`).join("")}</div>`
+      : htmlImagenCarta(m, "monstruo")}
+    <h2>${gana ? `🏆 ¡${nombres.length > 1 ? `Ganan ${lista}` : `Gana ${lista}`}!` : `👹 Gana ${esc(enFrase(m.nombre))}`}</h2>
+    <p>${gana ? `Han vencido ${esc(aMonstruo())} en la ronda ${S.ronda}.` : `Ningún equipo ha vencido al monstruo en ${NUM_RONDAS} rondas.`}</p>
     <button class="boton grande" data-accion="nueva">Jugar otra partida</button>
     <details><summary>Registro de la partida</summary><ol class="registro" reversed>${S.registro.map((t) => `<li>${esc(t)}</li>`).join("")}</ol></details>
   </section>`;
@@ -382,6 +420,8 @@ function render() {
   app.innerHTML = p();
   const r = document.getElementById("reloj");
   if (r) relojActivo = S.paso === "trampas" ? new Reloj(r, S.segTrampas, "Reloj de trampas") : new Reloj(r, S.segPistas, "Reloj de pistas");
+  const rx = document.getElementById("reloj-extra");
+  if (rx) relojExtra = new Reloj(rx, 30, "Reloj extra de La Enciclopedia");
   guardar();
 }
 

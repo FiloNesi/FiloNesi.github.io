@@ -15,6 +15,7 @@ class Reloj {
           <button type="button" data-a="reiniciar">↺ Reiniciar</button>
           <button type="button" data-a="menos" title="Quitar 5 s">−5 s</button>
           <button type="button" data-a="mas" title="Añadir 5 s">+5 s</button>
+          <button type="button" data-a="sonido" title="Activar o silenciar el pitido">${silencio() ? "🔇" : "🔊"}</button>
         </div>
       </div>`;
     this.cifra = this.el.querySelector(".reloj-cifra");
@@ -26,6 +27,7 @@ class Reloj {
       if (a === "reiniciar") this.reiniciar();
       if (a === "menos") this.ajustar(-5);
       if (a === "mas") this.ajustar(5);
+      if (a === "sonido") { localStorage.setItem("trampalabras-silencio", silencio() ? "" : "1"); e.target.textContent = silencio() ? "🔇" : "🔊"; }
     });
     this.pintar();
   }
@@ -75,8 +77,9 @@ function desbloquearAudio() {
     try { ctxAudio = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { /* sin sonido */ }
   }
 }
+function silencio() { return localStorage.getItem("trampalabras-silencio") === "1"; }
 function pitido(frecuencia, duracion) {
-  if (!ctxAudio) return;
+  if (!ctxAudio || silencio()) return;
   const o = ctxAudio.createOscillator(), g = ctxAudio.createGain();
   o.frequency.value = frecuencia;
   o.connect(g); g.connect(ctxAudio.destination);

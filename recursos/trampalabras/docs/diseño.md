@@ -25,8 +25,12 @@ Monstruos: 1 Oráculo de Delfos, 2 Guillermo de Ockham, 3 Sócrates el tábano, 
 
 Las reglas de cada carta están transcritas de las imágenes de Inés en `js/datos.js`.
 
-## Decisiones de la app (por confirmar)
-- Un equipo no puede pasar de largo al monstruo.
-- Si ya hay equipos en la sala del monstruo, este no avanza.
-- Dos maldiciones pueden compartir sala si el monstruo empuja una sobre otra.
-- Hay corrección manual de posiciones en el tablero.
+## Reglas confirmadas por Inés (13 dic 2026)
+- La palabra secreta la escoge un miembro del equipo que pone trampas y la entrega al guía rival.
+- Intento = cada palabra que dice cualquier miembro del equipo que adivina.
+- El monstruo avanza con 3 fallos o más; no avanza si ya tiene equipos en su sala; ningún equipo lo adelanta.
+- Si dos equipos lo vencen en la misma ronda, ganan los dos.
+- Nunca hay maldición en la sala 1 ni dos en la misma sala (si el monstruo empuja una y no cabe, se destruye).
+- La Enciclopedia: reloj extra de 30 s.
+- Ockham: 10 palabras como máximo por palabra secreta.
+- Genio maligno: una maldición por cada equipo que lo combate.
