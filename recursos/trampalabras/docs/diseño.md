@@ -23,7 +23,7 @@ Maldiciones: 1 Río de Heráclito, 2 La Enciclopedia, 3 Mayéutica de Sócrates,
 
 Monstruos: 1 Oráculo de Delfos, 2 Guillermo de Ockham, 3 Sócrates el tábano, 4 Genio maligno de Descartes, 5 Demonio de Laplace, 6 Leviatán de Hobbes.
 
-Las reglas concretas de cada carta están pendientes de copiar del documento de diseño completo a `js/datos.js`.
+Las reglas de cada carta están transcritas de las imágenes de Inés en `js/datos.js`.
 
 ## Decisiones de la app (por confirmar)
 - Un equipo no puede pasar de largo al monstruo.

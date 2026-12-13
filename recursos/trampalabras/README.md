@@ -10,31 +10,14 @@ Juego de palabras y filosofía para clase, con 4 equipos. La pantalla muestra el
 
 ## Imágenes
 
-Sube las imágenes a la carpeta `img/` con **exactamente** estos nombres (en minúsculas, sin tildes ni espacios). Mientras falte alguna, la app muestra un marcador provisional con el nombre de la carta.
+Las imágenes están en `img/` con estos nombres. Si cambias un nombre o añades una imagen, actualiza el campo `img` de la carta en `js/datos.js`.
 
-| Archivo | Qué es |
+| Carpeta | Contenido |
 |---|---|
-| `img/mazmorra-A.png` | Mazmorra del tablero A (fondo del tablero) |
-| `img/mazmorra-B.png` | Mazmorra del tablero B |
-| `img/dorso-maldicion.png` | Dorso de las maldiciones (boca abajo) |
-| `img/maldiciones/01-heraclito.png` | Río de Heráclito |
-| `img/maldiciones/02-enciclopedia.png` | La Enciclopedia |
-| `img/maldiciones/03-socrates.png` | Mayéutica de Sócrates |
-| `img/maldiciones/04-via-negativa.png` | Vía negativa |
-| `img/maldiciones/05-galileo.png` | Retractación de Galileo |
-| `img/maldiciones/06-eterno-retorno.png` | Eterno retorno |
-| `img/maldiciones/07-aristoteles.png` | Sustancia de Aristóteles |
-| `img/maldiciones/08-diogenes.png` | Diógenes el cínico |
-| `img/maldiciones/09-epoje.png` | Epojé escéptica |
-| `img/maldiciones/10-wittgenstein.png` | Silencio de Wittgenstein |
-| `img/monstruos/1-oraculo.png` | Oráculo de Delfos |
-| `img/monstruos/2-ockham.png` | Guillermo de Ockham |
-| `img/monstruos/3-socrates.png` | Sócrates el tábano |
-| `img/monstruos/4-genio-maligno.png` | Genio maligno de Descartes |
-| `img/monstruos/5-laplace.png` | Demonio de Laplace |
-| `img/monstruos/6-leviatan.png` | Leviatán de Hobbes |
-
-Si prefieres otros nombres, cambia el campo `img` de cada carta en `js/datos.js`.
+| `img/mazmorras/Mazmorra2.jpeg` … `Mazmorra6.jpeg` | Una sala por número de trampalabras. El tablero A usa 2-5 y el B, 3-6. |
+| `img/maldiciones/*.jpeg` | Las 10 maldiciones (apaisadas, 3:2) |
+| `img/monstruos/*.jpeg` | Los 6 monstruos (verticales, 2:3) |
+| `img/dorso-maldicion.png` | Opcional: dorso de las maldiciones boca abajo. Si no existe, se ve un dorso dibujado. |
 
 ## Cambiar reglas o dudas de una carta
 

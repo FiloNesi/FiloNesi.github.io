@@ -43,6 +43,26 @@ function empezarRonda() {
   S.orden = ordenRonda();
   S.salaInicio = S.equipos.map((e) => e.sala);
   S.turno = 0; S.resultados = {}; S.paso = "trampas";
+  /* Genio maligno: cada equipo que lo combate roba una maldición al azar para esta ronda. */
+  S.genio = {};
+  if (S.monstruo.id === GENIO_MALIGNO) {
+    S.equipos.forEach((e, i) => { if (S.salaInicio[i] === S.monstruo.sala) S.genio[i] = barajar(MALDICIONES)[0].id; });
+  }
+}
+const GENIO_MALIGNO = 4, ORACULO = 1, SOCRATES_TABANO = 3, GALILEO = 5;
+
+/* Todo lo que afecta al equipo i en esta ronda: maldiciones de su sala, monstruo y maldición del genio. */
+function efectos(i) {
+  const combate = S.salaInicio[i] === S.monstruo.sala;
+  const ms = maldicionesActivas(i).map((m) => m.id);
+  if (combate && S.genio && S.genio[i]) ms.push(S.genio[i]);
+  return { combate, maldiciones: ms };
+}
+function intentosMax(i) {
+  if (!efectos(i).combate) return "Máximo 5 intentos.";
+  if (S.monstruo.id === ORACULO) return "Máximo 3 intentos (Oráculo de Delfos).";
+  if (S.monstruo.id === SOCRATES_TABANO) return "Intentos ilimitados, pero cualquier jugador puede activar una trampa (Sócrates el tábano).";
+  return "Máximo 5 intentos.";
 }
 
 function revelarMaldiciones() {
@@ -86,7 +106,7 @@ const acciones = {
   resortear() { acciones.sortear(); },
   empezar() { S.fase = "juego"; empezarRonda(); anotar("comienza la partida."); },
   aTurnos() { S.paso = "turno"; },
-  resultado(acierto) {
+  resultado(acierto, retrocede = false) {
     const i = S.orden[S.turno];
     const e = S.equipos[i];
     S.resultados[i] = acierto;
@@ -104,8 +124,12 @@ const acciones = {
       anotar(`${e.nombre} acierta y pasa a la sala ${e.sala}.`);
       const nuevas = revelarMaldiciones();
       if (nuevas.length) setTimeout(() => abrirCarta("maldicion", nuevas[0], true), 50);
-    } else {
+    } else if (!retrocede) {
       anotar(`${e.nombre} no acierta y se queda en la sala ${e.sala}.`);
+    }
+    if (retrocede && e.sala > 1) {
+      e.sala--;
+      anotar(`${e.nombre} activa la Palabra Maldita de Galileo y retrocede a la sala ${e.sala}.`);
     }
     S.turno++;
     if (S.turno >= S.orden.length) cerrarRonda();
@@ -202,7 +226,7 @@ function htmlTablero() {
     const ms = S.maldiciones.filter((m) => m.sala === s);
     const equipos = S.equipos.map((e, i) => ({ e, i })).filter((x) => x.e.sala === s);
     const tipo = s === 1 ? "Salida" : s === SALA_MONSTRUO ? "Guarida" : "Sala";
-    salas.push(`<div class="sala ${S.monstruo.sala === s ? "con-monstruo" : ""}">
+    salas.push(`<div class="sala ${S.monstruo.sala === s ? "con-monstruo" : ""}" style="background-image:url('${imgSala(trampasDeSala(s))}')">
       <div class="sala-cabecera"><span>Sala ${s}</span><small>${tipo}</small></div>
       <div class="sala-numero" title="Trampalabras que recibe un equipo en esta sala">${trampasDeSala(s)}</div>
       <div class="sala-cartas">
@@ -214,8 +238,16 @@ function htmlTablero() {
       <div class="sala-equipos">${equipos.map(({ i }) => nombre(i)).join("")}</div>
     </div>`);
   }
-  return `<div class="tablero tablero-${S.tablero}" style="background-image:url('${TABLEROS[S.tablero].img}')">${salas.join("")}</div>
+  return `<div class="tablero tablero-${S.tablero}">${salas.join("")}</div>
     <p class="leyenda">El número grande de cada sala es cuántas trampalabras recibe el equipo que está en ella.</p>`;
+}
+
+/* Avisos de la fase de trampas: maldiciones y monstruos que cambian cómo se escriben. */
+function htmlEfectos(i) {
+  const { combate, maldiciones: ms } = efectos(i);
+  const chips = ms.map((id) => `<span class="chip maldicion clicable" data-carta="maldicion" data-id="${id}">☠️ ${esc(maldicion(id).nombre)}</span>`);
+  if (combate) chips.unshift(`<span class="chip monstruo clicable" data-carta="monstruo" data-id="${S.monstruo.id}">⚔️ ${esc(monstruo().nombre)}</span>`);
+  return chips.length ? `<div class="chips">${chips.join("")}</div>` : "";
 }
 
 function htmlPaso() {
@@ -223,28 +255,29 @@ function htmlPaso() {
     return `<h3>1 · Trampas</h3>
       <p>Todos los equipos escriben a la vez las trampalabras para el equipo siguiente de la rueda.</p>
       <ul class="lista-trampas">
-        ${S.equipos.map((e, i) => `<li>${nombre(quienPone(i))} escribe <strong class="num">${trampasDeSala(S.salaInicio[i])}</strong> trampalabras para ${nombre(i)} <small>(sala ${S.salaInicio[i]})</small></li>`).join("")}
+        ${S.equipos.map((e, i) => `<li>${nombre(quienPone(i))} escribe <strong class="num">${trampasDeSala(S.salaInicio[i])}</strong> trampalabras para ${nombre(i)} <small>(sala ${S.salaInicio[i]})</small>${htmlEfectos(i, true)}</li>`).join("")}
       </ul>
       <div id="reloj"></div>
       <button class="boton grande" data-accion="aTurnos">Pasar a las pistas →</button>`;
   }
   if (S.paso === "turno") {
     const i = S.orden[S.turno];
-    const combate = S.salaInicio[i] === S.monstruo.sala;
-    const activas = maldicionesActivas(i);
+    const { combate, maldiciones: activas } = efectos(i);
     return `<h3>2 · Pistas · turno ${S.turno + 1} de ${S.orden.length}</h3>
       <p class="turno-de">Juega ${nombre(i)} <small>(sala ${S.salaInicio[i]} · ${trampasDeSala(S.salaInicio[i])} trampalabras)</small></p>
-      <p class="nota">Cambiad de guía respecto a la ronda anterior. Máximo 5 intentos.</p>
+      <p class="nota">Cambiad de guía respecto a la ronda anterior. ${intentosMax(i)}</p>
       ${combate ? `<div class="alerta monstruo clicable" data-carta="monstruo" data-id="${S.monstruo.id}">
-          ⚔️ <strong>¡Combate contra ${esc(monstruo().nombre)}!</strong> Se aplica su regla. Si aciertan, ganan la partida.
-          <span class="ver">Ver regla</span></div>` : ""}
-      ${activas.map((m) => `<div class="alerta maldicion clicable" data-carta="maldicion" data-id="${m.id}">
-          ☠️ <strong>Maldición: ${esc(maldicion(m.id).nombre)}</strong>. Se aplica en este turno.
-          <span class="ver">Ver regla</span></div>`).join("")}
+          ⚔️ <strong>¡Combate contra ${esc(monstruo().nombre)}!</strong> ${esc(monstruo().regla)} Si aciertan, ganan la partida.
+          <span class="ver">Ver carta</span></div>` : ""}
+      ${S.monstruo.id === GENIO_MALIGNO && combate && (S.genio || {})[i] ? `<p class="nota">El genio maligno ha robado esta maldición para el combate:</p>` : ""}
+      ${activas.map((id) => `<div class="alerta maldicion clicable" data-carta="maldicion" data-id="${id}">
+          ☠️ <strong>Maldición: ${esc(maldicion(id).nombre)}</strong>. ${esc(maldicion(id).regla)}
+          <span class="ver">Ver carta</span></div>`).join("")}
       <div id="reloj"></div>
       <div class="botonera">
         <button class="boton exito grande" data-accion="resultado" data-valor="1">✔ Han acertado</button>
         <button class="boton fallo grande" data-accion="resultado" data-valor="0">✘ No han acertado</button>
+        ${activas.includes(GALILEO) ? `<button class="boton fallo grande" data-accion="resultado" data-valor="galileo">↩ Palabra Maldita: retroceden</button>` : ""}
       </div>
       ${S.turno > 0 ? `<button class="enlace" data-accion="deshacerTurno">↶ Volver al turno anterior</button>` : ""}`;
   }
@@ -306,7 +339,7 @@ function abrirCarta(tipo, id, recienRevelada = false) {
     ? `<h4>Dudas frecuentes</h4><dl>${c.dudas.map((d) => `<dt>${esc(d.p)}</dt><dd>${esc(d.r)}</dd>`).join("")}</dl>` : "";
   document.getElementById("modal-contenido").innerHTML = `
     ${recienRevelada ? `<p class="revelada">¡Se revela una maldición!</p>` : ""}
-    <div class="carta-ampliada">
+    <div class="carta-ampliada ${tipo}">
       ${htmlImagenCarta(c, tipo, "carta-grande")}
       <div>
         <p class="tipo">${tipo === "monstruo" ? "Monstruo" : "Maldición"} ${c.id}</p>
@@ -325,7 +358,7 @@ app.addEventListener("click", (ev) => {
   const b = ev.target.closest("[data-accion]");
   if (b) {
     const a = b.dataset.accion;
-    if (a === "resultado") acciones.resultado(b.dataset.valor === "1");
+    if (a === "resultado") acciones.resultado(b.dataset.valor === "1", b.dataset.valor === "galileo");
     else if (a === "ajustarEquipo") acciones.ajustarEquipo(b.dataset.i, +b.dataset.valor);
     else if (a === "ajustarMonstruo") acciones.ajustarMonstruo(+b.dataset.valor);
     else acciones[a]();
