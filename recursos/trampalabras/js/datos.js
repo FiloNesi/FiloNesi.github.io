@@ -18,6 +18,15 @@ const SALAS_MALDICION = [2, 3];
 const SALA_MONSTRUO = 4;
 const NUM_RONDAS = 5;
 
+/* Emblema de cada equipo, en el orden de la rueda (A, B, C, D).
+ * Los originales están en img/equipos/; aquí se usan copias recortadas de 256 px. */
+const EMBLEMAS = [
+  { nombre: "Lechuza de Minerva", img: "img/equipos/fichas/lechuza.png" },
+  { nombre: "Linterna de Diógenes", img: "img/equipos/fichas/linterna.png" },
+  { nombre: "Copa de cicuta de Sócrates", img: "img/equipos/fichas/cicuta.png" },
+  { nombre: "Martillo de Nietzsche", img: "img/equipos/fichas/martillo.png" }
+];
+
 const DORSO_MALDICION = "img/dorso-maldicion.png"; /* opcional: si no existe, se ve un dorso dibujado */
 
 const MALDICIONES = [
