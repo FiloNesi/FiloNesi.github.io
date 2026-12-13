@@ -228,7 +228,8 @@ function htmlTablero() {
     const tipo = s === 1 ? "Salida" : s === SALA_MONSTRUO ? "Guarida" : "Sala";
     const n = trampasDeSala(s);
     salas.push(`<div class="sala ${S.monstruo.sala === s ? "con-monstruo" : ""}">
-      <div class="sala-imagen" style="background-image:url('${imgSala(n)}')">
+      <div class="sala-imagen">
+        <div class="sala-fondo" style="background-image:url('${imgSala(n)}')"></div>
         <div class="sala-cartas">
           ${ms.map((m) => m.revelada
             ? `<div class="clicable" data-carta="maldicion" data-id="${m.id}">${htmlImagenCarta(maldicion(m.id), "maldicion", "carta-mini")}</div>`
