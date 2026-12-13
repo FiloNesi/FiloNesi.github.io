@@ -218,3 +218,5 @@ dd { margin: .1rem 0 0 1rem; }
   background: var(--c); color: #fff; font-weight: 700; border: 2px solid #fff; border-radius: 6px;
   padding: 0 .35rem; font-size: clamp(.6rem, .85vw, .9rem); box-shadow: 0 1px 3px rgba(0,0,0,.35);
 }
+
+.titulo-portada { color: inherit; text-decoration: none; }

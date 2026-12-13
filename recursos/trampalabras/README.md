@@ -2,7 +2,8 @@
 
 Juego de palabras y filosofía para clase, con 4 equipos. La pantalla muestra el tablero, las cartas y los relojes; las palabras secretas y las trampalabras van en papel.
 
-- Juego: `index.html` → https://filonesi.github.io/recursos/trampalabras/
+- Portada: `index.html` → https://filonesi.github.io/recursos/trampalabras/
+- Juego: `juego.html`
 - Reglas imprimibles: `reglas.html`
 - Ayuda de maldiciones y monstruos (con buscador): `ayuda.html`
 - Imprimibles: `imprimibles/tarjetas.html` (palabras secretas) e `imprimibles/hoja-trampas.html`
@@ -18,6 +19,7 @@ Las imágenes están en `img/` con estos nombres. Si cambias un nombre o añades
 | `img/maldiciones/*.jpeg` | Las 10 maldiciones (apaisadas, 3:2) |
 | `img/monstruos/*.jpeg` | Los 6 monstruos (verticales, 2:3) |
 | `img/equipos/*.png` | Emblemas de los equipos: A lechuza, B linterna, C cicuta, D martillo. El juego usa las copias recortadas de `img/equipos/fichas/` (256 px). |
+| `img/portada.jpg` | Carátula de la portada |
 | `img/dorso-maldicion.png` | Opcional: dorso de las maldiciones boca abajo. Si no existe, se ve un dorso dibujado. |
 
 ## Cambiar reglas o dudas de una carta
@@ -35,7 +37,8 @@ La ayuda y la carta ampliada del juego se actualizan solas.
 ## Archivos
 
 ```
-index.html            juego (inicio, sorteo, tablero, ronda guiada, final)
+index.html            portada (imagen de carátula, botones de reglas y partida)
+juego.html            juego (inicio, sorteo, tablero, ronda guiada, final)
 reglas.html           reglas imprimibles
 ayuda.html            fichas de cartas con dudas frecuentes y buscador
 css/estilos.css
