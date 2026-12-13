@@ -1,0 +1,340 @@
+/* Trampalabras filosófico · desarrollo de la partida
+ * Pantallas: inicio → sorteo → tablero con ronda guiada → final.
+ * El estado se guarda en el navegador: si se recarga la página, la partida sigue.
+ */
+const CLAVE = "trampalabras-partida-v1";
+const NOMBRES_DEFECTO = ["Equipo A", "Equipo B", "Equipo C", "Equipo D"];
+const COLORES = ["#d94841", "#2f7dd1", "#2f9e5b", "#d9a400"];
+
+const app = document.getElementById("app");
+let S = cargar() || estadoNuevo();
+let relojActivo = null;
+
+function estadoNuevo() {
+  return {
+    fase: "inicio", tablero: "A", segTrampas: 75, segPistas: 50,
+    equipos: NOMBRES_DEFECTO.map((n, i) => ({ nombre: n, sala: 1, color: COLORES[i] })),
+    maldiciones: [], monstruo: null, ronda: 1,
+    paso: "trampas", orden: [], turno: 0, salaInicio: [], resultados: {},
+    ganador: null, registro: []
+  };
+}
+function guardar() { localStorage.setItem(CLAVE, JSON.stringify(S)); }
+function cargar() { try { return JSON.parse(localStorage.getItem(CLAVE)); } catch (e) { return null; } }
+
+/* ---------- utilidades ---------- */
+const barajar = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const maldicion = (id) => MALDICIONES.find((m) => m.id === id);
+const monstruo = () => MONSTRUOS.find((m) => m.id === S.monstruo.id);
+const trampasDeSala = (sala) => TABLEROS[S.tablero].trampas[sala - 1];
+const quienPone = (i) => (i + S.equipos.length - 1) % S.equipos.length; // rueda A→B→C→D→A
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const nombre = (i) => `<span class="ficha-nombre" style="--c:${S.equipos[i].color}">${esc(S.equipos[i].nombre)}</span>`;
+function anotar(t) { S.registro.unshift(`Ronda ${S.ronda}: ${t}`); }
+
+function pararReloj() { if (relojActivo) { relojActivo.destruir(); relojActivo = null; } }
+
+/* ---------- reglas de movimiento ---------- */
+function ordenRonda() {
+  return S.equipos.map((e, i) => i).sort((a, b) => S.equipos[a].sala - S.equipos[b].sala || a - b);
+}
+
+function empezarRonda() {
+  S.orden = ordenRonda();
+  S.salaInicio = S.equipos.map((e) => e.sala);
+  S.turno = 0; S.resultados = {}; S.paso = "trampas";
+}
+
+function revelarMaldiciones() {
+  const nuevas = [];
+  S.maldiciones.forEach((m) => {
+    if (!m.revelada && S.equipos.some((e) => e.sala === m.sala)) {
+      m.revelada = true; nuevas.push(m.id);
+      anotar(`se revela la maldición «${maldicion(m.id).nombre}» en la sala ${m.sala}.`);
+    }
+  });
+  return nuevas;
+}
+
+/* Maldiciones que sufre el equipo i este turno: las reveladas de su sala que aún no ha sufrido. */
+function maldicionesActivas(i) {
+  return S.maldiciones.filter((m) => m.revelada && m.sala === S.salaInicio[i] && !m.sufridaPor.includes(i));
+}
+
+function moverMonstruo() {
+  const actual = S.monstruo.sala;
+  if (actual <= 1) { anotar("el monstruo ya está en la salida y no puede avanzar más."); return; }
+  if (S.equipos.some((e) => e.sala === actual)) { anotar("el monstruo no avanza: ya tiene equipos en su sala."); return; }
+  const nueva = actual - 1;
+  S.monstruo.sala = nueva;
+  anotar(`el monstruo avanza a la sala ${nueva}.`);
+  S.maldiciones.filter((m) => m.sala === nueva).forEach((m) => {
+    if (nueva > 1) { m.sala = nueva - 1; anotar(`el monstruo empuja la maldición a la sala ${m.sala}.`); }
+  });
+}
+
+/* ---------- acciones ---------- */
+const acciones = {
+  sortear() {
+    leerAjustes();
+    const ms = barajar(MALDICIONES).slice(0, SALAS_MALDICION.length);
+    S.maldiciones = ms.map((m, k) => ({ id: m.id, sala: SALAS_MALDICION[k], revelada: false, sufridaPor: [] }));
+    S.monstruo = { id: barajar(MONSTRUOS)[0].id, sala: SALA_MONSTRUO };
+    S.equipos.forEach((e) => (e.sala = 1));
+    S.fase = "sorteo"; S.registro = []; S.ronda = 1; S.ganador = null;
+  },
+  resortear() { acciones.sortear(); },
+  empezar() { S.fase = "juego"; empezarRonda(); anotar("comienza la partida."); },
+  aTurnos() { S.paso = "turno"; },
+  resultado(acierto) {
+    const i = S.orden[S.turno];
+    const e = S.equipos[i];
+    S.resultados[i] = acierto;
+    maldicionesActivas(i).forEach((m) => m.sufridaPor.push(i));
+    const combate = S.salaInicio[i] === S.monstruo.sala;
+    if (combate) {
+      if (acierto) {
+        S.ganador = { tipo: "equipo", idx: i };
+        anotar(`${e.nombre} vence a ${monstruo().nombre}.`);
+        S.fase = "final"; return;
+      }
+      anotar(`${e.nombre} no consigue vencer al monstruo.`);
+    } else if (acierto) {
+      e.sala = Math.min(e.sala + 1, S.monstruo.sala, NUM_SALAS);
+      anotar(`${e.nombre} acierta y pasa a la sala ${e.sala}.`);
+      const nuevas = revelarMaldiciones();
+      if (nuevas.length) setTimeout(() => abrirCarta("maldicion", nuevas[0], true), 50);
+    } else {
+      anotar(`${e.nombre} no acierta y se queda en la sala ${e.sala}.`);
+    }
+    S.turno++;
+    if (S.turno >= S.orden.length) cerrarRonda();
+  },
+  deshacerTurno() {
+    /* Solo corrige la anotación del último resultado; las posiciones se ajustan a mano. */
+    if (S.turno > 0) { S.turno--; delete S.resultados[S.orden[S.turno]]; S.paso = "turno"; }
+  },
+  siguienteRonda() {
+    if (S.ronda >= NUM_RONDAS) { S.ganador = { tipo: "monstruo" }; S.fase = "final"; return; }
+    S.ronda++; empezarRonda();
+  },
+  nueva() {
+    if (S.fase !== "inicio" && !confirm("¿Empezar una partida nueva? Se perderá la actual.")) return;
+    const ajustes = { tablero: S.tablero, segTrampas: S.segTrampas, segPistas: S.segPistas, nombres: S.equipos.map((e) => e.nombre) };
+    S = estadoNuevo();
+    Object.assign(S, { tablero: ajustes.tablero, segTrampas: ajustes.segTrampas, segPistas: ajustes.segPistas });
+    S.equipos.forEach((e, i) => (e.nombre = ajustes.nombres[i]));
+  },
+  /* Corrección manual de posiciones */
+  ajustarEquipo(i, d) { const e = S.equipos[+i]; e.sala = Math.max(1, Math.min(NUM_SALAS, e.sala + d)); revelarMaldiciones(); },
+  ajustarMonstruo(d) { S.monstruo.sala = Math.max(1, Math.min(NUM_SALAS, S.monstruo.sala + d)); }
+};
+
+function cerrarRonda() {
+  const fallos = Object.values(S.resultados).filter((r) => !r).length;
+  if (fallos >= S.equipos.length / 2) {
+    anotar(`han fallado ${fallos} de ${S.equipos.length} equipos.`);
+    moverMonstruo();
+    revelarMaldiciones();
+  } else {
+    anotar(`solo han fallado ${fallos} equipos: el monstruo se queda quieto.`);
+  }
+  S.paso = "finRonda";
+}
+
+function leerAjustes() {
+  const f = document.getElementById("form-inicio");
+  if (!f) return;
+  S.tablero = f.tablero.value;
+  S.segTrampas = +f.segTrampas.value;
+  S.segPistas = +f.segPistas.value;
+  S.equipos.forEach((e, i) => (e.nombre = f[`equipo${i}`].value.trim() || NOMBRES_DEFECTO[i]));
+}
+
+/* ---------- pantallas ---------- */
+function pantallaInicio() {
+  return `<section class="panel inicio">
+    <h2>Preparar la partida</h2>
+    <p class="aviso">Las palabras secretas y las trampalabras van <strong>en papel</strong>. La pantalla solo muestra el tablero, las cartas y los relojes.</p>
+    <form id="form-inicio" onsubmit="return false">
+      <fieldset><legend>Equipos (orden de la rueda)</legend>
+        <div class="rejilla-equipos">
+        ${S.equipos.map((e, i) => `<label style="--c:${e.color}"><span class="punto"></span>
+          <input name="equipo${i}" value="${esc(e.nombre)}" maxlength="24"></label>`).join("")}
+        </div>
+        <p class="nota">Las trampas pasan en rueda: ${S.equipos.map((e) => esc(e.nombre)).join(" → ")} → ${esc(S.equipos[0].nombre)}.</p>
+      </fieldset>
+      <fieldset><legend>Tablero</legend>
+        ${Object.entries(TABLEROS).map(([k, t]) => `<label class="opcion">
+          <input type="radio" name="tablero" value="${k}" ${S.tablero === k ? "checked" : ""}>
+          <strong>${t.nombre}</strong> · trampalabras por sala: ${t.trampas.join(", ")}</label>`).join("")}
+      </fieldset>
+      <fieldset><legend>Relojes</legend>
+        <label>Trampas: <output id="o-t">${S.segTrampas}</output> s
+          <input type="range" name="segTrampas" min="60" max="90" step="5" value="${S.segTrampas}" oninput="document.getElementById('o-t').textContent=this.value"></label>
+        <label>Pistas: <output id="o-p">${S.segPistas}</output> s
+          <input type="range" name="segPistas" min="45" max="60" step="5" value="${S.segPistas}" oninput="document.getElementById('o-p').textContent=this.value"></label>
+      </fieldset>
+      <button class="boton grande" data-accion="sortear">🎲 Sortear cartas</button>
+    </form>
+  </section>`;
+}
+
+function pantallaSorteo() {
+  const m = monstruo();
+  return `<section class="panel sorteo">
+    <h2>Sorteo</h2>
+    <p>Se han colocado <strong>${S.maldiciones.length} maldiciones boca abajo</strong> y el monstruo de esta partida.</p>
+    <div class="fila-cartas">
+      ${S.maldiciones.map((x) => `<figure>${htmlDorso()}<figcaption>Sala ${x.sala}</figcaption></figure>`).join("")}
+      <figure class="clicable" data-carta="monstruo" data-id="${m.id}">${htmlImagenCarta(m, "monstruo")}<figcaption>Sala ${S.monstruo.sala}: ${esc(m.nombre)}</figcaption></figure>
+    </div>
+    <div class="botonera">
+      <button class="boton secundario" data-accion="resortear">🎲 Volver a sortear</button>
+      <button class="boton grande" data-accion="empezar">Empezar la ronda 1 →</button>
+    </div>
+  </section>`;
+}
+
+function htmlTablero() {
+  const salas = [];
+  for (let s = 1; s <= NUM_SALAS; s++) {
+    const ms = S.maldiciones.filter((m) => m.sala === s);
+    const equipos = S.equipos.map((e, i) => ({ e, i })).filter((x) => x.e.sala === s);
+    const tipo = s === 1 ? "Salida" : s === SALA_MONSTRUO ? "Guarida" : "Sala";
+    salas.push(`<div class="sala ${S.monstruo.sala === s ? "con-monstruo" : ""}">
+      <div class="sala-cabecera"><span>Sala ${s}</span><small>${tipo}</small></div>
+      <div class="sala-numero" title="Trampalabras que recibe un equipo en esta sala">${trampasDeSala(s)}</div>
+      <div class="sala-cartas">
+        ${ms.map((m) => m.revelada
+          ? `<div class="clicable" data-carta="maldicion" data-id="${m.id}">${htmlImagenCarta(maldicion(m.id), "maldicion", "carta-mini")}</div>`
+          : htmlDorso("carta-mini")).join("")}
+        ${S.monstruo.sala === s ? `<div class="clicable" data-carta="monstruo" data-id="${S.monstruo.id}">${htmlImagenCarta(monstruo(), "monstruo", "carta-mini")}</div>` : ""}
+      </div>
+      <div class="sala-equipos">${equipos.map(({ i }) => nombre(i)).join("")}</div>
+    </div>`);
+  }
+  return `<div class="tablero tablero-${S.tablero}" style="background-image:url('${TABLEROS[S.tablero].img}')">${salas.join("")}</div>
+    <p class="leyenda">El número grande de cada sala es cuántas trampalabras recibe el equipo que está en ella.</p>`;
+}
+
+function htmlPaso() {
+  if (S.paso === "trampas") {
+    return `<h3>1 · Trampas</h3>
+      <p>Todos los equipos escriben a la vez las trampalabras para el equipo siguiente de la rueda.</p>
+      <ul class="lista-trampas">
+        ${S.equipos.map((e, i) => `<li>${nombre(quienPone(i))} escribe <strong class="num">${trampasDeSala(S.salaInicio[i])}</strong> trampalabras para ${nombre(i)} <small>(sala ${S.salaInicio[i]})</small></li>`).join("")}
+      </ul>
+      <div id="reloj"></div>
+      <button class="boton grande" data-accion="aTurnos">Pasar a las pistas →</button>`;
+  }
+  if (S.paso === "turno") {
+    const i = S.orden[S.turno];
+    const combate = S.salaInicio[i] === S.monstruo.sala;
+    const activas = maldicionesActivas(i);
+    return `<h3>2 · Pistas · turno ${S.turno + 1} de ${S.orden.length}</h3>
+      <p class="turno-de">Juega ${nombre(i)} <small>(sala ${S.salaInicio[i]} · ${trampasDeSala(S.salaInicio[i])} trampalabras)</small></p>
+      <p class="nota">Cambiad de guía respecto a la ronda anterior. Máximo 5 intentos.</p>
+      ${combate ? `<div class="alerta monstruo clicable" data-carta="monstruo" data-id="${S.monstruo.id}">
+          ⚔️ <strong>¡Combate contra ${esc(monstruo().nombre)}!</strong> Se aplica su regla. Si aciertan, ganan la partida.
+          <span class="ver">Ver regla</span></div>` : ""}
+      ${activas.map((m) => `<div class="alerta maldicion clicable" data-carta="maldicion" data-id="${m.id}">
+          ☠️ <strong>Maldición: ${esc(maldicion(m.id).nombre)}</strong>. Se aplica en este turno.
+          <span class="ver">Ver regla</span></div>`).join("")}
+      <div id="reloj"></div>
+      <div class="botonera">
+        <button class="boton exito grande" data-accion="resultado" data-valor="1">✔ Han acertado</button>
+        <button class="boton fallo grande" data-accion="resultado" data-valor="0">✘ No han acertado</button>
+      </div>
+      ${S.turno > 0 ? `<button class="enlace" data-accion="deshacerTurno">↶ Volver al turno anterior</button>` : ""}`;
+  }
+  /* finRonda */
+  const res = S.orden.map((i) => `<li>${nombre(i)} ${S.resultados[i] ? "✔ acertó" : "✘ falló"}</li>`).join("");
+  return `<h3>Fin de la ronda ${S.ronda}</h3>
+    <ul class="lista-resultados">${res}</ul>
+    <p>${esc(S.registro.slice(0, 3).reverse().map((t) => t.replace(/^Ronda \d+: /, "")).join(" "))}</p>
+    <button class="boton grande" data-accion="siguienteRonda">${S.ronda >= NUM_RONDAS ? "Ver el final →" : `Empezar la ronda ${S.ronda + 1} →`}</button>`;
+}
+
+function pantallaJuego() {
+  return `<section class="juego">
+    <div class="marcador-ronda">Ronda <strong>${S.ronda}</strong> de ${NUM_RONDAS}</div>
+    ${htmlTablero()}
+    <div class="columnas">
+      <div class="panel paso">${htmlPaso()}</div>
+      <aside class="panel lateral">
+        <details><summary>Corregir posiciones</summary>
+          <p class="nota">Por si hay que arreglar algo a mano.</p>
+          ${S.equipos.map((e, i) => `<div class="ajuste">${nombre(i)} sala ${e.sala}
+            <button data-accion="ajustarEquipo" data-i="${i}" data-valor="-1">−</button>
+            <button data-accion="ajustarEquipo" data-i="${i}" data-valor="1">+</button></div>`).join("")}
+          <div class="ajuste">Monstruo sala ${S.monstruo.sala}
+            <button data-accion="ajustarMonstruo" data-valor="-1">−</button>
+            <button data-accion="ajustarMonstruo" data-valor="1">+</button></div>
+        </details>
+        <details open><summary>Registro</summary><ol class="registro" reversed>${S.registro.map((t) => `<li>${esc(t)}</li>`).join("")}</ol></details>
+      </aside>
+    </div>
+  </section>`;
+}
+
+function pantallaFinal() {
+  const m = monstruo();
+  const gana = S.ganador.tipo === "equipo";
+  return `<section class="panel final">
+    ${htmlImagenCarta(m, "monstruo")}
+    <h2>${gana ? `🏆 ¡${esc(S.equipos[S.ganador.idx].nombre)} gana!` : `👹 Gana ${esc(m.nombre)}`}</h2>
+    <p>${gana ? `Han vencido a ${esc(m.nombre)} en la ronda ${S.ronda}.` : `Ningún equipo ha vencido al monstruo en ${NUM_RONDAS} rondas.`}</p>
+    <button class="boton grande" data-accion="nueva">Jugar otra partida</button>
+    <details><summary>Registro de la partida</summary><ol class="registro" reversed>${S.registro.map((t) => `<li>${esc(t)}</li>`).join("")}</ol></details>
+  </section>`;
+}
+
+function render() {
+  pararReloj();
+  const p = { inicio: pantallaInicio, sorteo: pantallaSorteo, juego: pantallaJuego, final: pantallaFinal }[S.fase];
+  app.innerHTML = p();
+  const r = document.getElementById("reloj");
+  if (r) relojActivo = S.paso === "trampas" ? new Reloj(r, S.segTrampas, "Reloj de trampas") : new Reloj(r, S.segPistas, "Reloj de pistas");
+  guardar();
+}
+
+/* ---------- carta ampliada ---------- */
+function abrirCarta(tipo, id, recienRevelada = false) {
+  const c = tipo === "monstruo" ? MONSTRUOS.find((m) => m.id === +id) : maldicion(+id);
+  const dudas = c.dudas.length
+    ? `<h4>Dudas frecuentes</h4><dl>${c.dudas.map((d) => `<dt>${esc(d.p)}</dt><dd>${esc(d.r)}</dd>`).join("")}</dl>` : "";
+  document.getElementById("modal-contenido").innerHTML = `
+    ${recienRevelada ? `<p class="revelada">¡Se revela una maldición!</p>` : ""}
+    <div class="carta-ampliada">
+      ${htmlImagenCarta(c, tipo, "carta-grande")}
+      <div>
+        <p class="tipo">${tipo === "monstruo" ? "Monstruo" : "Maldición"} ${c.id}</p>
+        <h3>${esc(c.nombre)}</h3>
+        <p class="idea"><em>${esc(c.idea)}</em></p>
+        <h4>Regla</h4><p>${esc(c.regla)}</p>
+        ${dudas}
+        <p><a href="ayuda.html#${tipo}-${c.id}" target="_blank" rel="noopener">Abrir en la ayuda →</a></p>
+      </div>
+    </div>`;
+  document.getElementById("modal-carta").showModal();
+}
+
+/* ---------- eventos ---------- */
+app.addEventListener("click", (ev) => {
+  const b = ev.target.closest("[data-accion]");
+  if (b) {
+    const a = b.dataset.accion;
+    if (a === "resultado") acciones.resultado(b.dataset.valor === "1");
+    else if (a === "ajustarEquipo") acciones.ajustarEquipo(b.dataset.i, +b.dataset.valor);
+    else if (a === "ajustarMonstruo") acciones.ajustarMonstruo(+b.dataset.valor);
+    else acciones[a]();
+    render();
+    return;
+  }
+  const c = ev.target.closest("[data-carta]");
+  if (c) abrirCarta(c.dataset.carta, c.dataset.id);
+});
+document.getElementById("btn-nueva").addEventListener("click", () => { acciones.nueva(); render(); });
+
+render();

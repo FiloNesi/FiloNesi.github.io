@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tarjetas de palabras secretas · Trampalabras filosófico</title>
+  <link rel="stylesheet" href="../css/estilos.css">
+  <style>
+    .hoja { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; background: #fff; color: #000; }
+    .tarjeta { border: 1px dashed #888; height: 5.2cm; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: .4cm; }
+    .tarjeta small { color: #777; font-size: 9pt; letter-spacing: .1em; text-transform: uppercase; }
+    .tarjeta strong { font-size: 20pt; margin-top: .3cm; }
+    textarea { width: 100%; min-height: 180px; font: inherit; padding: .6rem; border-radius: 8px; background: #1a1720; color: var(--texto); border: 1px solid #555; }
+    @media print { .tarjeta { break-inside: avoid; } }
+  </style>
+</head>
+<body class="pagina">
+  <header class="barra-superior">
+    <h1>Tarjetas de palabras secretas</h1>
+    <nav>
+      <a class="boton secundario" href="../index.html">← Volver al juego</a>
+      <button class="boton" onclick="print()">🖨 Imprimir</button>
+    </nav>
+  </header>
+  <main>
+    <section class="panel solo-pantalla">
+      <p>Escribe una palabra secreta por línea. Se generan tarjetas para recortar (9 por hoja). Las palabras se guardan en este navegador.</p>
+      <textarea id="palabras" placeholder="alma&#10;virtud&#10;razón&#10;libertad"></textarea>
+      <p class="nota">Si lo dejas vacío, se imprimen tarjetas en blanco para escribir a mano.</p>
+    </section>
+    <div class="hoja" id="hoja"></div>
+  </main>
+  <script>
+    const ta = document.getElementById("palabras"), hoja = document.getElementById("hoja");
+    const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    ta.value = localStorage.getItem("trampalabras-palabras") || "";
+    function pintar() {
+      localStorage.setItem("trampalabras-palabras", ta.value);
+      let ps = ta.value.split("\n").map((p) => p.trim()).filter(Boolean);
+      if (!ps.length) ps = Array(9).fill("");
+      hoja.innerHTML = ps.map((p) => `<div class="tarjeta"><small>Palabra secreta</small><strong>${esc(p) || "&nbsp;"}</strong></div>`).join("");
+    }
+    ta.addEventListener("input", pintar); pintar();
+  </script>
+</body>
+</html>
