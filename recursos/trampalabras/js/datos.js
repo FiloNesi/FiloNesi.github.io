@@ -86,34 +86,34 @@ const MALDICIONES = [
 ];
 
 const MONSTRUOS = [
-  { id: 1, nombre: "El oráculo de Delfos", autor: "Tradición griega", img: "img/monstruos/Oraculo_Delfos.jpeg",
+  { id: 1, nombre: "El oráculo de Delfos", autor: "Tradición griega", img: "img/monstruos/Oraculo_Delfos.jpeg", ficha: "img/fichas_monstruos/web/oraculo.png",
     idea: "La pitonisa solo responde a tres preguntas.",
     regla: "Solo podréis realizar 3 intentos (en vez de 5).", dudas: [
       { p: "¿Qué cuenta como intento?", r: "Cada palabra que dice cualquier miembro del equipo que adivina. Contra el oráculo solo hay 3." }
     ] },
-  { id: 2, nombre: "Guillermo de Ockham", autor: "Guillermo de Ockham", img: "img/monstruos/Navaja_Ockham.jpeg",
+  { id: 2, nombre: "Guillermo de Ockham", autor: "Guillermo de Ockham", img: "img/monstruos/Navaja_Ockham.jpeg", ficha: "img/fichas_monstruos/web/ockham.png",
     idea: "No multipliques las palabras sin necesidad.",
     regla: "El guía no puede decir más de 10 palabras.", dudas: [
       { p: "¿Las 10 palabras son para todo el combate?", r: "Son para cada palabra secreta. Si la adivinan, ganan." }
     ] },
-  { id: 3, nombre: "Sócrates, el tábano de Atenas", autor: "Sócrates", img: "img/monstruos/Socrates_tabano.jpeg",
+  { id: 3, nombre: "Sócrates, el tábano de Atenas", autor: "Sócrates", img: "img/monstruos/Socrates_tabano.jpeg", ficha: "img/fichas_monstruos/web/socrates.png",
     idea: "Sócrates os deja hablar todo lo que queráis… y os pilla en cada contradicción.",
     regla: "Podréis realizar tantos intentos como queráis, pero cualquier jugador (y no solo el guía) puede activar una trampa.", dudas: [
       { p: "¿El reloj sigue contando?", r: "Sí. Hay intentos ilimitados, pero solo mientras dura el reloj de pistas." },
       { p: "¿Quién puede activar una trampa?", r: "Cualquier jugador del equipo, no solo el guía." }
     ] },
-  { id: 4, nombre: "El genio maligno de Descartes", autor: "Descartes", img: "img/monstruos/GenioMaligno_Descartes.jpeg",
+  { id: 4, nombre: "El genio maligno de Descartes", autor: "Descartes", img: "img/monstruos/GenioMaligno_Descartes.jpeg", ficha: "img/fichas_monstruos/web/genio.png",
     idea: "¿Y si todo lo que creéis saber es un engaño?",
     regla: "Robad una carta de maldición al azar. Aplicad esta carta durante la ronda cuando luchéis contra el genio maligno.", dudas: [
       { p: "¿Cuántas maldiciones se roban?", r: "Una por cada equipo que combate al genio. Se roba con el botón de su carta y nunca sale una que ya esté en juego." },
       { p: "¿Y la regla del monstruo?", r: "Se aplican las dos a la vez: la del genio maligno y la de la maldición robada. Es el único monstruo con el que pasa." }
     ] },
-  { id: 5, nombre: "El demonio de Laplace", autor: "Laplace", img: "img/monstruos/Demonio_Laplace.jpeg",
+  { id: 5, nombre: "El demonio de Laplace", autor: "Laplace", img: "img/monstruos/Demonio_Laplace.jpeg", ficha: "img/fichas_monstruos/web/laplace.png",
     idea: "Conoce cada causa y cada efecto: sabe lo que vais a decir antes de que lo digáis.",
     regla: "Vuestros contrincantes podrán escribir 2 trampalabras en cada línea par.", dudas: [
       { p: "¿Qué es una línea par?", r: "Las líneas 2, 4 y 6 de la hoja de trampalabras. En cada una se pueden escribir dos." }
     ] },
-  { id: 6, nombre: "El Leviatán de Hobbes", autor: "Hobbes", img: "img/monstruos/Leviatan_Hobbes.jpeg",
+  { id: 6, nombre: "El Leviatán de Hobbes", autor: "Hobbes", img: "img/monstruos/Leviatan_Hobbes.jpeg", ficha: "img/fichas_monstruos/web/leviatan.png",
     idea: "La multitud entrega su voz a un único soberano.",
     regla: "Antes de leer la palabra, vuestro equipo elegirá a un soberano. Solo él podrá decir los intentos en voz alta. El resto de adivinadores deberá permanecer en silencio.", dudas: [
       { p: "¿Pueden hablar los demás?", r: "Solo el soberano dice los intentos en voz alta. El resto del equipo tiene que estar en silencio." }
