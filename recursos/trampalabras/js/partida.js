@@ -29,7 +29,10 @@ const monstruo = () => MONSTRUOS.find((m) => m.id === S.monstruo.id);
 const trampasDeSala = (sala) => TABLEROS[S.tablero].trampas[sala - 1];
 const quienPone = (i) => (i + S.equipos.length - 1) % S.equipos.length; // rueda A→B→C→D→A
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const nombre = (i) => `<span class="ficha-nombre" style="--c:${COLORES[i]}">${esc(S.equipos[i].nombre)}</span>`;
+const emblema = (i, clase = "emblema") => `<img class="${clase}" src="${EMBLEMAS[i].img}" alt="${EMBLEMAS[i].nombre}" title="${EMBLEMAS[i].nombre}">`;
+const nombre = (i) => `<span class="ficha-nombre" style="--c:${COLORES[i]}">${emblema(i)}${esc(S.equipos[i].nombre)}</span>`;
+/* Ficha grande para el tablero: emblema y nombre debajo. */
+const fichaTablero = (i) => `<span class="ficha-tablero" style="--c:${COLORES[i]}" title="${esc(S.equipos[i].nombre)}">${emblema(i, "emblema-grande")}<span>${esc(S.equipos[i].nombre)}</span></span>`;
 function anotar(t) { S.registro.unshift(`Ronda ${S.ronda}: ${t}`); }
 
 function pararReloj() { if (relojActivo) { relojActivo.destruir(); relojActivo = null; } }
@@ -225,7 +228,7 @@ function pantallaInicio() {
     <form id="form-inicio" onsubmit="return false">
       <fieldset><legend>Equipos (orden de la rueda)</legend>
         <div class="rejilla-equipos">
-        ${S.equipos.map((e, i) => `<label style="--c:${COLORES[i]}"><span class="punto"></span>
+        ${S.equipos.map((e, i) => `<label style="--c:${COLORES[i]}">${emblema(i, "emblema-inicio")}
           <input name="equipo${i}" value="${esc(e.nombre)}" maxlength="24"></label>`).join("")}
         </div>
         <p class="nota">Las trampas pasan en rueda: ${S.equipos.map((e) => esc(e.nombre)).join(" → ")} → ${esc(S.equipos[0].nombre)}.</p>
@@ -278,7 +281,7 @@ function htmlTablero() {
             : htmlDorso("carta-mini")).join("")}
           ${S.monstruo.sala === s ? `<div class="clicable" data-carta="monstruo" data-id="${S.monstruo.id}">${htmlImagenCarta(monstruo(), "monstruo", "carta-mini")}</div>` : ""}
         </div>
-        <div class="sala-equipos">${equipos.map(({ i }) => nombre(i)).join("")}</div>
+        <div class="sala-equipos">${equipos.map(({ i }) => fichaTablero(i)).join("")}</div>
       </div>
       <div class="sala-pie" title="Trampalabras que recibe un equipo en esta sala">
         <span class="num">${n}</span>

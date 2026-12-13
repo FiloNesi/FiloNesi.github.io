@@ -17,6 +17,7 @@ Las imágenes están en `img/` con estos nombres. Si cambias un nombre o añades
 | `img/mazmorras/Mazmorra2.jpeg` … `Mazmorra6.jpeg` | Una sala por número de trampalabras. El tablero A usa 2-5 y el B, 3-6. |
 | `img/maldiciones/*.jpeg` | Las 10 maldiciones (apaisadas, 3:2) |
 | `img/monstruos/*.jpeg` | Los 6 monstruos (verticales, 2:3) |
+| `img/equipos/*.png` | Emblemas de los equipos: A lechuza, B linterna, C cicuta, D martillo. El juego usa las copias recortadas de `img/equipos/fichas/` (256 px). |
 | `img/dorso-maldicion.png` | Opcional: dorso de las maldiciones boca abajo. Si no existe, se ve un dorso dibujado. |
 
 ## Cambiar reglas o dudas de una carta
