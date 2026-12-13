@@ -4,7 +4,7 @@
  */
 const CLAVE = "trampalabras-partida-v1";
 const NOMBRES_DEFECTO = ["Equipo A", "Equipo B", "Equipo C", "Equipo D"];
-const COLORES = ["#d94841", "#2f7dd1", "#2f9e5b", "#d9a400"];
+const COLORES = ["#b5523b", "#3f6e9e", "#4f7f52", "#a8842c"];
 
 const app = document.getElementById("app");
 let S = cargar() || estadoNuevo();
@@ -29,7 +29,7 @@ const monstruo = () => MONSTRUOS.find((m) => m.id === S.monstruo.id);
 const trampasDeSala = (sala) => TABLEROS[S.tablero].trampas[sala - 1];
 const quienPone = (i) => (i + S.equipos.length - 1) % S.equipos.length; // rueda A→B→C→D→A
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const nombre = (i) => `<span class="ficha-nombre" style="--c:${S.equipos[i].color}">${esc(S.equipos[i].nombre)}</span>`;
+const nombre = (i) => `<span class="ficha-nombre" style="--c:${COLORES[i]}">${esc(S.equipos[i].nombre)}</span>`;
 function anotar(t) { S.registro.unshift(`Ronda ${S.ronda}: ${t}`); }
 
 function pararReloj() { if (relojActivo) { relojActivo.destruir(); relojActivo = null; } }
@@ -183,7 +183,7 @@ function pantallaInicio() {
     <form id="form-inicio" onsubmit="return false">
       <fieldset><legend>Equipos (orden de la rueda)</legend>
         <div class="rejilla-equipos">
-        ${S.equipos.map((e, i) => `<label style="--c:${e.color}"><span class="punto"></span>
+        ${S.equipos.map((e, i) => `<label style="--c:${COLORES[i]}"><span class="punto"></span>
           <input name="equipo${i}" value="${esc(e.nombre)}" maxlength="24"></label>`).join("")}
         </div>
         <p class="nota">Las trampas pasan en rueda: ${S.equipos.map((e) => esc(e.nombre)).join(" → ")} → ${esc(S.equipos[0].nombre)}.</p>
@@ -226,20 +226,25 @@ function htmlTablero() {
     const ms = S.maldiciones.filter((m) => m.sala === s);
     const equipos = S.equipos.map((e, i) => ({ e, i })).filter((x) => x.e.sala === s);
     const tipo = s === 1 ? "Salida" : s === SALA_MONSTRUO ? "Guarida" : "Sala";
-    salas.push(`<div class="sala ${S.monstruo.sala === s ? "con-monstruo" : ""}" style="background-image:url('${imgSala(trampasDeSala(s))}')">
-      <div class="sala-cabecera"><span>Sala ${s}</span><small>${tipo}</small></div>
-      <div class="sala-numero" title="Trampalabras que recibe un equipo en esta sala">${trampasDeSala(s)}</div>
-      <div class="sala-cartas">
-        ${ms.map((m) => m.revelada
-          ? `<div class="clicable" data-carta="maldicion" data-id="${m.id}">${htmlImagenCarta(maldicion(m.id), "maldicion", "carta-mini")}</div>`
-          : htmlDorso("carta-mini")).join("")}
-        ${S.monstruo.sala === s ? `<div class="clicable" data-carta="monstruo" data-id="${S.monstruo.id}">${htmlImagenCarta(monstruo(), "monstruo", "carta-mini")}</div>` : ""}
+    const n = trampasDeSala(s);
+    salas.push(`<div class="sala ${S.monstruo.sala === s ? "con-monstruo" : ""}">
+      <div class="sala-imagen" style="background-image:url('${imgSala(n)}')">
+        <div class="sala-cartas">
+          ${ms.map((m) => m.revelada
+            ? `<div class="clicable" data-carta="maldicion" data-id="${m.id}">${htmlImagenCarta(maldicion(m.id), "maldicion", "carta-mini")}</div>`
+            : htmlDorso("carta-mini")).join("")}
+          ${S.monstruo.sala === s ? `<div class="clicable" data-carta="monstruo" data-id="${S.monstruo.id}">${htmlImagenCarta(monstruo(), "monstruo", "carta-mini")}</div>` : ""}
+        </div>
+        <div class="sala-equipos">${equipos.map(({ i }) => nombre(i)).join("")}</div>
       </div>
-      <div class="sala-equipos">${equipos.map(({ i }) => nombre(i)).join("")}</div>
+      <div class="sala-pie" title="Trampalabras que recibe un equipo en esta sala">
+        <span class="num">${n}</span>
+        <span class="txt"><strong>Sala ${s}</strong> · ${tipo}<br>trampalabras</span>
+      </div>
     </div>`);
   }
   return `<div class="tablero tablero-${S.tablero}">${salas.join("")}</div>
-    <p class="leyenda">El número grande de cada sala es cuántas trampalabras recibe el equipo que está en ella.</p>`;
+    <p class="leyenda">El número de cada sala es cuántas trampalabras recibe el equipo que está en ella. Toca una carta para verla en grande.</p>`;
 }
 
 /* Avisos de la fase de trampas: maldiciones y monstruos que cambian cómo se escriben. */
