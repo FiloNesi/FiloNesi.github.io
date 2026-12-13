@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600">
+  <defs>
+    <radialGradient id="perg" cx="50%" cy="45%" r="75%">
+      <stop offset="0" stop-color="#fbf3df"/><stop offset=".7" stop-color="#efe0bd"/><stop offset="1" stop-color="#d9c294"/>
+    </radialGradient>
+    <pattern id="greca" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M2 38 V2 H38 V30 H10 V10 H30 V22 H18" fill="none" stroke="#6e5a86" stroke-width="3.2" stroke-linecap="square"/>
+    </pattern>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#b08de0" stop-opacity=".55"/><stop offset="1" stop-color="#b08de0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="600" rx="28" fill="#5d4c72"/>
+  <rect x="14" y="14" width="872" height="572" rx="20" fill="url(#perg)"/>
+  <!-- banda de greca -->
+  <rect x="34" y="34" width="832" height="40" fill="url(#greca)"/>
+  <rect x="34" y="526" width="832" height="40" fill="url(#greca)"/>
+  <rect x="34" y="34" width="40" height="532" fill="url(#greca)"/>
+  <rect x="826" y="34" width="40" height="532" fill="url(#greca)"/>
+  <rect x="30" y="30" width="840" height="540" rx="6" fill="none" stroke="#6e5a86" stroke-width="3"/>
+  <rect x="80" y="80" width="740" height="440" rx="6" fill="none" stroke="#6e5a86" stroke-width="3"/>
+  <rect x="90" y="90" width="720" height="420" rx="4" fill="none" stroke="#b8892f" stroke-width="1.5"/>
+  <circle cx="450" cy="270" r="170" fill="url(#halo)"/>
+  <text x="450" y="355" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="250" font-weight="bold" fill="#5d4c72" stroke="#fbf3df" stroke-width="4" paint-order="stroke">?</text>
+  <text x="450" y="460" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="46" letter-spacing="10" fill="#4a3b5c">MALDICIÓN</text>
+  <path d="M330 478 H570" stroke="#b8892f" stroke-width="2"/>
+  <circle cx="450" cy="478" r="5" fill="#b8892f"/>
+</svg>

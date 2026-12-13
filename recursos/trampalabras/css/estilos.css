@@ -1,53 +1,68 @@
-/* Trampalabras filosófico · estilos (fondo blanco, colores neutros) */
-@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Sans+3:wght@400;600;700&display=swap");
+/* Trampalabras filosófico · estilos
+ * Estética de las cartas: pergamino claro, greca dorada (monstruos y emblemas) y morado (maldiciones). */
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap");
 
 :root {
-  --fondo: #ffffff;
-  --gris-1: #f6f6f5;
-  --gris-2: #e8e7e4;
-  --gris-3: #c9c7c2;
-  --texto: #222222;
-  --suave: #6b6b6b;
-  --tinta: #333333;          /* botones principales */
+  --fondo: #f7f0e1;          /* pergamino */
+  --gris-1: #fbf7ee;         /* papel de los paneles */
+  --gris-2: #e6d8b8;         /* bordes suaves */
+  --gris-3: #c9b48a;
+  --texto: #3a2e22;          /* tinta sepia */
+  --suave: #7a6a55;
+  --tinta: #3a2e22;
+  --oro: #b8892f;
+  --oro-claro: #d9b45e;
   --maldicion: #6e5a86;
   --monstruo: #9b4038;
   --exito: #3d7a55;
   --radio: 10px;
-  --sombra: 0 1px 3px rgba(0, 0, 0, .08);
-  --titulos: "DM Serif Display", Georgia, serif;
+  --sombra: 0 2px 10px rgba(80, 55, 20, .12);
+  --titulos: "Cinzel", Georgia, serif;
+  /* Greca dorada como las de los monstruos y los emblemas */
+  --greca: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12' viewBox='0 0 24 12'%3E%3Cpath d='M1 11V1h10v8H5V5h4' fill='none' stroke='%23b8892f' stroke-width='1.6'/%3E%3Cpath d='M13 11V1h10v8h-6V5h4' fill='none' stroke='%23b8892f' stroke-width='1.6'/%3E%3C/svg%3E");
   font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--fondo); color: var(--texto); line-height: 1.45; font-size: 18px; }
-a { color: var(--tinta); }
-h1, h2, h3 { font-family: var(--titulos); font-weight: normal; }
+body {
+  margin: 0; color: var(--texto); line-height: 1.45; font-size: 18px;
+  background: radial-gradient(ellipse at 50% 0%, #fdf8ec 0%, var(--fondo) 55%, #efe2c6 100%) fixed;
+}
+a { color: var(--maldicion); }
+h1, h2, h3 { font-family: var(--titulos); font-weight: 700; letter-spacing: .02em; }
 
 .barra-superior {
   display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem;
-  padding: .45rem 1.2rem; background: #fff; border-bottom: 1px solid var(--gris-2);
+  padding: .45rem 1.2rem 18px; background: var(--gris-1) var(--greca) repeat-x left bottom 3px / 24px 12px;
+  border-bottom: 1px solid var(--oro); box-shadow: 0 2px 8px rgba(80, 55, 20, .1);
   position: sticky; top: 0; z-index: 5;
 }
-.barra-superior h1 { margin: 0; font-size: 1.4rem; }
-.barra-superior h1 span { color: var(--suave); font-style: italic; }
+.barra-superior h1 { margin: 0; font-size: 1.35rem; }
+.barra-superior h1 span { color: var(--oro); }
 .barra-superior nav { display: flex; gap: .4rem; flex-wrap: wrap; }
 
 main { max-width: 1300px; margin: 0 auto; padding: 1rem; }
 
 .boton, .reloj button, .ajuste button {
-  display: inline-block; font: inherit; font-size: 1rem; cursor: pointer; text-decoration: none; font-weight: 600;
-  background: var(--tinta); color: #fff; border: 1px solid var(--tinta); border-radius: 8px; padding: .45rem 1rem;
+  display: inline-block; font: inherit; font-size: 1rem; cursor: pointer; text-decoration: none; font-weight: 700;
+  background: linear-gradient(#e2c06c, var(--oro)); color: #2e2414; border: 1px solid #8f6a22; border-radius: 8px;
+  padding: .45rem 1rem; box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 1px 2px rgba(80,55,20,.25);
 }
-.boton:hover, .reloj button:hover { filter: brightness(1.25); }
-.boton.secundario, .reloj-botones button:not(:first-child), .ajuste button { background: #fff; color: var(--texto); border-color: var(--gris-3); }
-.boton.secundario:hover { background: var(--gris-1); filter: none; }
+.boton:hover, .reloj button:hover { filter: brightness(1.07); }
+.boton.secundario, .reloj-botones button:not(:first-child), .ajuste button { background: var(--gris-1); color: var(--texto); border-color: var(--gris-3); box-shadow: none; }
+.boton.secundario:hover { background: #fff; filter: none; }
 .boton.grande { font-size: 1.15rem; padding: .7rem 1.4rem; }
-.boton.exito { background: var(--exito); border-color: var(--exito); }
-.boton.fallo { background: var(--monstruo); border-color: var(--monstruo); }
+.boton.exito { background: var(--exito); border-color: #2c5c3f; color: #fff; }
+.boton.fallo { background: var(--monstruo); border-color: #6f2b25; color: #fff; }
 .enlace { background: none; border: none; color: var(--suave); text-decoration: underline; cursor: pointer; font: inherit; margin-top: .6rem; }
 
-.panel { background: #fff; border: 1px solid var(--gris-2); border-radius: var(--radio); padding: 1.1rem 1.4rem; margin-bottom: 1rem; }
-.panel h2 { margin-top: 0; }
-.aviso { background: var(--gris-1); padding: .6rem 1rem; border-left: 4px solid var(--gris-3); border-radius: 6px; }
+/* Panel de pergamino con marco dorado doble, como las cartas */
+.panel {
+  background: var(--gris-1); border: 1px solid var(--oro); border-radius: var(--radio);
+  outline: 1px solid var(--gris-2); outline-offset: -6px; box-shadow: var(--sombra);
+  padding: 1.2rem 1.5rem; margin-bottom: 1rem;
+}
+.panel h2 { margin-top: 0; padding-bottom: 14px; background: var(--greca) repeat-x left bottom / 24px 12px; }
+.aviso { background: #f3e8cf; padding: .6rem 1rem; border-left: 4px solid var(--oro); border-radius: 6px; }
 .nota { color: var(--suave); font-size: .92rem; }
 .botonera { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 1rem; }
 
@@ -58,7 +73,7 @@ legend { color: var(--suave); padding: 0 .4rem; font-weight: 600; }
 .rejilla-equipos label { display: flex; align-items: center; gap: .5rem; }
 .punto { width: 16px; height: 16px; border-radius: 50%; background: var(--c); flex: none; }
 input[type=text], input[type=number], .rejilla-equipos input, textarea {
-  font: inherit; padding: .4rem .6rem; border-radius: 6px; border: 1px solid var(--gris-3); background: #fff; color: var(--texto); width: 100%;
+  font: inherit; padding: .4rem .6rem; border-radius: 6px; border: 1px solid var(--gris-3); background: #fffdf7; color: var(--texto); width: 100%;
 }
 .opcion { display: block; margin: .3rem 0; cursor: pointer; }
 input[type=range] { width: 100%; max-width: 320px; display: block; accent-color: var(--tinta); }
@@ -73,7 +88,7 @@ figcaption { margin-top: .4rem; color: var(--suave); }
 .carta-img.maldicion, .carta-img.dorso { width: 300px; }
 .carta-grande { width: 100%; max-width: 340px; }
 .carta-grande.maldicion { max-width: 100%; }
-.carta-img img, .carta-mini img, .carta-grande img { width: 100%; height: 100%; object-fit: contain; display: block; background: #fff; }
+.carta-img img, .carta-mini img, .carta-grande img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .marcador {
   width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center;
   text-align: center; padding: .4rem; gap: .2rem; color: #fff; border-radius: 8px; background: var(--maldicion);
@@ -146,11 +161,11 @@ main:has(.juego) { max-width: none; padding: .6rem 1rem; }
 .ajuste button { padding: .05rem .65rem; }
 
 /* Reloj */
-.reloj { background: var(--gris-1); border: 1px solid var(--gris-2); border-radius: var(--radio); padding: .8rem; margin: 1rem 0; text-align: center; }
+.reloj { background: #f1e6cc; border: 1px solid var(--oro); border-radius: var(--radio); padding: .8rem; margin: 1rem 0; text-align: center; }
 .reloj-titulo { color: var(--suave); }
 .reloj-cifra { font-size: clamp(3.2rem, 7vw, 5.5rem); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
 .reloj-barra { height: 8px; background: var(--gris-2); border-radius: 4px; overflow: hidden; margin: .4rem 0 .8rem; }
-.reloj-barra span { display: block; height: 100%; background: var(--tinta); transition: width 1s linear; }
+.reloj-barra span { display: block; height: 100%; background: linear-gradient(90deg, var(--oro-claro), var(--oro)); transition: width 1s linear; }
 .reloj-botones { display: flex; gap: .4rem; justify-content: center; flex-wrap: wrap; }
 .urgente .reloj-cifra { color: var(--monstruo); }
 .agotado .reloj-cifra { color: var(--monstruo); animation: latido .6s infinite alternate; }
@@ -162,7 +177,7 @@ main:has(.juego) { max-width: none; padding: .6rem 1rem; }
 .final h2 { font-size: 2.4rem; }
 
 /* Modal */
-dialog { background: #fff; color: var(--texto); border: 1px solid var(--gris-3); border-radius: var(--radio); max-width: 860px; width: 92vw; box-shadow: 0 10px 40px rgba(0,0,0,.25); }
+dialog { background: var(--gris-1); color: var(--texto); border: 2px solid var(--oro); outline: 1px solid var(--gris-2); outline-offset: -8px; border-radius: var(--radio); max-width: 860px; width: 92vw; box-shadow: 0 10px 40px rgba(0,0,0,.25); }
 dialog::backdrop { background: rgba(0,0,0,.45); }
 .carta-ampliada { display: grid; grid-template-columns: minmax(180px, 320px) 1fr; gap: 1.4rem; align-items: start; }
 .carta-ampliada.maldicion { grid-template-columns: 1fr; }
@@ -182,7 +197,7 @@ dialog form { text-align: right; margin-top: 1rem; }
 .buscador #buscador { font-size: 1.15rem; }
 .filtros { display: flex; gap: 1.2rem; margin-top: .6rem; flex-wrap: wrap; }
 .pagina main h2 { border-bottom: 1px solid var(--gris-2); padding-bottom: .3rem; margin-top: 2rem; }
-.ficha-ayuda { display: grid; grid-template-columns: 300px 1fr; gap: 1.4rem; background: #fff; border: 1px solid var(--gris-2); border-radius: var(--radio); padding: 1.2rem; margin-bottom: 1rem; scroll-margin-top: 80px; }
+.ficha-ayuda { display: grid; grid-template-columns: 300px 1fr; gap: 1.4rem; background: var(--gris-1); border: 1px solid var(--oro); outline: 1px solid var(--gris-2); outline-offset: -6px; border-radius: var(--radio); padding: 1.4rem; margin-bottom: 1rem; scroll-margin-top: 90px; box-shadow: var(--sombra); }
 .ficha-ayuda h3 { margin: 0 0 .3rem; font-size: 1.5rem; }
 .ficha-ayuda h4 { margin: .9rem 0 .2rem; }
 .ficha-ayuda .tipo { margin: 0; color: var(--suave); font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; }
@@ -225,3 +240,46 @@ dd { margin: .1rem 0 0 1rem; }
 .emblemas-ganadores { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; }
 .emblemas-ganadores figcaption { font-weight: 700; color: var(--texto); }
 .emblema-final { width: 200px; height: 200px; filter: drop-shadow(0 4px 8px rgba(0,0,0,.35)); }
+
+/* ---------- Pantalla de juego: tablero a la izquierda, turno a la derecha (sin scroll) ---------- */
+.juego { display: grid; grid-template-columns: minmax(0, 1fr) clamp(320px, 24vw, 430px); gap: 1rem; align-items: start; }
+.juego-tablero { min-width: 0; }
+.juego .tablero { width: min(100%, calc((100vh - 8.5rem) * 4 / 1.62)); }
+.juego .paso { position: sticky; top: 78px; max-height: calc(100vh - 90px); overflow: auto; margin: 0; }
+.juego .paso h3 { font-size: 1.25rem; margin-bottom: .4rem; }
+.juego .turno-de { font-size: 1.3rem; }
+.juego .reloj { margin: .7rem 0; padding: .6rem; }
+.juego .reloj-cifra { font-size: clamp(2.8rem, 4.2vw, 4.5rem); }
+.juego .botonera { margin-top: .6rem; }
+.juego .botonera .boton.grande { flex: 1 1 auto; font-size: 1.05rem; padding: .65rem .8rem; }
+.juego .lateral { margin-top: 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.juego .lateral details { margin: 0; }
+.marcador-ronda { font-family: var(--titulos); }
+.marcador-ronda strong { color: var(--oro); }
+@media (max-width: 1100px) {
+  .juego { grid-template-columns: 1fr; }
+  .juego .paso { position: static; max-height: none; }
+  .juego .lateral { grid-template-columns: 1fr; }
+}
+
+/* Fin de ronda: lo que ha hecho el monstruo, bien visible */
+.evento-monstruo { display: flex; gap: .8rem; align-items: center; background: #f8eeed; border: 2px solid var(--monstruo); border-radius: 10px; padding: .7rem; margin: .6rem 0; }
+.evento-monstruo.quieto { background: #eef4ef; border-color: var(--exito); }
+.evento-monstruo .carta-img { width: 70px; flex: none; }
+.evento-monstruo p { margin: 0; font-size: 1.1rem; font-weight: 600; }
+
+/* Preparación: franja de la portada y emblemas grandes */
+.inicio { padding-top: 0; overflow: hidden; }
+.franja-portada { aspect-ratio: 4.2 / 1; margin: 0 -1.5rem 1rem; background: url("../img/portada.jpg") center 3% / cover; border-bottom: 2px solid var(--oro); }
+.inicio .rejilla-equipos label { flex-direction: column; align-items: center; text-align: center; gap: .3rem; }
+.inicio .emblema-inicio { width: 92px; height: 92px; filter: drop-shadow(0 3px 4px rgba(0,0,0,.3)); }
+
+/* Sorteo: las cartas aparecen de una en una */
+.sorteo .fila-cartas figure { animation: aparecer .6s ease-out both; }
+.sorteo .fila-cartas figure:nth-child(2) { animation-delay: .35s; }
+.sorteo .fila-cartas figure:nth-child(3) { animation-delay: .7s; }
+@keyframes aparecer { from { opacity: 0; transform: translateY(18px) rotateY(80deg); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .sorteo .fila-cartas figure { animation: none; } }
+
+/* Portada */
+.credito strong { color: var(--texto); }

@@ -27,7 +27,7 @@ const EMBLEMAS = [
   { nombre: "Martillo de Nietzsche", img: "img/equipos/fichas/martillo.png" }
 ];
 
-const DORSO_MALDICION = "img/dorso-maldicion.png"; /* opcional: si no existe, se ve un dorso dibujado */
+const DORSO_MALDICION = "img/dorso-maldicion.svg"; /* dorso de las maldiciones boca abajo */
 
 const MALDICIONES = [
   { id: 1, nombre: "El río de Heráclito", autor: "Heráclito", img: "img/maldiciones/Rio_Heraclito.jpeg",
