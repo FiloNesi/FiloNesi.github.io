@@ -90,7 +90,7 @@ main:has(.juego) { max-width: none; padding: .6rem 1rem; }
 .marcador-ronda strong { color: var(--texto); font-size: 1.6rem; font-family: var(--titulos); font-weight: normal; }
 .tablero {
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 0;
-  width: min(100%, calc((100vh - 9rem) * 4 * .9)); margin: 0 auto;
+  width: min(100%, calc((100vh - 9rem) * 4 / 1.6)); margin: 0 auto;
 }
 .sala { display: flex; flex-direction: column; }
 /* Las losetas se giran 90º para que el camino una unas salas con otras en horizontal. */
@@ -99,14 +99,15 @@ main:has(.juego) { max-width: none; padding: .6rem 1rem; }
 .sala:first-child .sala-imagen { border-radius: var(--radio) 0 0 var(--radio); }
 .sala:last-child .sala-imagen { border-radius: 0 var(--radio) var(--radio) 0; }
 .sala.con-monstruo .sala-imagen::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 4px var(--monstruo); pointer-events: none; border-radius: inherit; }
-/* Cartas en el centro de la sala, sin tapar los escudos de las esquinas */
+/* Cartas de maldición y monstruo en una fila encima de cada sala */
+.sala { container-type: inline-size; }
 .sala-cartas {
-  position: absolute; inset: 22% 14% 28%; display: flex; gap: 4%; flex-wrap: wrap;
-  justify-content: center; align-items: center;
+  height: 52cqw; min-height: 0; display: flex; gap: 3%; justify-content: center; align-items: flex-end;
+  padding: 0 4% 3%;
 }
 .sala-cartas > .clicable { display: contents; }
-.carta-mini { width: 62%; }
-.carta-mini.monstruo { width: auto; height: 100%; }
+.carta-mini { height: 100%; width: auto; max-width: 92%; }
+.carta-mini.maldicion, .carta-mini.dorso { height: auto; width: 74%; align-self: flex-end; }
 .carta-mini .marcador { font-size: clamp(.55rem, 1vw, .9rem); }
 /* Fichas de equipo en la franja inferior */
 .sala-equipos {

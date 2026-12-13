@@ -273,14 +273,14 @@ function htmlTablero() {
     const tipo = s === 1 ? "Salida" : s === SALA_MONSTRUO ? "Guarida" : "Sala";
     const n = trampasDeSala(s);
     salas.push(`<div class="sala ${S.monstruo.sala === s ? "con-monstruo" : ""}">
+      <div class="sala-cartas">
+        ${ms.map((m) => m.revelada
+          ? `<div class="clicable" data-carta="maldicion" data-id="${m.id}">${htmlImagenCarta(maldicion(m.id), "maldicion", "carta-mini")}</div>`
+          : htmlDorso("carta-mini")).join("")}
+        ${S.monstruo.sala === s ? `<div class="clicable" data-carta="monstruo" data-id="${S.monstruo.id}">${htmlImagenCarta(monstruo(), "monstruo", "carta-mini")}</div>` : ""}
+      </div>
       <div class="sala-imagen">
         <div class="sala-fondo" style="background-image:url('${imgSala(n)}')"></div>
-        <div class="sala-cartas">
-          ${ms.map((m) => m.revelada
-            ? `<div class="clicable" data-carta="maldicion" data-id="${m.id}">${htmlImagenCarta(maldicion(m.id), "maldicion", "carta-mini")}</div>`
-            : htmlDorso("carta-mini")).join("")}
-          ${S.monstruo.sala === s ? `<div class="clicable" data-carta="monstruo" data-id="${S.monstruo.id}">${htmlImagenCarta(monstruo(), "monstruo", "carta-mini")}</div>` : ""}
-        </div>
         <div class="sala-equipos">${equipos.map(({ i }) => fichaTablero(i)).join("")}</div>
       </div>
       <div class="sala-pie" title="Trampalabras que recibe un equipo en esta sala">
