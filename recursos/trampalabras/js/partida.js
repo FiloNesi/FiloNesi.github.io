@@ -319,10 +319,11 @@ function htmlTablero() {
         ${ms.map((m) => m.revelada
           ? `<div class="clicable" data-carta="maldicion" data-id="${m.id}">${htmlImagenCarta(maldicion(m.id), "maldicion", "carta-mini")}</div>`
           : htmlDorso("carta-mini")).join("")}
-        ${S.monstruo.sala === s ? `<div class="clicable" data-carta="monstruo" data-id="${S.monstruo.id}">${htmlImagenCarta(monstruo(), "monstruo", "carta-mini")}</div>` : ""}
+        ${s === SALA_MONSTRUO ? `<div class="clicable" data-carta="monstruo" data-id="${S.monstruo.id}">${htmlImagenCarta(monstruo(), "monstruo", "carta-mini")}</div>` : ""}
       </div>
       <div class="sala-imagen">
         <div class="sala-fondo" style="background-image:url('${imgSala(n)}')"></div>
+        ${S.monstruo.sala === s ? `<button type="button" class="ficha-monstruo clicable" data-carta="monstruo" data-id="${S.monstruo.id}" title="${esc(monstruo().nombre)}"><img src="${monstruo().ficha}" alt="Ficha del monstruo: ${esc(monstruo().nombre)}"></button>` : ""}
         <div class="sala-equipos">${equipos.map(({ i }) => fichaTablero(i)).join("")}</div>
       </div>
       <div class="sala-pie" title="Trampalabras que recibe un equipo en esta sala">

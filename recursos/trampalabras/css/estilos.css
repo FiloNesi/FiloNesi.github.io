@@ -283,3 +283,15 @@ dd { margin: .1rem 0 0 1rem; }
 
 /* Portada */
 .credito strong { color: var(--texto); }
+
+/* Ficha del monstruo: se mueve por el tablero; la carta se queda sobre la guarida */
+.ficha-monstruo {
+  position: absolute; top: 6%; left: 50%; transform: translateX(-50%); width: 40%; padding: 0; border: 0; background: none; cursor: pointer;
+  border-radius: 50%; z-index: 2; animation: halo-monstruo 2.4s ease-in-out infinite;
+}
+.ficha-monstruo img { display: block; width: 100%; height: auto; filter: drop-shadow(0 4px 6px rgba(0,0,0,.6)); }
+@keyframes halo-monstruo {
+  0%, 100% { box-shadow: 0 0 10px 3px rgba(150, 40, 40, .55), 0 0 0 2px rgba(217, 180, 94, .6); }
+  50% { box-shadow: 0 0 26px 10px rgba(170, 40, 40, .75), 0 0 0 2px rgba(217, 180, 94, .9); }
+}
+@media (prefers-reduced-motion: reduce) { .ficha-monstruo { animation: none; box-shadow: 0 0 18px 6px rgba(160, 40, 40, .65); } }
