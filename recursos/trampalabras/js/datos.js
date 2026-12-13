@@ -105,7 +105,8 @@ const MONSTRUOS = [
   { id: 4, nombre: "El genio maligno de Descartes", autor: "Descartes", img: "img/monstruos/GenioMaligno_Descartes.jpeg",
     idea: "¿Y si todo lo que creéis saber es un engaño?",
     regla: "Robad una carta de maldición al azar. Aplicad esta carta durante la ronda cuando luchéis contra el genio maligno.", dudas: [
-      { p: "¿Cuántas maldiciones se roban?", r: "Una por cada equipo que combate al genio. Se roba con el botón de su carta y nunca sale una que ya esté en juego." }
+      { p: "¿Cuántas maldiciones se roban?", r: "Una por cada equipo que combate al genio. Se roba con el botón de su carta y nunca sale una que ya esté en juego." },
+      { p: "¿Y la regla del monstruo?", r: "Se aplican las dos a la vez: la del genio maligno y la de la maldición robada. Es el único monstruo con el que pasa." }
     ] },
   { id: 5, nombre: "El demonio de Laplace", autor: "Laplace", img: "img/monstruos/Demonio_Laplace.jpeg",
     idea: "Conoce cada causa y cada efecto: sabe lo que vais a decir antes de que lo digáis.",

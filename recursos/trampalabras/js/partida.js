@@ -142,17 +142,10 @@ function moverMonstruo() {
   const nueva = actual - 1;
   S.monstruo.sala = nueva;
   anotar(`el monstruo avanza a la sala ${nueva}.`);
-  /* Empuja la maldición a la sala anterior. Nunca hay maldición en la sala 1 ni dos en la misma sala:
-     si no cabe, se descarta. */
-  S.maldiciones.filter((m) => m.sala === nueva).forEach((m) => {
-    const destino = nueva - 1;
-    if (destino > 1 && !S.maldiciones.some((o) => o !== m && o.sala === destino)) {
-      m.sala = destino; anotar(`el monstruo empuja la maldición a la sala ${destino}.`);
-    } else {
-      S.maldiciones = S.maldiciones.filter((o) => o !== m);
-      anotar(`el monstruo destruye la maldición${m.revelada ? ` «${enFrase(maldicion(m.id).nombre)}»` : ""}: no cabe en la sala ${destino}.`);
-    }
-  });
+  /* Empuja la maldición de su nueva sala a la anterior, en cadena: el monstruo y una maldición
+     nunca comparten sala, ni dos maldiciones tampoco. La que tendría que salir de la mazmorra se descarta. */
+  empujarMaldicion(nueva);
+  revelarMaldiciones();
 }
 
 /* ---------- acciones ---------- */
@@ -235,11 +228,28 @@ function cerrarRonda() {
   if (fallos >= FALLOS_PARA_AVANZAR) {
     anotar(`han fallado ${fallos} de ${S.equipos.length} equipos.`);
     moverMonstruo();
-    revelarMaldiciones();
   } else {
     anotar(`han fallado ${fallos} de ${S.equipos.length} equipos: el monstruo se queda quieto (avanza con ${FALLOS_PARA_AVANZAR} fallos).`);
   }
   S.paso = "finRonda";
+}
+
+const SALA_MINIMA_MALDICION = 1; // las empujadas pueden caer en la sala 1
+
+function empujarMaldicion(sala) {
+  const m = S.maldiciones.find((o) => o.sala === sala);
+  if (!m) return;
+  const destino = sala - 1;
+  const nombre = m.revelada ? ` «${enFrase(maldicion(m.id).nombre)}»` : "";
+  if (destino < SALA_MINIMA_MALDICION) {
+    S.maldiciones = S.maldiciones.filter((o) => o !== m);
+    anotar(`la maldición${nombre} no puede retroceder más y se descarta.`);
+    return;
+  }
+  empujarMaldicion(destino); // primero se aparta la que hubiera detrás
+  m.sala = destino;
+  m.sufridaPor = []; // se aplica a quien esté en su nueva sala, como si hubiera llegado a ella
+  anotar(`el monstruo empuja la maldición${nombre} a la sala ${destino}.`);
 }
 
 function leerAjustes() {

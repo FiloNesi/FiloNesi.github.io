@@ -13,7 +13,7 @@ Adaptación para clase de un juego de palabras con trampas, con temática filos�
 2. Pistas: empieza el equipo más atrasado (empate: orden de la rueda). Reloj de 45-60 s, hasta 5 intentos. Si aciertan, avanzan una sala. El guía rota.
 
 ## Monstruo y maldiciones
-- El monstruo avanza una sala si falla al menos la mitad de los equipos. Si entra en una sala con maldición, la empuja hacia los equipos.
+- El monstruo avanza una sala si falla al menos la mitad de los equipos. Si entra en una sala con maldición, la empuja a la sala anterior, en cadena si allí hay otra. El monstruo y una maldición nunca comparten sala.
 - La maldición se revela cuando un equipo llega a su sala y se aplica solo en la primera ronda en esa sala.
 - El equipo que empieza la ronda en la sala del monstruo lo combate con su regla; si acierta, gana.
 - Si nadie lo vence en la 5.ª ronda, gana el monstruo.
@@ -30,7 +30,9 @@ Las reglas de cada carta están transcritas de las imágenes de Inés en `js/dat
 - Intento = cada palabra que dice cualquier miembro del equipo que adivina.
 - El monstruo avanza con 3 fallos o más; no avanza si ya tiene equipos en su sala; ningún equipo lo adelanta.
 - Si dos equipos lo vencen en la misma ronda, ganan los dos.
-- Nunca hay maldición en la sala 1 ni dos en la misma sala (si el monstruo empuja una y no cabe, se destruye).
+- Al empezar nunca hay maldición en la sala 1; nunca dos en la misma sala.
+- Empuje en cadena: la maldición que tendría que retroceder más allá de la sala 1 se descarta. Una maldición empujada que cae en la sala de un equipo se revela y se le aplica en su siguiente ronda allí.
+- Con el genio maligno el equipo aplica la regla del monstruo y la de la maldición robada a la vez.
 - La Enciclopedia: reloj extra de 30 s.
 - Ockham: 10 palabras como máximo por palabra secreta.
 - Genio maligno: una maldición por cada equipo que lo combate.
