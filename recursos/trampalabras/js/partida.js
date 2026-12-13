@@ -254,6 +254,7 @@ function leerAjustes() {
 /* ---------- pantallas ---------- */
 function pantallaInicio() {
   return `<section class="panel inicio">
+    <div class="franja-portada" role="img" aria-label="Trampalabras filosófico"></div>
     <h2>Preparar la partida</h2>
     <p class="aviso">Las palabras secretas y las trampalabras van <strong>en papel</strong>. La pantalla solo muestra el tablero, las cartas y los relojes.</p>
     <form id="form-inicio" onsubmit="return false">
@@ -332,6 +333,18 @@ function htmlEfectos(i) {
   return chips.length ? `<div class="chips">${chips.join("")}</div>` : "";
 }
 
+/* Resumen del monstruo al acabar la ronda, sacado del registro de esa ronda. */
+function htmlEventoMonstruo() {
+  const pre = `Ronda ${S.ronda}: `;
+  const lineas = S.registro.filter((t) => t.startsWith(pre) && /monstruo|maldición/i.test(t) && !/vence|no consigue/.test(t))
+    .map((t) => t.slice(pre.length)).reverse();
+  const avanza = lineas.some((t) => t.includes("avanza a la sala"));
+  return `<div class="evento-monstruo ${avanza ? "" : "quieto"}">
+    ${htmlImagenCarta(monstruo(), "monstruo")}
+    <div>${lineas.map((t) => `<p>${esc(t)}</p>`).join("")}</div>
+  </div>`;
+}
+
 function htmlPaso() {
   if (S.paso === "trampas") {
     return `<h3>1 · Trampas</h3>
@@ -371,17 +384,16 @@ function htmlPaso() {
   const res = S.orden.map((i) => `<li>${nombre(i)} ${S.resultados[i] ? "✔ acertó" : "✘ falló"}</li>`).join("");
   return `<h3>Fin de la ronda ${S.ronda}</h3>
     <ul class="lista-resultados">${res}</ul>
-    <p>${esc(S.registro.slice(0, 3).reverse().map((t) => t.replace(/^Ronda \d+: /, "")).join(" "))}</p>
+    ${htmlEventoMonstruo()}
     <button class="boton grande" data-accion="siguienteRonda">${S.ronda >= NUM_RONDAS ? "Ver el final →" : `Empezar la ronda ${S.ronda + 1} →`}</button>`;
 }
 
 function pantallaJuego() {
   return `<section class="juego">
-    <div class="marcador-ronda">Ronda <strong>${S.ronda}</strong> de ${NUM_RONDAS}</div>
-    ${htmlTablero()}
-    <div class="columnas">
-      <div class="panel paso">${htmlPaso()}</div>
-      <aside class="panel lateral">
+    <div class="juego-tablero">
+      <div class="marcador-ronda">Ronda <strong>${S.ronda}</strong> de ${NUM_RONDAS}</div>
+      ${htmlTablero()}
+      <aside class="lateral">
         <details><summary>Corregir posiciones</summary>
           <p class="nota">Por si hay que arreglar algo a mano.</p>
           ${S.equipos.map((e, i) => `<div class="ajuste">${nombre(i)} sala ${e.sala}
@@ -391,9 +403,10 @@ function pantallaJuego() {
             <button data-accion="ajustarMonstruo" data-valor="-1">−</button>
             <button data-accion="ajustarMonstruo" data-valor="1">+</button></div>
         </details>
-        <details open><summary>Registro</summary><ol class="registro" reversed>${S.registro.map((t) => `<li>${esc(t)}</li>`).join("")}</ol></details>
+        <details><summary>Registro</summary><ol class="registro" reversed>${S.registro.map((t) => `<li>${esc(t)}</li>`).join("")}</ol></details>
       </aside>
     </div>
+    <div class="panel paso">${htmlPaso()}</div>
   </section>`;
 }
 
