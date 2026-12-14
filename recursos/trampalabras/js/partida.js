@@ -142,9 +142,9 @@ function moverMonstruo() {
   const nueva = actual - 1;
   S.monstruo.sala = nueva;
   anotar(`el monstruo avanza a la sala ${nueva}.`);
-  /* Empuja la maldición de su nueva sala a la anterior, en cadena: el monstruo y una maldición
-     nunca comparten sala, ni dos maldiciones tampoco. La que tendría que salir de la mazmorra se descarta. */
-  empujarMaldicion(nueva);
+  /* Todas las maldiciones retroceden una sala hacia los equipos. Así el monstruo y una maldición
+     nunca comparten sala, ni dos maldiciones tampoco. La que tendría que salir de la sala 1 se descarta. */
+  retrocederMaldiciones();
   revelarMaldiciones();
 }
 
@@ -236,20 +236,19 @@ function cerrarRonda() {
 
 const SALA_MINIMA_MALDICION = 1; // las empujadas pueden caer en la sala 1
 
-function empujarMaldicion(sala) {
-  const m = S.maldiciones.find((o) => o.sala === sala);
-  if (!m) return;
-  const destino = sala - 1;
-  const nombre = m.revelada ? ` «${enFrase(maldicion(m.id).nombre)}»` : "";
-  if (destino < SALA_MINIMA_MALDICION) {
-    S.maldiciones = S.maldiciones.filter((o) => o !== m);
-    anotar(`la maldición${nombre} no puede retroceder más y se descarta.`);
-    return;
-  }
-  empujarMaldicion(destino); // primero se aparta la que hubiera detrás
-  m.sala = destino;
-  m.sufridaPor = []; // se aplica a quien esté en su nueva sala, como si hubiera llegado a ella
-  anotar(`el monstruo empuja la maldición${nombre} a la sala ${destino}.`);
+function retrocederMaldiciones() {
+  [...S.maldiciones].sort((a, b) => a.sala - b.sala).forEach((m) => {
+    const destino = m.sala - 1;
+    const nombre = m.revelada ? ` «${maldicion(m.id).nombre}»` : "";
+    if (destino < SALA_MINIMA_MALDICION) {
+      S.maldiciones = S.maldiciones.filter((o) => o !== m);
+      anotar(`la maldición${nombre} no puede retroceder más y se descarta.`);
+      return;
+    }
+    m.sala = destino;
+    m.sufridaPor = []; // se aplica a quien esté en su nueva sala, como si hubiera llegado a ella
+    anotar(`el monstruo hace retroceder la maldición${nombre} a la sala ${destino}.`);
+  });
 }
 
 function leerAjustes() {
