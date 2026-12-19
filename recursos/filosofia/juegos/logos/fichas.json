@@ -401,7 +401,7 @@
    "ejemplo": false,
    "id": "tu1-08",
    "nivel": "dificil",
-   "pista": "Investiga los principios últimos de la realidad.",
+   "pista": "Aristóteles la llamó «filosofía primera».",
    "q": [
     {
      "p": "Estudia el ser en cuanto ser.",
@@ -416,8 +416,8 @@
      "r": "La teodicea"
     },
     {
-     "p": "Etimológicamente, lo que está «más allá de la física».",
-     "r": "La metafísica"
+     "p": "No le interesan las partes, sino los principios últimos de toda la…",
+     "r": "Realidad"
     }
    ],
    "tema": "¿Qué es la filosofía?",
