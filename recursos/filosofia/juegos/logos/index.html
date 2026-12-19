@@ -87,7 +87,7 @@ ol.qs .hex{font-size:clamp(16px,1.6vw,22px);margin-top:.1em}
 
 /* ficha con el diseño de la carta */
 .gwrap{display:grid;grid-template-columns:auto minmax(220px,300px);gap:clamp(16px,3vw,40px);justify-content:center;align-items:center;max-width:1240px;margin:0 auto}
-.ficha{position:relative;height:calc(100vh - 140px);height:calc(100dvh - 140px);min-height:420px;aspect-ratio:793/1082;max-width:100%;background:url(ficha.webp) center/100% 100% no-repeat;container-type:size;filter:drop-shadow(0 18px 40px rgba(0,0,0,.45))}
+.ficha{--w:max(310px,min(calc((100vh - 140px) * 0.733),calc(100vw - 400px)));position:relative;width:var(--w);height:calc(var(--w) * 1.3644);background:url(ficha.webp) center/100% 100% no-repeat;container-type:size;filter:drop-shadow(0 18px 40px rgba(0,0,0,.45))}
 .slot{position:absolute;left:31%;width:44%;height:8.4%;display:flex;flex-direction:column;justify-content:center;text-align:center;color:#2a2452;font:500 2.25cqh/1.12 "Alegreya Sans",sans-serif;overflow:hidden}
 #q0{top:17.6%}#q1{top:32.4%}#q2{top:47.2%}#q3{top:61.9%}
 .slot .ans{color:#b4472f;font-family:Cinzel,serif;font-weight:700;font-size:.92em;margin-top:2px}
@@ -100,7 +100,7 @@ ol.qs .hex{font-size:clamp(16px,1.6vw,22px);margin-top:.1em}
 .gside .box{margin:0;width:100%;font-size:clamp(17px,1.6vw,22px)}
 .gbtns{display:grid;gap:8px;width:100%}
 .gend{grid-column:1/-1}
-@media(max-width:760px){.gwrap{grid-template-columns:minmax(0,1fr)}.ficha{height:auto;width:100%;min-height:0}}
+@media(max-width:760px){.gwrap{grid-template-columns:minmax(0,1fr)}.ficha{--w:calc(100vw - 40px);justify-self:center}}
 
 /* editor */
 .ed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;max-width:1240px;margin:0 auto}
@@ -202,6 +202,12 @@ ol.qs .hex{font-size:clamp(16px,1.6vw,22px);margin-top:.1em}
           <select id="eFilt" aria-label="Filtrar por curso"><option value="">Todos los cursos</option><option value="1">1º Bachillerato</option><option value="2">2º Bachillerato</option></select>
           <button id="eNew" class="main" type="button">Nueva</button>
         </div>
+        <div class="fl">
+          <select id="eTema" aria-label="Filtrar por tema"><option value="">Todos los temas</option></select>
+          <select id="eNivel" aria-label="Filtrar por nivel"><option value="">Todos los niveles</option><option value="facil">Fácil</option><option value="medio">Medio</option><option value="dificil">Difícil</option></select>
+        </div>
+        <input id="eBus" type="search" placeholder="Buscar en preguntas, respuestas, pistas o vínculo" aria-label="Buscar fichas" style="margin-bottom:8px">
+        <p class="note" id="eCount" style="margin:0 0 8px"></p>
         <div class="list" id="eList"></div>
         <div class="acts" style="margin-top:14px">
           <button id="eExp" type="button">Exportar fichas</button>
@@ -363,11 +369,17 @@ const ro=new ResizeObserver(()=>{ if(S.view==='game'&&cur()) for(let i=0;i<4;i++
 /* --- editor --- */
 $('fQs').innerHTML=[0,1,2,3].map(i=>`<div class="qrow" style="margin-bottom:10px"><span class="hex">${i+1}</span><div><label for="fP${i}">Pregunta ${i+1}</label><input id="fP${i}" required></div><div><label for="fR${i}">Respuesta</label><input id="fR${i}" required></div></div>`).join('');
 function renderList(){
-  const c=$('eFilt').value, list=fichas.filter(f=>!c||f.curso===c).sort((a,b)=>(a.curso+a.tema+a.vinculo).localeCompare(b.curso+b.tema+b.vinculo,'es'));
-  $('eList').innerHTML = !loaded ? '<p class="note">Cargando fichas…</p>' : list.length ? list.map(f=>`<div class="row${editing===f.id?' on':''}"><div><strong>${esc(f.vinculo)}${f.ejemplo?'<span class="tag">ejemplo</span>':''}</strong><span>${esc(CUR[f.curso])} · ${esc(f.tema)} · ${esc(NIV[f.nivel]||'')}</span></div><button type="button" data-ed="${esc(f.id)}">Editar</button></div>`).join('') : '<p class="note">Todavía no hay fichas. Crea la primera con el formulario.</p>';
+  const c=$('eFilt').value, tv=$('eTema').value, nv=$('eNivel').value, q=norm($('eBus').value.trim());
+  const ts=c?temas(c):[...new Set([...temas('1'),...temas('2')])];
+  $('eTema').innerHTML='<option value="">Todos los temas</option>'+ts.map(t=>`<option${t===tv?' selected':''}>${esc(t)}</option>`).join('');
+  const t=ts.includes(tv)?tv:'';
+  const list=fichas.filter(f=>(!c||f.curso===c)&&(!t||f.tema===t)&&(!nv||f.nivel===nv)&&(!q||norm([f.vinculo,f.pista,f.tema,...(f.q||[]).flatMap(x=>[x.p,x.r])].join(' ')).includes(q))).sort((a,b)=>(a.curso+a.tema+a.vinculo).localeCompare(b.curso+b.tema+b.vinculo,'es'));
+  $('eCount').textContent=loaded?`${list.length} de ${fichas.length} fichas`:'';
+  $('eList').innerHTML = !loaded ? '<p class="note">Cargando fichas…</p>' : list.length ? list.map(f=>`<div class="row${editing===f.id?' on':''}"><div><strong>${esc(f.vinculo)}${f.ejemplo?'<span class="tag">ejemplo</span>':''}</strong><span>${esc(CUR[f.curso])} · ${esc(f.tema)} · ${esc(NIV[f.nivel]||'')}</span></div><button type="button" data-ed="${esc(f.id)}">Editar</button></div>`).join('') : (fichas.length?'<p class="note">Ninguna ficha coincide con el filtro.</p>':'<p class="note">Todavía no hay fichas. Crea la primera con el formulario.</p>');
   $('temasList').innerHTML=temas($('fCurso').value).map(t=>`<option value="${esc(t)}">`).join('');
 }
-$('eFilt').onchange=renderList;
+$('eFilt').onchange=renderList; $('eTema').onchange=renderList; $('eNivel').onchange=renderList; $('eBus').addEventListener('input',renderList);
+function norm(x){ return String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
 $('fCurso').onchange=renderList;
 $('eList').addEventListener('click', e=>{ const id=e.target.dataset?.ed; if(id) load(fichas.find(f=>f.id===id)); });
 function load(f){
