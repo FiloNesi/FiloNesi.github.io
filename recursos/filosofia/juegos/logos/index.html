@@ -76,6 +76,22 @@ ol.qs .hex{font-size:clamp(16px,1.6vw,22px);margin-top:.1em}
 .empty{text-align:center;padding:30px 10px}
 .empty h2{font-size:clamp(28px,4vw,44px);color:var(--gold2);margin-bottom:12px}
 
+/* ficha con el diseño de la carta */
+.gwrap{display:grid;grid-template-columns:auto minmax(220px,300px);gap:clamp(16px,3vw,40px);justify-content:center;align-items:center;max-width:1240px;margin:0 auto}
+.ficha{position:relative;height:calc(100vh - 140px);height:calc(100dvh - 140px);min-height:420px;aspect-ratio:793/1082;max-width:100%;background:url(ficha.webp) center/100% 100% no-repeat;container-type:size;filter:drop-shadow(0 18px 40px rgba(0,0,0,.45))}
+.slot{position:absolute;left:31%;width:44%;height:8.4%;display:flex;flex-direction:column;justify-content:center;text-align:center;color:#2a2452;font:500 2.25cqh/1.12 "Alegreya Sans",sans-serif;overflow:hidden}
+#q0{top:17.6%}#q1{top:32.4%}#q2{top:47.2%}#q3{top:61.9%}
+.slot .ans{color:#b4472f;font-family:Cinzel,serif;font-weight:700;font-size:.92em;margin-top:2px}
+.vinc{position:absolute;left:10%;width:80%;top:72.5%;height:14%;display:grid;place-items:center;text-align:center;padding:2% 5%;background:#f8eed8;border:3px double #c9a35a;border-radius:14px;box-shadow:0 0 0 4px #2a2452,0 10px 30px rgba(0,0,0,.4);color:#2a2452;font:700 3.2cqh/1.1 Cinzel,serif}
+.vinc small{display:block;font:500 1.6cqh "Alegreya Sans",sans-serif;color:#8a6a2c;margin-bottom:4px}
+.plaque{position:absolute;left:34%;width:32.5%;top:92%;height:4.6%;display:grid;place-items:center;color:#2a2452;font:700 1.55cqh Cinzel,serif}
+.gside{display:grid;gap:14px;justify-items:center;align-content:center}
+.gside .meta{justify-content:center;margin:0}
+.gside .box{margin:0;width:100%;font-size:clamp(17px,1.6vw,22px)}
+.gbtns{display:grid;gap:8px;width:100%}
+.gend{grid-column:1/-1}
+@media(max-width:760px){.gwrap{grid-template-columns:minmax(0,1fr)}.ficha{height:auto;width:100%;min-height:0}}
+
 /* editor */
 .ed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;max-width:1240px;margin:0 auto}
 .panel{background:rgba(21,18,43,.6);border:1px solid rgba(216,180,106,.4);border-radius:16px;padding:20px}
@@ -145,17 +161,26 @@ ol.qs .hex{font-size:clamp(16px,1.6vw,22px);margin-top:.1em}
 
   <!-- Juego -->
   <section id="vGame" hidden>
-    <div class="card">
-      <span class="gem"></span>
-      <div id="gBody"></div>
+    <div class="gwrap">
+      <div class="ficha" id="gFicha">
+        <div class="slot" id="q0"></div><div class="slot" id="q1"></div><div class="slot" id="q2"></div><div class="slot" id="q3"></div>
+        <div class="vinc" id="gVinc" hidden></div>
+        <div class="plaque" id="gNum"></div>
+      </div>
+      <div class="gside" id="gSide">
+        <div class="meta" id="gMeta"></div>
+        <div class="timer"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="rgba(21,18,43,.55)" stroke="rgba(216,180,106,.25)" stroke-width="8"/><circle class="arc" cx="60" cy="60" r="54" fill="none" stroke="var(--gold)" stroke-width="8" stroke-linecap="round" stroke-dasharray="339.29" stroke-dashoffset="0"/></svg><div class="t"></div></div>
+        <div class="box hint" id="gHint" hidden></div>
+        <div class="gbtns">
+          <button id="bPause" type="button">Pausar</button>
+          <button id="bHint" class="coral" type="button">Pista (+30 s)</button>
+          <button id="bSol" type="button">Mostrar solución</button>
+          <button id="bNext" class="main" type="button">Siguiente ficha</button>
+        </div>
+        <div class="keys">Espacio pausa · P pista · S solución · N siguiente</div>
+      </div>
+      <div class="empty gend" id="gEnd" hidden><h2>No quedan fichas</h2><p>Ya habéis jugado todas las fichas de esta selección.</p><p><button class="main" id="again" type="button">Volver al inicio</button></p></div>
     </div>
-    <div class="controls">
-      <button id="bPause" type="button">Pausar</button>
-      <button id="bHint" class="coral" type="button">Pista (+30 s)</button>
-      <button id="bSol" type="button">Mostrar solución</button>
-      <button id="bNext" class="main" type="button">Siguiente ficha</button>
-    </div>
-    <div class="keys">Teclado: espacio pausa · P pista · S solución · N siguiente ficha</div>
   </section>
 
   <!-- Editor -->
@@ -295,39 +320,34 @@ function drawTimer(){
 /* --- juego --- */
 function cur(){ return fichas.find(f=>f.id===S.order[S.idx]); }
 function newFicha(){ S.hint=false; S.sol=false; renderGame(); if(cur()) startTimer(60); }
+function fit(el,max,min){ let z=max; el.style.fontSize=z+'cqh'; while(el.scrollHeight>el.clientHeight+1 && z>min){ z-=0.1; el.style.fontSize=z.toFixed(2)+'cqh'; } }
 function renderGame(){
-  const f=cur(), b=$('gBody');
-  const btns=['bPause','bHint','bSol','bNext'];
-  if(!f){
-    stop();
-    b.innerHTML=`<div class="empty"><h2>No quedan fichas</h2><p>Ya habéis jugado todas las fichas de esta selección.</p><p><button class="main" id="again" type="button">Volver al inicio</button></p></div>`;
-    $('again').onclick=()=>show('start');
-    btns.forEach(x=>$(x).disabled=true); return;
-  }
+  const f=cur(), btns=['bPause','bHint','bSol','bNext'];
+  $('gEnd').hidden=!!f; $('gFicha').hidden=!f; $('gSide').hidden=!f;
+  if(!f){ stop(); return; }
   btns.forEach(x=>$(x).disabled=false);
-  $('bHint').disabled=S.hint||S.sol;
-  $('bSol').disabled=S.sol;
+  $('bHint').disabled=S.hint||S.sol; $('bSol').disabled=S.sol;
   $('bNext').textContent = S.idx+1<S.order.length ? 'Siguiente ficha' : 'Terminar';
-  b.innerHTML=`
-    <div class="meta"><span class="chip">${esc(CUR[f.curso])}</span><span class="chip">${esc(f.tema)}</span><span class="chip">${esc(NIV[f.nivel]||'')}</span><span>Ficha ${S.idx+1} de ${S.order.length}</span></div>
-    <div class="game">
-      <ol class="qs">${(f.q||[]).map((q,i)=>`<li><span class="hex">${i+1}</span><span>${esc(q.p)}${S.sol?`<span class="ans">${esc(q.r)}</span>`:''}</span></li>`).join('')}</ol>
-      <div class="side"><div class="timer"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="${R}" fill="rgba(21,18,43,.55)" stroke="rgba(216,180,106,.25)" stroke-width="8"/><circle class="arc" cx="60" cy="60" r="${R}" fill="none" stroke="var(--gold)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="0"/></svg><div class="t"></div></div></div>
-    </div>
-    ${S.hint?`<div class="box hint"><b>Pista</b>${esc(f.pista)}</div>`:''}
-    ${S.sol?`<div class="box sol"><b>Vínculo</b><div class="v">${esc(f.vinculo)}</div></div>`:''}`;
+  $('gMeta').innerHTML=`<span class="chip">${esc(CUR[f.curso])}</span><span class="chip">${esc(f.tema)}</span><span class="chip">${esc(NIV[f.nivel]||'')}</span>`;
+  $('gNum').textContent=`Ficha ${S.idx+1} de ${S.order.length}`;
+  (f.q||[]).slice(0,4).forEach((q,i)=>{ const el=$('q'+i); el.innerHTML=`<span>${esc(q.p)}</span>${S.sol?`<span class="ans">${esc(q.r)}</span>`:''}`; fit(el,2.6,1.1); });
+  $('gHint').hidden=!S.hint; $('gHint').innerHTML=S.hint?`<b>Pista</b>${esc(f.pista)}`:'';
+  $('gVinc').hidden=!S.sol; if(S.sol){ $('gVinc').innerHTML=`<div><small>Vínculo</small>${esc(f.vinculo)}</div>`; }
   drawTimer();
 }
 function doHint(){ if(S.hint||S.sol||!cur()) return; S.hint=true; renderGame(); startTimer(30); }
 function doSol(){ if(S.sol||!cur()) return; S.sol=true; stop(); renderGame(); }
 function doNext(){ if(!cur()) return; S.idx++; newFicha(); }
 function doPause(){ if(left===0||S.sol) return; run=!run; drawTimer(); }
+$('again').onclick=()=>show('start');
 $('bHint').onclick=doHint; $('bSol').onclick=doSol; $('bNext').onclick=doNext; $('bPause').onclick=doPause;
 addEventListener('keydown', e=>{
   if(S.view!=='game' || !$('ovRules').hidden || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
   const k=e.key.toLowerCase();
   if(k===' '){ e.preventDefault(); doPause(); } else if(k==='p') doHint(); else if(k==='s') doSol(); else if(k==='n'||k==='arrowright') doNext();
 });
+
+const ro=new ResizeObserver(()=>{ if(S.view==='game'&&cur()) for(let i=0;i<4;i++) fit($('q'+i),2.6,1.1); }); ro.observe($('gFicha'));
 
 /* --- editor --- */
 $('fQs').innerHTML=[0,1,2,3].map(i=>`<div class="qrow" style="margin-bottom:10px"><span class="hex">${i+1}</span><div><label for="fP${i}">Pregunta ${i+1}</label><input id="fP${i}" required></div><div><label for="fR${i}">Respuesta</label><input id="fR${i}" required></div></div>`).join('');
