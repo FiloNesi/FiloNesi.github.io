@@ -664,7 +664,7 @@
      "r": "Historia"
     },
     {
-     "p": "El límite que da urgencia a cada elección.",
+     "p": "El límite de la vida que da urgencia a cada elección.",
      "r": "La muerte"
     },
     {
@@ -712,7 +712,7 @@
    "pista": "Lo que importa es lo que nos distingue.",
    "q": [
     {
-     "p": "«La existencia precede a la esencia».",
+     "p": "«La existencia precede a la esencia», ¿autor?.",
      "r": "Jean-Paul Sartre"
     },
     {
@@ -721,7 +721,7 @@
     },
     {
      "p": "No viene de fábrica: cada uno la construye con sus actos.",
-     "r": "La esencia"
+     "r": "La existencia"
     },
     {
      "p": "Su riesgo: quedarse sin brújula ni referentes.",
@@ -740,7 +740,7 @@
    "pista": "Lo que importa es lo que nos asemeja.",
    "q": [
     {
-     "p": "Mundo de las Ideas: lo universal antes que lo individual.",
+     "p": "¿Qué autor formuló el mundo de las Ideas: lo universal antes que lo individual?",
      "r": "Platón"
     },
     {
@@ -748,8 +748,8 @@
      "r": "Hegel"
     },
     {
-     "p": "Lo que, según esta postura, viene de serie con cada persona.",
-     "r": "La naturaleza humana"
+     "p": "Lo que viene de serie con cada persona, las características universales que la definen..",
+     "r": "La esencia"
     },
     {
      "p": "Su peor riesgo: aplastar al individuo.",
@@ -768,7 +768,7 @@
    "pista": "Todo tiene una causa… también tus decisiones.",
    "q": [
     {
-     "p": "Aceptar el destino con serenidad, como Séneca.",
+     "p": "¿Qué corriente filosófica propone aceptar el destino con serenidad, como Séneca?",
      "r": "El estoicismo"
     },
     {
@@ -796,7 +796,7 @@
    "pista": "¿Desaparición o paso a otra vida?",
    "q": [
     {
-     "p": "Al morir, sus átomos se dispersan y no queda nada.",
+     "p": "¿Qué autor dice que al morir, los átomos se dispersan y no queda nada?",
      "r": "Demócrito"
     },
     {
@@ -804,7 +804,7 @@
      "r": "Tránsito"
     },
     {
-     "p": "Quienes creen que somos solo materia.",
+     "p": "Los que creen que somos solo materia.",
      "r": "Los monistas"
     },
     {
@@ -824,15 +824,15 @@
    "pista": "El libre albedrío existe.",
    "q": [
     {
-     "p": "«Pienso, luego existo» y, además, decido.",
+     "p": "¿Qué autor dijo «Pienso, luego existo» y, además, decido?",
      "r": "Descartes"
     },
     {
-     "p": "Falsacionismo y sociedad abierta.",
+     "p": "¿Qué autor habla del falsacionismo y sociedad abierta?",
      "r": "Popper"
     },
     {
-     "p": "«Estamos condenados a ser libres».",
+     "p": "«Estamos condenados a ser libres», ¿autor?",
      "r": "Sartre"
     },
     {
@@ -856,7 +856,7 @@
      "r": "Sísifo"
     },
     {
-     "p": "«El corazón tiene razones que la razón no entiende».",
+     "p": "¿Qué autor pronunció «El corazón tiene razones que la razón no entiende»?",
      "r": "Blaise Pascal"
     },
     {
@@ -908,15 +908,15 @@
    "pista": "Las abejas se estudian en biología; nosotros, también en…",
    "q": [
     {
-     "p": "«El hombre no tiene naturaleza, sino historia».",
+     "p": "¿Quién dijo: «El hombre no tiene naturaleza, sino historia»?",
      "r": "Ortega y Gasset"
     },
     {
-     "p": "Cada día mejor: la historia como…",
+     "p": "Cada día es mejor que el anterior: la historia se entiende como…",
      "r": "Progreso"
     },
     {
-     "p": "Griegos y aztecas: el tiempo da vueltas.",
+     "p": "Griegos y aztecas: el tiempo da vueltas, es...",
      "r": "Cíclico"
     },
     {
