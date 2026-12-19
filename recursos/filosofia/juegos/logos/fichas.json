@@ -9,22 +9,22 @@
    "ejemplo": true,
    "id": "ej1",
    "nivel": "facil",
-   "pista": "Aparece en el libro VII de la República.",
+   "pista": "Platón, libro VII. Apaga la luz y mira la pared.",
    "q": [
     {
-     "p": "¿Qué proyecta las sombras en la pared?",
+     "p": "Sin él no habría sombras en la pared del fondo.",
      "r": "El fuego"
     },
     {
-     "p": "¿Qué representa la Idea de Bien fuera de la cueva?",
+     "p": "Fuera de la cueva, deslumbra tanto que al principio no se puede mirar.",
      "r": "El sol"
     },
     {
-     "p": "¿Quiénes están encadenados mirando la pared?",
+     "p": "Atados desde niños, creen que las sombras son lo real.",
      "r": "Los prisioneros"
     },
     {
-     "p": "¿Quién sale, conoce la verdad y vuelve para liberar a los demás?",
+     "p": "Sale, ve la luz y vuelve… aunque se rían de él.",
      "r": "El filósofo"
     }
    ],
@@ -37,22 +37,22 @@
    "ejemplo": true,
    "id": "ej2",
    "nivel": "medio",
-   "pista": "Están en la segunda parte del Discurso del método.",
+   "pista": "Cuatro instrucciones del Discurso para no perderse al pensar.",
    "q": [
     {
-     "p": "¿Qué regla manda no aceptar como verdadero nada que no se presente de forma clara y distinta?",
+     "p": "No aceptes nada que no veas clara y distintamente.",
      "r": "Evidencia"
     },
     {
-     "p": "¿Qué regla manda dividir cada dificultad en tantas partes como sea posible?",
+     "p": "Divide y vencerás: parte el problema en trozos.",
      "r": "Análisis"
     },
     {
-     "p": "¿Qué regla manda ordenar los pensamientos de lo más simple a lo más complejo?",
+     "p": "De lo simple a lo complejo, paso a paso.",
      "r": "Síntesis"
     },
     {
-     "p": "¿Qué regla manda hacer recuentos completos y revisiones generales?",
+     "p": "Repásalo todo, que no se te escape nada.",
      "r": "Enumeración"
     }
    ],
@@ -65,23 +65,23 @@
    "ejemplo": true,
    "id": "ej3",
    "nivel": "medio",
-   "pista": "Resumen todo el campo de la filosofía según un autor ilustrado alemán.",
+   "pista": "Las formuló un señor de Königsberg muy puntual en sus paseos.",
    "q": [
     {
-     "p": "¿Qué disciplina responde a «¿Qué puedo conocer?»?",
-     "r": "La metafísica"
+     "p": "Completa: «¿Qué puedo…?»",
+     "r": "Conocer (metafísica)"
     },
     {
-     "p": "¿Qué disciplina responde a «¿Qué debo hacer?»?",
-     "r": "La moral"
+     "p": "Completa: «¿Qué debo…?»",
+     "r": "Hacer (moral)"
     },
     {
-     "p": "¿Qué disciplina responde a «¿Qué me cabe esperar?»?",
-     "r": "La religión"
+     "p": "Completa: «¿Qué me cabe…?»",
+     "r": "Esperar (religión)"
     },
     {
-     "p": "¿Qué disciplina responde a «¿Qué es el hombre?», que reúne las tres anteriores?",
-     "r": "La antropología"
+     "p": "La que reúne a las tres: «¿Qué es el…?»",
+     "r": "Hombre (antropología)"
     }
    ],
    "tema": "Kant",
@@ -93,22 +93,22 @@
    "ejemplo": true,
    "id": "ej4",
    "nivel": "facil",
-   "pista": "Explican el cambio en la Física y la Metafísica.",
+   "pista": "Son cuatro y explican por qué cambian las cosas. Las propuso el maestro de Alejandro Magno.",
    "q": [
     {
-     "p": "Una estatua de bronce: ¿de qué está hecha?",
-     "r": "Causa material (el bronce)"
+     "p": "En una estatua, el bronce.",
+     "r": "Causa material"
     },
     {
-     "p": "¿Qué forma o esencia la hace ser esa estatua?",
+     "p": "Lo que hace que ese bronce sea un Hermes y no una campana.",
      "r": "Causa formal"
     },
     {
-     "p": "¿Quién la ha producido?",
-     "r": "Causa eficiente (el escultor)"
+     "p": "Sin el escultor, no habría nada.",
+     "r": "Causa eficiente"
     },
     {
-     "p": "¿Para qué se ha hecho?",
+     "p": "El «para qué» de las cosas.",
      "r": "Causa final"
     }
    ],
@@ -121,22 +121,22 @@
    "ejemplo": true,
    "id": "ej5",
    "nivel": "facil",
-   "pista": "Corriente del siglo XVII enfrentada al empirismo.",
+   "pista": "Siglo XVII. Sus rivales, al otro lado del canal, eran Locke y Hume.",
    "q": [
     {
-     "p": "¿Quién dijo «Pienso, luego existo»?",
+     "p": "«Pienso, luego existo».",
      "r": "Descartes"
     },
     {
-     "p": "¿Qué filósofo holandés escribió la Ética demostrada según el orden geométrico?",
+     "p": "Pulía lentes y escribió una Ética «al modo geométrico».",
      "r": "Spinoza"
     },
     {
-     "p": "¿Qué filósofo alemán habló de las mónadas?",
+     "p": "Inventó las mónadas y discutió con Newton por el cálculo.",
      "r": "Leibniz"
     },
     {
-     "p": "¿Qué facultad consideran estos autores la fuente principal del conocimiento?",
+     "p": "La facultad que, para ellos, manda sobre los sentidos.",
      "r": "La razón"
     }
    ],
@@ -149,22 +149,22 @@
    "ejemplo": true,
    "id": "ej6",
    "nivel": "medio",
-   "pista": "Ética consecuencialista de los siglos XVIII y XIX.",
+   "pista": "Si el fin es la felicidad de la mayoría… ¡a calcular!",
    "q": [
     {
-     "p": "¿Qué filósofo inglés propuso un cálculo de placeres y dolores?",
+     "p": "Propuso medir placeres y dolores como quien hace cuentas.",
      "r": "Jeremy Bentham"
     },
     {
-     "p": "¿Quién distinguió entre placeres superiores e inferiores?",
+     "p": "«Mejor ser un Sócrates insatisfecho que un cerdo satisfecho».",
      "r": "John Stuart Mill"
     },
     {
-     "p": "¿Qué principio busca «la mayor felicidad para el mayor número»?",
+     "p": "La mayor felicidad para el mayor número.",
      "r": "El principio de utilidad"
     },
     {
-     "p": "Para juzgar una acción, ¿estas éticas miran las intenciones o las consecuencias?",
+     "p": "No importa tanto la intención como…",
      "r": "Las consecuencias"
     }
    ],
@@ -177,22 +177,22 @@
    "ejemplo": true,
    "id": "ej7",
    "nivel": "dificil",
-   "pista": "El poder político nace de un acuerdo entre individuos.",
+   "pista": "Firmamos un acuerdo… aunque nadie recuerda haberlo firmado.",
    "q": [
     {
-     "p": "¿Quién escribió el Leviatán?",
+     "p": "«El hombre es un lobo para el hombre».",
      "r": "Thomas Hobbes"
     },
     {
-     "p": "¿Qué autor defendió los derechos naturales a la vida, la libertad y la propiedad?",
+     "p": "Vida, libertad y propiedad.",
      "r": "John Locke"
     },
     {
-     "p": "¿Quién escribió El contrato social en 1762?",
+     "p": "«El hombre nace libre, pero en todas partes está encadenado».",
      "r": "Jean-Jacques Rousseau"
     },
     {
-     "p": "¿Cómo se llama la situación hipotética anterior a la sociedad política?",
+     "p": "Cómo vivíamos, en teoría, antes de que existiera el Estado.",
      "r": "El estado de naturaleza"
     }
    ],
@@ -205,22 +205,22 @@
    "ejemplo": false,
    "id": "tu1-01",
    "nivel": "facil",
-   "pista": "Los primeros filósofos lo buscaban en la physis, la naturaleza.",
+   "pista": "Lo que buscaban los primeros «físicos»: el principio de todo.",
    "q": [
     {
-     "p": "¿Qué principio propuso Tales de Mileto?",
+     "p": "Para Tales de Mileto, todo está hecho de…",
      "r": "El agua"
     },
     {
-     "p": "¿Qué principio propuso Anaxímenes?",
+     "p": "Anaxímenes respiraba hondo para explicarlo todo.",
      "r": "El aire"
     },
     {
-     "p": "¿Qué principio propuso Heráclito, unido al cambio constante?",
+     "p": "Heráclito: arde, cambia y nunca es el mismo.",
      "r": "El fuego"
     },
     {
-     "p": "¿Qué principio indefinido propuso Anaximandro?",
+     "p": "Lo indefinido e ilimitado de Anaximandro.",
      "r": "El ápeiron"
     }
    ],
@@ -233,23 +233,23 @@
    "ejemplo": false,
    "id": "tu1-02",
    "nivel": "facil",
-   "pista": "Es lo contrario del logos.",
+   "pista": "Antes del logos, el mundo se explicaba contando historias.",
    "q": [
     {
-     "p": "¿Cómo se llaman los relatos que explican el origen del cosmos y del ser humano?",
-     "r": "Cosmogónicos"
-    },
-    {
-     "p": "¿Qué característica atribuye rasgos humanos a los fenómenos naturales?",
-     "r": "Antropomórficos"
-    },
-    {
-     "p": "Según esta forma de pensar, el trueno es la manifestación de la ira de…",
+     "p": "Si truena, es que está enfadado.",
      "r": "Zeus"
     },
     {
-     "p": "¿Con qué prácticas se intentaba influir sobre los seres sobrenaturales?",
+     "p": "Danzas y sacrificios para convencer a los dioses.",
      "r": "Los rituales y la magia"
+    },
+    {
+     "p": "Ver rasgos humanos en el rayo, el mar o el viento.",
+     "r": "Antropomorfismo"
+    },
+    {
+     "p": "Se cuentan de abuelos a nietos, generación tras generación.",
+     "r": "Relatos tradicionales"
     }
    ],
    "tema": "¿Qué es la filosofía?",
@@ -261,23 +261,23 @@
    "ejemplo": false,
    "id": "tu1-03",
    "nivel": "facil",
-   "pista": "Son cuatro y abarcan desde el siglo VI a. C. hasta hoy.",
+   "pista": "Son cuatro y ordenan unos 2.600 años de pensamiento.",
    "q": [
     {
-     "p": "¿Qué etapa va del siglo VI a. C. al siglo IV d. C. y nace en Grecia?",
-     "r": "Filosofía antigua"
+     "p": "Del siglo VI a. C. al IV d. C., con Grecia como cuna.",
+     "r": "Antigua"
     },
     {
-     "p": "¿Qué etapa, del siglo V al XV, estuvo muy ligada al pensamiento cristiano?",
-     "r": "Filosofía medieval"
+     "p": "Mil años de monasterios, catedrales y universidades.",
+     "r": "Medieval"
     },
     {
-     "p": "¿Qué etapa incluye el Renacimiento, el Barroco y la Ilustración?",
-     "r": "Filosofía moderna"
+     "p": "Renacimiento, Barroco e Ilustración.",
+     "r": "Moderna"
     },
     {
-     "p": "¿En qué etapa la ciencia y la filosofía rivalizan y surgen corrientes muy dispares?",
-     "r": "Filosofía contemporánea"
+     "p": "La de Marx y Nietzsche… y la que vivimos hoy.",
+     "r": "Contemporánea"
     }
    ],
    "tema": "¿Qué es la filosofía?",
@@ -289,23 +289,23 @@
    "ejemplo": false,
    "id": "tu1-04",
    "nivel": "medio",
-   "pista": "Fueron geográficas, socioeconómicas, políticas y culturales.",
+   "pista": "¿Por qué allí y no en Egipto o en Mesopotamia?",
    "q": [
     {
-     "p": "¿Qué espacio público fue clave como lugar de encuentro y discusión?",
+     "p": "Plaza donde se compraba, se votaba y se discutía.",
      "r": "El ágora"
     },
     {
-     "p": "¿Qué régimen político ateniense fomentaba el debate y la libertad de expresión?",
+     "p": "El gobierno del pueblo, invento ateniense.",
      "r": "La democracia"
     },
     {
-     "p": "¿Qué proceso generó prosperidad y ocio para algunos ciudadanos?",
+     "p": "Fundar ciudades por todo el Mediterráneo trajo riqueza y tiempo libre.",
      "r": "La colonización"
     },
     {
-     "p": "¿Qué tipo de religión NO tenían los griegos?",
-     "r": "Una religión dogmática y centralizada"
+     "p": "Sin Iglesia ni libro sagrado: su religión no era…",
+     "r": "Dogmática"
     }
    ],
    "tema": "¿Qué es la filosofía?",
@@ -317,22 +317,22 @@
    "ejemplo": false,
    "id": "tu1-05",
    "nivel": "medio",
-   "pista": "Distinguen a la filosofía de otros saberes.",
+   "pista": "Amor a la sabiduría: estas son sus señas de identidad.",
    "q": [
     {
-     "p": "¿Qué característica indica que se estudia la realidad en su conjunto?",
+     "p": "No estudia una parcela: quiere el mapa entero.",
      "r": "Universalidad"
     },
     {
-     "p": "¿Qué característica indica que emplea razonamientos lógicos y argumentación coherente?",
+     "p": "Nada de «porque sí»: argumentos lógicos y coherentes.",
      "r": "Rigor"
     },
     {
-     "p": "¿Cuál indica que pretende llegar a las causas últimas?",
+     "p": "Va a la raíz de los problemas.",
      "r": "Radicalidad"
     },
     {
-     "p": "¿Cuál indica que sus respuestas nunca son definitivas?",
+     "p": "Cada generación vuelve a las mismas preguntas: nunca se acaba.",
      "r": "Inagotabilidad"
     }
    ],
@@ -345,22 +345,22 @@
    "ejemplo": false,
    "id": "tu1-06",
    "nivel": "medio",
-   "pista": "Son distintas maneras de conocer la realidad.",
+   "pista": "Cuatro maneras de responder a «¿por qué pasa esto?».",
    "q": [
     {
-     "p": "¿Qué saber se forma con generalizaciones del sentido común y se refleja en los refranes?",
+     "p": "«Cría cuervos y te sacarán los ojos»: sabiduría de refranero.",
      "r": "El saber ordinario"
     },
     {
-     "p": "¿Qué saber busca leyes universales y necesarias mediante un método?",
+     "p": "Galileo le dio método y experimentos.",
      "r": "El saber científico"
     },
     {
-     "p": "¿Qué saber es de segundo grado, radical y crítico?",
+     "p": "Conocimiento de segundo grado, radical y crítico.",
      "r": "El saber filosófico"
     },
     {
-     "p": "¿Qué explicación prerracional, basada en la voluntad de los dioses, fue anterior a ellos?",
+     "p": "Explicaba el mundo con dioses caprichosos.",
      "r": "El mito"
     }
    ],
@@ -373,23 +373,23 @@
    "ejemplo": false,
    "id": "tu1-07",
    "nivel": "dificil",
-   "pista": "Afirmaban que había varios principios, no uno solo.",
+   "pista": "Para ellos, un solo principio no bastaba.",
    "q": [
     {
-     "p": "¿Quién propuso los cuatro elementos: tierra, agua, aire y fuego?",
+     "p": "Tierra, agua, aire y fuego, unidos por el amor y separados por el odio.",
      "r": "Empédocles"
     },
     {
-     "p": "¿Quién habló de las semillas y del nous?",
+     "p": "Semillas de todo en todo, y una mente que las ordena.",
      "r": "Anaxágoras"
     },
     {
-     "p": "¿Quién defendió que todo está formado por átomos indivisibles y eternos?",
+     "p": "El filósofo que ríe partió el mundo en trocitos indivisibles.",
      "r": "Demócrito"
     },
     {
-     "p": "¿Qué significa nous?",
-     "r": "Mente ordenadora"
+     "p": "«Mente ordenadora», en griego.",
+     "r": "Nous"
     }
    ],
    "tema": "¿Qué es la filosofía?",
@@ -401,22 +401,22 @@
    "ejemplo": false,
    "id": "tu1-08",
    "nivel": "dificil",
-   "pista": "Es una de las ramas de la filosofía.",
+   "pista": "Investiga los principios últimos de la realidad.",
    "q": [
     {
-     "p": "¿Qué disciplina estudia el ser y sus modos de existencia?",
+     "p": "Estudia el ser en cuanto ser.",
      "r": "La ontología"
     },
     {
-     "p": "¿Qué disciplina estudia el conocimiento y sus límites?",
+     "p": "¿Hasta dónde podemos conocer?",
      "r": "La gnoseología"
     },
     {
-     "p": "¿Qué disciplina estudia a Dios como causa y fundamento de todo?",
+     "p": "Dios como causa y fundamento de todo.",
      "r": "La teodicea"
     },
     {
-     "p": "¿Qué rama investiga los principios últimos de la realidad?",
+     "p": "Etimológicamente, lo que está «más allá de la física».",
      "r": "La metafísica"
     }
    ],
@@ -429,23 +429,23 @@
    "ejemplo": false,
    "id": "tu2-09",
    "nivel": "facil",
-   "pista": "Es el proceso de evolución biológica del ser humano.",
+   "pista": "De homo, hominis: el lado biológico de la antropogénesis.",
    "q": [
     {
-     "p": "¿Qué postura corporal adoptaron nuestros antepasados?",
+     "p": "Ponerse de pie… y ver más lejos.",
      "r": "La posición erguida"
     },
     {
-     "p": "¿Qué partes del cuerpo quedaron libres para fabricar y manipular objetos?",
-     "r": "Las extremidades superiores (las manos)"
+     "p": "Al dejar de usarlas para andar, pudieron fabricar.",
+     "r": "Las manos"
     },
     {
-     "p": "¿Qué órgano experimentó un gran desarrollo?",
+     "p": "Creció en tamaño y complejidad dentro del cráneo.",
      "r": "El cerebro"
     },
     {
-     "p": "Además de liberar las manos, ¿qué permitió ganar la posición erguida?",
-     "r": "Más amplitud de visión"
+     "p": "La pradera, vista desde más arriba: ganamos…",
+     "r": "Amplitud de visión"
     }
    ],
    "tema": "El ser humano: naturaleza y cultura",
@@ -457,22 +457,22 @@
    "ejemplo": false,
    "id": "tu2-10",
    "nivel": "facil",
-   "pista": "Es el proceso de evolución social y cultural del ser humano.",
+   "pista": "De humanus: el lado social y cultural de la antropogénesis.",
    "q": [
     {
-     "p": "¿Qué capacidad permite fabricar herramientas?",
+     "p": "Un sílex tallado, una rueda, un móvil.",
      "r": "La capacidad técnica"
     },
     {
-     "p": "¿Qué capacidad permite crear signos que sustituyen a otras realidades?",
+     "p": "«G-a-t-o» no se parece a un gato y, aun así, lo nombra.",
      "r": "La capacidad simbólica"
     },
     {
-     "p": "¿Cómo se llama el conocimiento inmediato de la propia existencia e individualidad?",
+     "p": "Existir sabiendo que existimos.",
      "r": "La autoconciencia"
     },
     {
-     "p": "Las palabras del lenguaje articulado, ¿son símbolos naturales o convencionales?",
+     "p": "Las palabras no son naturales, sino…",
      "r": "Convencionales"
     }
    ],
@@ -485,23 +485,23 @@
    "ejemplo": false,
    "id": "tu2-11",
    "nivel": "medio",
-   "pista": "Naturalista francés (1744-1829), el primero en defender la transformación de los seres vivos.",
+   "pista": "Naturalista francés, primer evolucionista… pero se equivocó con las jirafas.",
    "q": [
     {
-     "p": "¿Qué ley resume el principio de adaptación al medio del transformismo?",
-     "r": "«La función crea el órgano»"
+     "p": "Completa: «La función crea el…»",
+     "r": "Órgano"
     },
     {
-     "p": "¿Qué segundo principio defiende el transformismo, rechazado después por el evolucionismo?",
-     "r": "La herencia de los caracteres adquiridos"
+     "p": "La jirafa estira el cuello y sus crías nacen con él más largo.",
+     "r": "Herencia de los caracteres adquiridos"
     },
     {
-     "p": "¿Qué principio dice que la evolución tiende a crear organismos cada vez más perfectos?",
+     "p": "La naturaleza tiende a lo más complejo y perfecto.",
      "r": "El principio de perfección"
     },
     {
-     "p": "¿Cómo se llama la visión que explica los cambios evolutivos por su finalidad?",
-     "r": "Finalista"
+     "p": "Explicarlo todo por su «para qué».",
+     "r": "Finalismo"
     }
    ],
    "tema": "El ser humano: naturaleza y cultura",
@@ -513,23 +513,23 @@
    "ejemplo": false,
    "id": "tu2-12",
    "nivel": "medio",
-   "pista": "Es una explicación mecanicista de la evolución.",
+   "pista": "Un viaje en el Beagle y unos pinzones de las Galápagos.",
    "q": [
     {
-     "p": "¿Qué obra se publicó en 1859?",
+     "p": "Libro de 1859 que cambió la biología.",
      "r": "El origen de las especies"
     },
     {
-     "p": "¿Con qué otro naturalista inglés se creó la teoría de la evolución?",
+     "p": "Llegó a la misma idea a la vez, desde el archipiélago malayo.",
      "r": "Wallace"
     },
     {
-     "p": "¿Qué nombre recibe el mecanismo evolutivo por el que los organismos con rasgos heredables mejor adaptados a su entorno tienden a sobrevivir y dejar más descendencia que el resto?",
+     "p": "Sobreviven y se reproducen los más aptos.",
      "r": "La selección natural"
     },
     {
-     "p": "¿Qué dos conceptos explican todo el proceso de selección natural?",
-     "r": "Azar y necesidad"
+     "p": "Variaciones al azar y efectos inevitables: azar y…",
+     "r": "Necesidad"
     }
    ],
    "tema": "El ser humano: naturaleza y cultura",
@@ -541,23 +541,23 @@
    "ejemplo": false,
    "id": "tu2-13",
    "nivel": "medio",
-   "pista": "Son tres posturas ante la existencia de muchas culturas distintas.",
+   "pista": "Tres maneras de mirar a quien vive de otra forma.",
    "q": [
     {
-     "p": "¿Cómo se llama creer que nuestras pautas culturales son las buenas y naturales?",
+     "p": "«Lo nuestro es lo normal; lo de ellos, salvaje».",
      "r": "Etnocentrismo"
     },
     {
-     "p": "¿Cómo se llama creer que toda pauta cultural es igual de digna y solo se entiende desde dentro?",
+     "p": "«Todas valen lo mismo y solo se entienden desde dentro».",
      "r": "Relativismo cultural"
     },
     {
-     "p": "¿Qué postura busca puntos de encuentro y normas comunes entre culturas?",
+     "p": "Respetar lo propio de cada una y buscar puntos en común.",
      "r": "Diálogo cultural"
     },
     {
-     "p": "¿Qué normas comunes deben respetar todas las culturas para convivir?",
-     "r": "Los derechos humanos universales"
+     "p": "Las normas mínimas que todas deberían respetar, proclamadas en 1948.",
+     "r": "Los derechos humanos"
     }
    ],
    "tema": "El ser humano: naturaleza y cultura",
@@ -569,22 +569,22 @@
    "ejemplo": false,
    "id": "tu2-14",
    "nivel": "dificil",
-   "pista": "Las especies han permanecido invariables desde su aparición.",
+   "pista": "Para ellos, las especies de hoy son las de siempre.",
    "q": [
     {
-     "p": "¿Qué doctrina sostiene, según el Génesis, que las especies se crearon de modo fijo y por separado?",
+     "p": "Génesis: cada especie, creada por separado.",
      "r": "El creacionismo"
     },
     {
-     "p": "¿Qué filósofo griego consideró inmutables las especies sin ser creacionista?",
+     "p": "Clasificó a los animales como inmutables sin hablar de creación.",
      "r": "Aristóteles"
     },
     {
-     "p": "¿Qué naturalista sueco del siglo XVIII defendió el creacionismo fijista?",
+     "p": "Naturalista sueco que puso nombre en latín a casi todo.",
      "r": "Linneo"
     },
     {
-     "p": "¿Qué movimiento de EE. UU. lee la Biblia como autoridad científica y se opone a la evolución?",
+     "p": "Movimiento de EE. UU. que usa la Biblia como libro de ciencia.",
      "r": "El creacionismo científico"
     }
    ],
@@ -597,23 +597,23 @@
    "ejemplo": false,
    "id": "tu2-15",
    "nivel": "dificil",
-   "pista": "Suele ser ateo, frente al espiritualismo.",
+   "pista": "Lo contrario del dualismo: aquí no hay alma.",
    "q": [
     {
-     "p": "¿Qué corriente sostiene que solo existe la materia?",
-     "r": "El materialismo"
+     "p": "Para esta visión, la mente no es más que el…",
+     "r": "Cerebro"
     },
     {
-     "p": "¿Cómo se llama la teoría según la cual lo mental se reduce a lo cerebral?",
-     "r": "Monismo antropológico"
+     "p": "Una sola sustancia en el ser humano, no dos.",
+     "r": "Monismo"
     },
     {
-     "p": "¿Qué teoría dice que solo hay materia, pero que esta produce algo cualitativamente distinto, como lo mental?",
-     "r": "El emergentismo"
+     "p": "Solo hay materia, pero de ella surge algo nuevo, como la mente.",
+     "r": "Emergentismo"
     },
     {
-     "p": "¿A qué atribuye esta corriente la aparición de la vida y la inteligencia?",
-     "r": "Al azar, a un proceso sin guía ni objetivo"
+     "p": "El ser humano, ¿plan divino o…?",
+     "r": "Accidente cósmico (azar)"
     }
    ],
    "tema": "El ser humano: naturaleza y cultura",
@@ -625,23 +625,23 @@
    "ejemplo": false,
    "id": "tu2-16",
    "nivel": "dificil",
-   "pista": "Afectaron a la antropología, la psicología, la moral y la política.",
+   "pista": "Lo que Darwin provocó fuera de la biología.",
    "q": [
     {
-     "p": "¿Qué autor defendió el darwinismo social?",
+     "p": "Aplicó la «supervivencia del más apto» a las sociedades.",
      "r": "Spencer"
     },
     {
-     "p": "¿Qué movimiento entiende las creaciones culturales como herramientas para adaptarse?",
+     "p": "Un perro, una campana y mucha saliva.",
+     "r": "Pavlov"
+    },
+    {
+     "p": "Las teorías son herramientas útiles para adaptarse.",
      "r": "El pragmatismo"
     },
     {
-     "p": "Cita un psicólogo que aplicó al ser humano los principios del comportamiento animal.",
-     "r": "Pavlov, Skinner, Freud o Wilson"
-    },
-    {
-     "p": "Para algunos autores, ¿las diferencias entre humanos y animales son cuantitativas o cualitativas?",
-     "r": "Cuantitativas"
+     "p": "Destronado como rey de la creación: la diferencia con los animales es…",
+     "r": "Cuantitativa"
     }
    ],
    "tema": "El ser humano: naturaleza y cultura",
@@ -653,23 +653,23 @@
    "ejemplo": false,
    "id": "tu3-17",
    "nivel": "facil",
-   "pista": "Surgen de que el ser humano no tiene una esencia prefijada.",
+   "pista": "Si no tenemos una esencia prefijada, esto es lo que nos toca resolver.",
    "q": [
     {
-     "p": "¿Qué condición nos obliga a elegirnos y a asumir la responsabilidad de nuestros actos?",
+     "p": "Sartre diría que estamos condenados a ella.",
      "r": "La libertad"
     },
     {
-     "p": "Ortega y Gasset: «El hombre no tiene naturaleza, sino…»",
+     "p": "Completa a Ortega: «El hombre no tiene naturaleza, sino…»",
      "r": "Historia"
     },
     {
-     "p": "¿Qué límite radical da urgencia y gravedad a nuestras elecciones?",
+     "p": "El límite que da urgencia a cada elección.",
      "r": "La muerte"
     },
     {
-     "p": "¿Cómo se llama el afán de encontrar nuestro origen y destino en algo superior y sagrado?",
-     "r": "La necesidad de trascendencia"
+     "p": "Ir más allá de lo que somos y buscar algo superior.",
+     "r": "La trascendencia"
     }
    ],
    "tema": "Lo existencial en el ser humano",
@@ -681,23 +681,23 @@
    "ejemplo": false,
    "id": "tu3-18",
    "nivel": "facil",
-   "pista": "Una es teísta y las otras tres no.",
+   "pista": "¿Para qué vivimos? Cuatro respuestas posibles.",
    "q": [
     {
-     "p": "¿Qué sentido recibe la vida de Dios o del Mundo de las Ideas?",
-     "r": "Un sentido trascendente"
+     "p": "Lo da Dios o el Mundo de las Ideas.",
+     "r": "Trascendente"
     },
     {
-     "p": "¿Qué sentido sostiene que el valor de la vida está en la vida misma?",
-     "r": "Un sentido inmanente"
+     "p": "Basta con esta vida: el valor está dentro de ella.",
+     "r": "Inmanente"
     },
     {
-     "p": "Según Sartre, ¿cómo es en realidad la vida?",
-     "r": "Absurda, no tiene sentido"
+     "p": "Para Sartre, la vida es…",
+     "r": "Absurda"
     },
     {
-     "p": "Según la cuarta postura, ¿qué es lo absurdo?",
-     "r": "La propia pregunta por el sentido"
+     "p": "Lo absurdo no es la vida, sino la…",
+     "r": "Pregunta"
     }
    ],
    "tema": "Lo existencial en el ser humano",
@@ -709,23 +709,23 @@
    "ejemplo": false,
    "id": "tu3-19",
    "nivel": "medio",
-   "pista": "Lo prioritario es lo que nos distingue.",
+   "pista": "Lo que importa es lo que nos distingue.",
    "q": [
     {
-     "p": "¿Qué pensador afirmó que la existencia precede a la esencia?",
+     "p": "«La existencia precede a la esencia».",
      "r": "Jean-Paul Sartre"
     },
     {
-     "p": "Además de Sartre, ¿qué otro representante de esta postura se cita en el tema?",
+     "p": "Danés, angustiado y pionero de esta corriente.",
      "r": "Kierkegaard"
     },
     {
-     "p": "¿Qué construye cada individuo a través de su existencia?",
-     "r": "Su esencia"
+     "p": "No viene de fábrica: cada uno la construye con sus actos.",
+     "r": "La esencia"
     },
     {
-     "p": "¿Qué riesgos tiene esta postura?",
-     "r": "Desorientación, individualismo excesivo y pérdida de referentes"
+     "p": "Su riesgo: quedarse sin brújula ni referentes.",
+     "r": "Desorientación"
     }
    ],
    "tema": "Lo existencial en el ser humano",
@@ -737,23 +737,23 @@
    "ejemplo": false,
    "id": "tu3-20",
    "nivel": "medio",
-   "pista": "Lo prioritario es lo que nos asemeja.",
+   "pista": "Lo que importa es lo que nos asemeja.",
    "q": [
     {
-     "p": "¿Qué filósofo griego es representante de esta postura?",
+     "p": "Mundo de las Ideas: lo universal antes que lo individual.",
      "r": "Platón"
     },
     {
-     "p": "¿Qué filósofo alemán del siglo XIX se cita también como representante?",
+     "p": "Filósofo alemán del Espíritu absoluto.",
      "r": "Hegel"
     },
     {
-     "p": "¿A qué debe amoldarse el individuo para ser plenamente humano?",
-     "r": "A una naturaleza humana universal"
+     "p": "Lo que, según esta postura, viene de serie con cada persona.",
+     "r": "La naturaleza humana"
     },
     {
-     "p": "¿Qué riesgos tiene esta postura?",
-     "r": "Pérdida de libertad individual, aplastamiento del individuo, totalitarismo"
+     "p": "Su peor riesgo: aplastar al individuo.",
+     "r": "Totalitarismo"
     }
    ],
    "tema": "Lo existencial en el ser humano",
@@ -765,23 +765,23 @@
    "ejemplo": false,
    "id": "tu3-21",
    "nivel": "medio",
-   "pista": "Todo acontecimiento está inevitablemente causado.",
+   "pista": "Todo tiene una causa… también tus decisiones.",
    "q": [
     {
-     "p": "¿Qué escuela filosófica antigua es determinista?",
+     "p": "Aceptar el destino con serenidad, como Séneca.",
      "r": "El estoicismo"
     },
     {
-     "p": "¿Qué dos filósofos modernos se citan como deterministas?",
-     "r": "Spinoza y Schopenhauer"
+     "p": "Pulía lentes y negaba el libre albedrío.",
+     "r": "Spinoza"
     },
     {
-     "p": "¿Qué es la libertad para esta postura?",
-     "r": "Una ilusión"
+     "p": "Pesimista alemán: «puedes hacer lo que quieres, pero no querer lo que quieres».",
+     "r": "Schopenhauer"
     },
     {
-     "p": "¿Qué factores determinan nuestras decisiones según ella?",
-     "r": "Genéticos, ambientales, económicos…"
+     "p": "Para esta postura, la libertad es una…",
+     "r": "Ilusión"
     }
    ],
    "tema": "Lo existencial en el ser humano",
@@ -793,22 +793,22 @@
    "ejemplo": false,
    "id": "tu3-22",
    "nivel": "medio",
-   "pista": "Dos son las principales definiciones.",
+   "pista": "¿Desaparición o paso a otra vida?",
    "q": [
     {
-     "p": "¿Qué filósofo atomista entiende la muerte como desaparición total?",
+     "p": "Al morir, sus átomos se dispersan y no queda nada.",
      "r": "Demócrito"
     },
     {
-     "p": "¿Cómo entienden la muerte Platón, Agustín de Hipona o Descartes?",
-     "r": "Como tránsito a una vida mejor"
+     "p": "Para Platón, morir no es acabar, sino un…",
+     "r": "Tránsito"
     },
     {
-     "p": "¿Qué pensadores defienden la muerte como desaparición, los monistas o los dualistas?",
+     "p": "Quienes creen que somos solo materia.",
      "r": "Los monistas"
     },
     {
-     "p": "Según Savater, la muerte es un trance «irremediablemente…»",
+     "p": "Savater: un trance «irremediablemente…»",
      "r": "Personal"
     }
    ],
@@ -821,23 +821,23 @@
    "ejemplo": false,
    "id": "tu3-23",
    "nivel": "dificil",
-   "pista": "Los factores influyen, pero no determinan.",
+   "pista": "El libre albedrío existe.",
    "q": [
     {
-     "p": "¿Qué filósofo racionalista del siglo XVII es indeterminista?",
+     "p": "«Pienso, luego existo» y, además, decido.",
      "r": "Descartes"
     },
     {
-     "p": "¿Qué filósofo de la ciencia del siglo XX se cita como indeterminista?",
+     "p": "Falsacionismo y sociedad abierta.",
      "r": "Popper"
     },
     {
-     "p": "¿Qué existencialista francés defiende esta postura?",
+     "p": "«Estamos condenados a ser libres».",
      "r": "Sartre"
     },
     {
-     "p": "¿Qué escuelas medievales y renacentistas son también indeterministas?",
-     "r": "Los escolásticos y los humanistas"
+     "p": "Los factores influyen, pero no…",
+     "r": "Determinan"
     }
    ],
    "tema": "Lo existencial en el ser humano",
@@ -849,23 +849,23 @@
    "ejemplo": false,
    "id": "tu3-24",
    "nivel": "dificil",
-   "pista": "Es lo contrario de encontrar un sentido a la vida.",
+   "pista": "Camus le dedicó un libro a partir de un mito griego.",
    "q": [
     {
-     "p": "¿Qué personaje mitológico es el prototipo de actividad sin sentido?",
+     "p": "Empuja una roca montaña arriba… para siempre.",
      "r": "Sísifo"
     },
     {
-     "p": "¿Qué filósofo describe en sus Pensamientos el tedio del ser humano?",
+     "p": "«El corazón tiene razones que la razón no entiende».",
      "r": "Blaise Pascal"
     },
     {
-     "p": "¿Qué existencialista dice que la vida no tiene sentido porque no existe Dios?",
-     "r": "Sartre"
+     "p": "Sin pasiones ni ocupaciones, aparece…",
+     "r": "El tedio"
     },
     {
-     "p": "Según Pascal, ¿qué surge cuando estamos en total reposo, sin pasiones ni ocupaciones?",
-     "r": "El tedio"
+     "p": "Para él, la vida no tiene sentido porque no hay Dios.",
+     "r": "Sartre"
     }
    ],
    "tema": "Lo existencial en el ser humano",
@@ -877,22 +877,22 @@
    "ejemplo": false,
    "id": "tu3-25",
    "nivel": "dificil",
-   "pista": "Dos de ellas se basan en el dualismo antropológico.",
+   "pista": "Maneras de no desaparecer del todo.",
    "q": [
     {
-     "p": "¿Qué trascendencia busca permanecer gracias a la procreación?",
+     "p": "Tener hijos para seguir vivos en ellos.",
      "r": "En la especie"
     },
     {
-     "p": "¿Y la que busca permanecer en el recuerdo de los vivos?",
+     "p": "Que se acuerden de nosotros cuando ya no estemos.",
      "r": "En la historia"
     },
     {
-     "p": "¿Y la que espera reencarnarse en otro ser vivo?",
-     "r": "Como repetición"
+     "p": "Volver a nacer en otro ser vivo.",
+     "r": "Como repetición (reencarnación)"
     },
     {
-     "p": "¿Y la que necesita sentirse explicada por un ser superior?",
+     "p": "Sentirse explicado y unido a un ser superior.",
      "r": "Hacia Dios"
     }
    ],
@@ -905,22 +905,22 @@
    "ejemplo": false,
    "id": "tu3-26",
    "nivel": "dificil",
-   "pista": "Somos seres temporales: vivimos en un presente que mira al futuro.",
+   "pista": "Las abejas se estudian en biología; nosotros, también en…",
    "q": [
     {
-     "p": "¿Quién afirmó «El hombre no tiene naturaleza, sino historia»?",
+     "p": "«El hombre no tiene naturaleza, sino historia».",
      "r": "Ortega y Gasset"
     },
     {
-     "p": "¿Qué concepción ve la historia como un avance técnico y moral hacia un futuro mejor?",
-     "r": "La progresista"
+     "p": "Cada día mejor: la historia como…",
+     "r": "Progreso"
     },
     {
-     "p": "¿Qué representación del tiempo tenían los griegos y los aztecas?",
-     "r": "Cíclica"
+     "p": "Griegos y aztecas: el tiempo da vueltas.",
+     "r": "Cíclico"
     },
     {
-     "p": "¿Qué raíces tiene la concepción lineal del tiempo?",
+     "p": "Dios, alfa y omega: el tiempo lineal tiene raíces…",
      "r": "Cristianas"
     }
    ],
