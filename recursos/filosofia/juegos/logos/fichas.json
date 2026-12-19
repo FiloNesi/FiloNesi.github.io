@@ -320,11 +320,11 @@
    "pista": "Distinguen a la filosofía de otros saberes.",
    "q": [
     {
-     "p": "¿Qué característica indica que estudia la realidad en su conjunto?",
+     "p": "¿Qué característica indica que se estudia la realidad en su conjunto?",
      "r": "Universalidad"
     },
     {
-     "p": "¿Cuál indica que emplea razonamientos lógicos y argumentación coherente?",
+     "p": "¿Qué característica indica que emplea razonamientos lógicos y argumentación coherente?",
      "r": "Rigor"
     },
     {
@@ -337,7 +337,7 @@
     }
    ],
    "tema": "¿Qué es la filosofía?",
-   "vinculo": "Las características del saber filosófico"
+   "vinculo": "Saber filosófico"
   },
   {
    "creada": 106,
@@ -416,12 +416,12 @@
      "r": "La teodicea"
     },
     {
-     "p": "¿Qué rama investiga los principios últimos de la realidad e incluye las tres anteriores?",
+     "p": "¿Qué rama investiga los principios últimos de la realidad?",
      "r": "La metafísica"
     }
    ],
    "tema": "¿Qué es la filosofía?",
-   "vinculo": "La metafísica y sus ramas"
+   "vinculo": "La metafísica"
   },
   {
    "creada": 109,
@@ -449,7 +449,7 @@
     }
    ],
    "tema": "El ser humano: naturaleza y cultura",
-   "vinculo": "Los cambios de la hominización"
+   "vinculo": "Hominización"
   },
   {
    "creada": 110,
@@ -477,7 +477,7 @@
     }
    ],
    "tema": "El ser humano: naturaleza y cultura",
-   "vinculo": "Las capacidades de la humanización"
+   "vinculo": "Humanización"
   },
   {
    "creada": 111,
@@ -488,11 +488,11 @@
    "pista": "Naturalista francés (1744-1829), el primero en defender la transformación de los seres vivos.",
    "q": [
     {
-     "p": "¿Qué frase resume su principio de adaptación al medio?",
+     "p": "¿Qué ley resume el principio de adaptación al medio del transformismo?",
      "r": "«La función crea el órgano»"
     },
     {
-     "p": "¿Qué segundo principio defendió, rechazado después por el evolucionismo?",
+     "p": "¿Qué segundo principio defiende el transformismo, rechazado después por el evolucionismo?",
      "r": "La herencia de los caracteres adquiridos"
     },
     {
@@ -500,7 +500,7 @@
      "r": "El principio de perfección"
     },
     {
-     "p": "¿Cómo se llama la visión que explica los fenómenos naturales por su finalidad?",
+     "p": "¿Cómo se llama la visión que explica los cambios evolutivos por su finalidad?",
      "r": "Finalista"
     }
    ],
@@ -520,15 +520,15 @@
      "r": "El origen de las especies"
     },
     {
-     "p": "¿Con qué otro naturalista inglés se creó esta teoría?",
+     "p": "¿Con qué otro naturalista inglés se creó la teoría de la evolución?",
      "r": "Wallace"
     },
     {
-     "p": "¿Cuál es su principio explicativo?",
+     "p": "¿Qué nombre recibe el mecanismo evolutivo por el que los organismos con rasgos heredables mejor adaptados a su entorno tienden a sobrevivir y dejar más descendencia que el resto?",
      "r": "La selección natural"
     },
     {
-     "p": "¿Qué dos conceptos explican todo el proceso de selección?",
+     "p": "¿Qué dos conceptos explican todo el proceso de selección natural?",
      "r": "Azar y necesidad"
     }
    ],
@@ -561,7 +561,7 @@
     }
    ],
    "tema": "El ser humano: naturaleza y cultura",
-   "vinculo": "Las posturas ante la diversidad cultural"
+   "vinculo": "Diversidad cultural"
   },
   {
    "creada": 114,
@@ -617,7 +617,7 @@
     }
    ],
    "tema": "El ser humano: naturaleza y cultura",
-   "vinculo": "La interpretación materialista del ser humano"
+   "vinculo": "Materialismo antropológico"
   },
   {
    "creada": 116,
