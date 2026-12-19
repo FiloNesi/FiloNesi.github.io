@@ -93,6 +93,7 @@ ol.qs .hex{font-size:clamp(16px,1.6vw,22px);margin-top:.1em}
 .slot .ans{color:#b4472f;font-family:Cinzel,serif;font-weight:700;font-size:.92em;margin-top:2px}
 .vinc{position:absolute;left:10%;width:80%;top:72.5%;height:14%;display:grid;place-items:center;text-align:center;padding:2% 5%;background:#f8eed8;border:3px double #c9a35a;border-radius:14px;box-shadow:0 0 0 4px #2a2452,0 10px 30px rgba(0,0,0,.4);color:#2a2452;font:700 3.2cqh/1.1 Cinzel,serif}
 .vinc small{display:block;font:500 1.6cqh "Alegreya Sans",sans-serif;color:#8a6a2c;margin-bottom:4px}
+.pista{position:absolute;left:23%;width:27.5%;top:77%;height:6%;display:flex;align-items:center;justify-content:center;text-align:center;transform:rotate(13deg);color:#2a2452;font:italic 600 1.7cqh/1.1 "Alegreya Sans",sans-serif;overflow:hidden}
 .plaque{position:absolute;left:34%;width:32.5%;top:92%;height:4.6%;display:grid;place-items:center;color:#2a2452;font:700 1.55cqh Cinzel,serif}
 .gside{display:grid;gap:14px;justify-items:center;align-content:center}
 .gside .meta{justify-content:center;margin:0}
@@ -173,14 +174,14 @@ ol.qs .hex{font-size:clamp(16px,1.6vw,22px);margin-top:.1em}
     <div class="gwrap">
       <div class="ficha" id="gFicha">
         <div class="slot" id="q0"></div><div class="slot" id="q1"></div><div class="slot" id="q2"></div><div class="slot" id="q3"></div>
+        <div class="pista" id="gPista" hidden></div>
         <div class="vinc" id="gVinc" hidden></div>
         <div class="plaque" id="gNum"></div>
       </div>
       <div class="gside" id="gSide">
         <div class="meta" id="gMeta"></div>
         <div class="timer"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="rgba(21,18,43,.55)" stroke="rgba(216,180,106,.25)" stroke-width="8"/><circle class="arc" cx="60" cy="60" r="54" fill="none" stroke="var(--gold)" stroke-width="8" stroke-linecap="round" stroke-dasharray="339.29" stroke-dashoffset="0"/></svg><div class="t"></div></div>
-        <div class="box hint" id="gHint" hidden></div>
-        <div class="gbtns">
+                <div class="gbtns">
           <button id="bPause" type="button">Pausar</button>
           <button id="bHint" class="coral" type="button">Pista (+30 s)</button>
           <button id="bSol" type="button">Mostrar solución</button>
@@ -341,7 +342,7 @@ function renderGame(){
   $('gMeta').innerHTML=`<span class="chip">${esc(CUR[f.curso])}</span><span class="chip">${esc(f.tema)}</span><span class="chip">${esc(NIV[f.nivel]||'')}</span>`;
   $('gNum').textContent=`Ficha ${S.idx+1} de ${S.order.length}`;
   (f.q||[]).slice(0,4).forEach((q,i)=>{ const el=$('q'+i); el.innerHTML=`<span>${esc(q.p)}</span>${S.sol?`<span class="ans">${esc(q.r)}</span>`:''}`; fit(el,2.6,1.1); });
-  $('gHint').hidden=!S.hint; $('gHint').innerHTML=S.hint?`<b>Pista</b>${esc(f.pista)}`:'';
+  $('gPista').hidden=!S.hint; $('gPista').textContent=S.hint?f.pista:''; if(S.hint) fit($('gPista'),1.7,0.9);
   $('gVinc').hidden=!S.sol; if(S.sol){ $('gVinc').innerHTML=`<div><small>Vínculo</small>${esc(f.vinculo)}</div>`; }
   drawTimer();
 }
@@ -357,7 +358,7 @@ addEventListener('keydown', e=>{
   if(k===' '){ e.preventDefault(); doPause(); } else if(k==='p') doHint(); else if(k==='s') doSol(); else if(k==='n'||k==='arrowright') doNext();
 });
 
-const ro=new ResizeObserver(()=>{ if(S.view==='game'&&cur()) for(let i=0;i<4;i++) fit($('q'+i),2.6,1.1); }); ro.observe($('gFicha'));
+const ro=new ResizeObserver(()=>{ if(S.view==='game'&&cur()) for(let i=0;i<4;i++) fit($('q'+i),2.6,1.1); if(S.hint) fit($('gPista'),1.7,0.9); }); ro.observe($('gFicha'));
 
 /* --- editor --- */
 $('fQs').innerHTML=[0,1,2,3].map(i=>`<div class="qrow" style="margin-bottom:10px"><span class="hex">${i+1}</span><div><label for="fP${i}">Pregunta ${i+1}</label><input id="fP${i}" required></div><div><label for="fR${i}">Respuesta</label><input id="fR${i}" required></div></div>`).join('');
