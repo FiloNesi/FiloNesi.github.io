@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOGOS</title>
+<meta name="claude:search" content="Juego de repaso de filosofía por equipos inspirado en el Linkee. La profesora proyecta una ficha con cuatro preguntas cuyas respuestas comparten un vínculo, con temporizador, botón de pista y botón de solución. Incluye pantalla de selección de curso, tema y nivel, Versión web que lee las fichas de un archivo. Estética de naipe ornamental en azul noche, verde azulado y dorado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--night:#1f1b3d;--deep:#2a2452;--teal:#2c6b70;--teal2:#3f9a92;--gold:#d8b46a;--gold2:#f0d79a;--coral:#e0715a;--cream:#f6ecd6;--ink:#f3ead6;--muted:#b9b3cf;--blue:#3a4fa8}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(ellipse at 50% 40%,#2b3f5e 0%,var(--night) 60%,#15122b 100%) fixed;color:var(--ink);font:17px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.05;margin:0}
+button,select,input,textarea{font:inherit;font-size:16px}
+button{cursor:pointer;min-height:44px;border-radius:10px;padding:8px 18px;border:1.5px solid var(--gold);background:rgba(31,27,61,.7);color:var(--gold2);font-family:Cinzel,serif;font-weight:700;letter-spacing:.02em}
+button:hover{background:rgba(216,180,106,.15)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--teal2);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+button.main{background:linear-gradient(#e7c57c,#c79d4f);color:#231c3f;border-color:#f0d79a}
+button.coral{border-color:var(--coral);color:#ffd2c6}
+button.ghost{border-color:transparent;background:none;color:var(--muted);font-family:"Alegreya Sans",sans-serif;font-weight:500}
+select,input,textarea{width:100%;min-height:44px;padding:8px 12px;border-radius:8px;border:1.5px solid #5d568a;background:#17142f;color:var(--ink)}
+textarea{min-height:64px;resize:vertical}
+label{display:block;font-size:15px;color:var(--muted);margin-bottom:4px}
+[hidden]{display:none!important}
+
+/* barra superior */
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px max(3vw,16px);border-bottom:1px solid rgba(216,180,106,.35);background:rgba(21,18,43,.6)}
+.logo{font-family:"Cinzel Decorative",serif;font-weight:900;font-size:28px;letter-spacing:.12em;background:linear-gradient(#f3dc9f,#c79d4f);-webkit-background-clip:text;background-clip:text;color:transparent;margin-right:auto}
+header nav{display:flex;gap:6px;flex-wrap:wrap}
+header nav button{min-height:40px;padding:6px 14px;font-size:15px}
+header nav button[aria-current=true]{background:rgba(216,180,106,.2)}
+
+/* el naipe */
+.card{position:relative;margin:0 auto;max-width:1240px;border-radius:22px;background:radial-gradient(ellipse at 50% 45%,#347b7c 0%,#245560 45%,var(--deep) 100%);padding:clamp(22px,3.5vw,48px);border:2px solid var(--gold);box-shadow:0 0 0 6px var(--deep),0 0 0 7.5px rgba(216,180,106,.7),0 24px 60px rgba(0,0,0,.45)}
+.card::before{content:"";position:absolute;inset:10px;border:1px solid rgba(216,180,106,.55);border-radius:14px;pointer-events:none}
+.card::after{content:"";position:absolute;inset:16px;border:1px dashed rgba(224,113,90,.35);border-radius:10px;pointer-events:none}
+.hex{display:inline-grid;place-items:center;width:2.1em;height:2.3em;flex:none;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--coral);color:#fff6ea;font-family:Cinzel,serif;font-weight:700}
+.corner{position:absolute;font-size:15px;z-index:1}
+.corner.tl{top:22px;left:22px}.corner.br{bottom:22px;right:22px}
+.gem{position:absolute;left:50%;top:-9px;width:16px;height:16px;transform:translateX(-50%) rotate(45deg);background:var(--teal2);border:2px solid var(--gold)}
+main{padding:clamp(16px,3vw,36px) max(3vw,16px)}
+
+/* inicio */
+.start{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.big{font-family:"Cinzel Decorative",serif;font-weight:900;font-size:clamp(52px,8.5vw,124px);line-height:.95;letter-spacing:.06em;background:linear-gradient(170deg,#f6e3ac 10%,#d1a65a 55%,#9c7a3a);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.05em}
+.letters{display:flex;gap:8px;margin:18px 0 12px;font-size:22px}
+.start p{color:var(--muted);max-width:44ch;margin:0}
+.form{display:grid;gap:16px;background:rgba(21,18,43,.55);border:1px solid rgba(216,180,106,.4);border-radius:16px;padding:22px}
+.count{font-family:Cinzel,serif;color:var(--gold2);font-size:18px}
+
+/* juego */
+.game{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(16px,3vw,40px);align-items:start}
+.meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:16px;margin-bottom:18px}
+.chip{border:1px solid rgba(216,180,106,.6);color:var(--gold2);border-radius:999px;padding:2px 12px;font-size:15px}
+ol.qs{list-style:none;margin:0;padding:0;display:grid;gap:clamp(12px,1.8vw,22px)}
+ol.qs li{display:flex;gap:16px;align-items:flex-start;font-size:clamp(20px,2.3vw,32px);line-height:1.3}
+ol.qs .hex{font-size:clamp(16px,1.6vw,22px);margin-top:.1em}
+.ans{display:block;color:var(--gold2);font-family:Cinzel,serif;font-size:.8em;margin-top:4px}
+.timer{position:relative;width:clamp(130px,17vw,220px);aspect-ratio:1}
+.timer svg{width:100%;height:100%;transform:rotate(-90deg)}
+.timer .t{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-family:Cinzel,serif;font-weight:700;font-size:clamp(40px,5.5vw,72px);color:var(--gold2)}
+.timer .t small{display:block;font-size:14px;font-family:"Alegreya Sans",sans-serif;font-weight:500;color:var(--muted)}
+.timer.end .t{color:#ffb7a5}
+.side{display:grid;gap:10px;justify-items:center}
+.box{margin-top:clamp(16px,2.4vw,28px);padding:14px 20px;border-radius:12px;font-size:clamp(18px,2vw,26px)}
+.hint{background:rgba(224,113,90,.16);border:1.5px solid var(--coral)}
+.hint b,.sol b{font-family:Cinzel,serif;font-size:.75em;display:block;color:var(--muted);font-weight:500}
+.sol{background:rgba(216,180,106,.16);border:1.5px solid var(--gold);text-align:center}
+.sol .v{font-family:Cinzel,serif;font-weight:700;color:var(--gold2);font-size:clamp(26px,3.6vw,48px);line-height:1.1}
+.controls{max-width:1240px;margin:22px auto 0;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.keys{text-align:center;color:var(--muted);font-size:14px;margin-top:10px}
+.empty{text-align:center;padding:30px 10px}
+.empty h2{font-size:clamp(28px,4vw,44px);color:var(--gold2);margin-bottom:12px}
+
+/* editor */
+.ed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;max-width:1240px;margin:0 auto}
+.panel{background:rgba(21,18,43,.6);border:1px solid rgba(216,180,106,.4);border-radius:16px;padding:20px}
+.panel h2{font-size:24px;color:var(--gold2);margin-bottom:14px}
+.list{display:grid;gap:8px;max-height:70vh;overflow:auto;padding-right:4px}
+.row{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;background:rgba(44,107,112,.25);border:1px solid transparent}
+.row.on{border-color:var(--gold)}
+.row div{flex:1}
+.row strong{display:block;font-family:Cinzel,serif;font-size:16px}
+.row span{color:var(--muted);font-size:14px}
+.row button{min-height:40px;padding:4px 12px;font-size:14px}
+.grid2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.qrow{display:grid;grid-template-columns:auto minmax(0,1.6fr) minmax(0,1fr);gap:10px;align-items:end}
+.qrow .hex{font-size:14px;margin-bottom:8px}
+.fields{display:grid;gap:14px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.note{color:var(--muted);font-size:14px}
+.tag{font-size:13px;color:var(--coral);border:1px solid var(--coral);border-radius:999px;padding:0 8px;margin-left:6px;font-family:"Alegreya Sans",sans-serif}
+.fl{display:flex;gap:10px;margin-bottom:12px}
+
+/* reglas */
+.ov{position:fixed;inset:0;background:rgba(10,8,24,.75);display:grid;place-items:center;padding:16px;z-index:10}
+.ov .card{max-width:760px;width:100%;max-height:92vh;overflow:auto}
+.ov h2{font-size:clamp(26px,3.4vw,38px);color:var(--gold2);margin-bottom:16px}
+.rules{display:grid;gap:12px;font-size:clamp(17px,1.8vw,22px);margin:0 0 20px;padding:0;list-style:none}
+.rules li{display:flex;gap:14px;align-items:center;background:rgba(21,18,43,.5);border-radius:12px;padding:10px 14px}
+.rules .n{font-family:Cinzel,serif;font-weight:700;font-size:1.4em;color:var(--gold2);min-width:3.2em;text-align:center}
+.msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--deep);border:1px solid var(--gold);padding:10px 18px;border-radius:10px;z-index:20}
+
+@media(max-width:760px){.start,.game,.ed{grid-template-columns:minmax(0,1fr)}.side{grid-auto-flow:column;justify-content:start;align-items:center}.grid2{grid-template-columns:minmax(0,1fr)}.qrow{grid-template-columns:auto minmax(0,1fr)}.qrow>div:last-child{grid-column:2}.corner{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">LOGOS</div>
+  <nav>
+    <button id="navStart" type="button">Inicio</button>
+    <button id="navEdit" type="button" hidden>Editor de fichas</button>
+    <button id="navRules" type="button">Reglas de cambio</button>
+    <button id="navFull" type="button">Pantalla completa</button>
+  </nav>
+</header>
+
+<main>
+  <!-- Inicio -->
+  <section id="vStart" class="card">
+    <span class="gem"></span>
+    <span class="corner tl hex">L</span><span class="corner br hex">S</span>
+    <div class="start">
+      <div>
+        <div class="big">LOGOS</div>
+        <div class="letters"><span class="hex">L</span><span class="hex">O</span><span class="hex">G</span><span class="hex">O</span><span class="hex">S</span></div>
+        <p>Cuatro preguntas, un vínculo. Elige qué repasar y empieza la partida.</p>
+      </div>
+      <form class="form" id="startForm">
+        <div><label for="sCurso">Curso</label>
+          <select id="sCurso"><option value="1">1º Bachillerato · Filosofía</option><option value="2">2º Bachillerato · Historia de la Filosofía</option></select></div>
+        <div><label for="sTema">Tema</label><select id="sTema"></select></div>
+        <div><label for="sNivel">Nivel</label>
+          <select id="sNivel"><option value="">Mezcla</option><option value="facil">Fácil</option><option value="medio">Medio</option><option value="dificil">Difícil</option></select></div>
+        <div class="count" id="sCount">Cargando fichas…</div>
+        <button class="main" id="sGo" type="submit">Empezar partida</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Juego -->
+  <section id="vGame" hidden>
+    <div class="card">
+      <span class="gem"></span>
+      <div id="gBody"></div>
+    </div>
+    <div class="controls">
+      <button id="bPause" type="button">Pausar</button>
+      <button id="bHint" class="coral" type="button">Pista (+30 s)</button>
+      <button id="bSol" type="button">Mostrar solución</button>
+      <button id="bNext" class="main" type="button">Siguiente ficha</button>
+    </div>
+    <div class="keys">Teclado: espacio pausa · P pista · S solución · N siguiente ficha</div>
+  </section>
+
+  <!-- Editor -->
+  <section id="vEdit" hidden>
+    <div class="ed">
+      <div class="panel">
+        <h2>Fichas</h2>
+        <div class="fl">
+          <select id="eFilt" aria-label="Filtrar por curso"><option value="">Todos los cursos</option><option value="1">1º Bachillerato</option><option value="2">2º Bachillerato</option></select>
+          <button id="eNew" class="main" type="button">Nueva</button>
+        </div>
+        <div class="list" id="eList"></div>
+        <div class="acts" style="margin-top:14px">
+          <button id="eExp" type="button">Exportar fichas</button>
+          <button id="eImpB" type="button">Importar fichas</button>
+          <input id="eImp" type="file" accept=".json,application/json" hidden>
+        </div>
+        <div id="impBox" class="note" hidden style="margin-top:10px">
+          <p id="impTxt" style="margin:0 0 8px"></p>
+          <div class="acts"><button id="impOk" class="main" type="button">Importar</button><button id="impNo" class="ghost" type="button">Cancelar</button></div>
+        </div>
+        <p class="note" id="eIoNote"></p>
+      </div>
+      <form class="panel" id="eForm">
+        <h2 id="eTitle">Nueva ficha</h2>
+        <div class="fields">
+          <div class="grid2">
+            <div><label for="fCurso">Curso</label><select id="fCurso"><option value="1">1º Bachillerato</option><option value="2">2º Bachillerato</option></select></div>
+            <div><label for="fTema">Tema</label><input id="fTema" list="temasList" required placeholder="Bloque o autor"><datalist id="temasList"></datalist></div>
+            <div><label for="fNivel">Nivel</label><select id="fNivel"><option value="facil">Fácil</option><option value="medio">Medio</option><option value="dificil">Difícil</option></select></div>
+          </div>
+          <div id="fQs"></div>
+          <div><label for="fPista">Pista extra</label><input id="fPista" required></div>
+          <div><label for="fVinc">Vínculo (solución)</label><input id="fVinc" required></div>
+          <div class="acts">
+            <button class="main" type="submit" id="fSave">Guardar ficha</button>
+            <button type="button" id="fDel" class="coral" hidden>Borrar</button>
+            <button type="button" id="fCancel" class="ghost">Vaciar formulario</button>
+          </div>
+          <div class="note" id="fNote"></div>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<div class="ov" id="ovRules" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="rT">
+    <span class="gem"></span>
+    <h2 id="rT">Cartas de letras</h2>
+    <ul class="rules">
+      <li><span class="n">2</span><span>cartas al azar si el equipo acierta <strong>sin pista</strong></span></li>
+      <li><span class="n">1</span><span>carta al azar si acierta <strong>con pista</strong></span></li>
+      <li><span class="n">2 → </span><span>con 2 cartas sobrantes, <strong>quita una letra</strong> a un equipo rival</span></li>
+      <li><span class="n">3 → </span><span>con 3 cartas sobrantes, <strong>pide la letra</strong> que le falta</span></li>
+    </ul>
+    <p class="note" style="font-size:16px;margin:0 0 18px">Las cartas entregadas vuelven al montón. Los cambios se hacen entre fichas, nunca mientras un equipo contesta. Si varios equipos aciertan, gana quien acertó más preguntas; si siguen empatados, quien contestó antes.</p>
+    <button class="main" id="rClose" type="button">Volver</button>
+  </div>
+</div>
+<div class="msg" id="msg" hidden></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NIV = {facil:'Fácil', medio:'Medio', dificil:'Difícil'};
+const CUR = {'1':'1º Bachillerato', '2':'2º Bachillerato'};
+const BASE = {'1':['¿Qué es la filosofía?','El ser humano: naturaleza y cultura','Lo existencial en el ser humano'], '2':['Platón','Aristóteles','Descartes','Kant','Nietzsche']};
+const R = 54, C = 2*Math.PI*R;
+
+let db = null, fichas = [], loaded = false;
+let S = {view:'start', order:[], idx:0, hint:false, sol:false, sel:null};
+let left = 60, total = 60, run = false, tick = null, editing = null, delArm = false;
+
+function toast(t){ const m=$('msg'); m.textContent=t; m.hidden=false; clearTimeout(toast.t); toast.t=setTimeout(()=>m.hidden=true,2500); }
+
+/* --- datos --- */
+function temas(c){ const s=new Set(BASE[c]||[]); fichas.filter(f=>f.curso===c).forEach(f=>f.tema&&s.add(f.tema)); return [...s]; }
+function pick(sel){ return fichas.filter(f=>f.curso===sel.curso && (!sel.tema||f.tema===sel.tema) && (!sel.nivel||f.nivel===sel.nivel)); }
+
+/* --- inicio --- */
+function fillTemas(){
+  const c=$('sCurso').value, cur=$('sTema').value;
+  $('sTema').innerHTML='<option value="">Todos los temas</option>'+temas(c).map(t=>`<option>${esc(t)}</option>`).join('');
+  if([...$('sTema').options].some(o=>o.value===cur)) $('sTema').value=cur;
+  countStart();
+}
+function countStart(){
+  if(!loaded){ $('sCount').textContent='Cargando fichas…'; $('sGo').disabled=true; return; }
+  const n=pick(curSel()).length;
+  $('sCount').textContent = n ? `${n} ficha${n>1?'s':''} disponible${n>1?'s':''}` : 'No hay fichas con esta selección. Créalas en el editor.';
+  $('sGo').disabled = !n;
+}
+const curSel = () => ({curso:$('sCurso').value, tema:$('sTema').value, nivel:$('sNivel').value});
+$('sCurso').addEventListener('change', fillTemas);
+$('sTema').addEventListener('change', countStart);
+$('sNivel').addEventListener('change', countStart);
+$('startForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const sel=curSel(), ids=pick(sel).map(f=>f.id);
+  for(let i=ids.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [ids[i],ids[j]]=[ids[j],ids[i]]; }
+  S={view:'game', order:ids, idx:0, hint:false, sol:false, sel};
+  show('game'); newFicha();
+});
+
+/* --- vistas --- */
+function show(v){
+  S.view=v;
+  $('vStart').hidden=v!=='start'; $('vGame').hidden=v!=='game'; $('vEdit').hidden=v!=='edit';
+  $('navStart').setAttribute('aria-current', v==='start'); $('navEdit').setAttribute('aria-current', v==='edit');
+  if(v!=='game') stop();
+  if(v==='edit') renderList();
+  if(v==='start') fillTemas();
+}
+$('navStart').onclick=()=>show('start');
+$('navEdit').onclick=()=>show('edit');
+$('navRules').onclick=()=>{ $('ovRules').hidden=false; $('rClose').focus(); };
+$('rClose').onclick=()=>$('ovRules').hidden=true;
+$('ovRules').addEventListener('click', e=>{ if(e.target.id==='ovRules') $('ovRules').hidden=true; });
+$('navFull').onclick=async()=>{ try{ document.fullscreenElement ? await document.exitFullscreen() : await document.documentElement.requestFullscreen(); }catch(err){ toast('El navegador no permite pantalla completa aquí'); } };
+
+/* --- temporizador --- */
+function startTimer(sec){ total=left=sec; run=true; clearInterval(tick); tick=setInterval(()=>{ if(!run) return; left--; if(left<=0){ left=0; run=false; clearInterval(tick); } drawTimer(); },1000); drawTimer(); }
+function stop(){ run=false; clearInterval(tick); }
+function drawTimer(){
+  const el=document.querySelector('.timer'); if(!el) return;
+  const arc=el.querySelector('.arc');
+  arc.setAttribute('stroke-dashoffset', C*(1-left/total));
+  arc.setAttribute('stroke', left<=10 ? 'var(--coral)' : 'var(--gold)');
+  el.classList.toggle('end', left===0);
+  el.querySelector('.t').innerHTML = left===0 ? '¡Tiempo!' : `<div>${left}<small>${S.sol?'detenido':run?'segundos':'en pausa'}</small></div>`;
+  $('bPause').textContent = run ? 'Pausar' : (left>0 ? 'Reanudar' : 'Pausar');
+  $('bPause').disabled = left===0 || S.sol;
+}
+
+/* --- juego --- */
+function cur(){ return fichas.find(f=>f.id===S.order[S.idx]); }
+function newFicha(){ S.hint=false; S.sol=false; renderGame(); if(cur()) startTimer(60); }
+function renderGame(){
+  const f=cur(), b=$('gBody');
+  const btns=['bPause','bHint','bSol','bNext'];
+  if(!f){
+    stop();
+    b.innerHTML=`<div class="empty"><h2>No quedan fichas</h2><p>Ya habéis jugado todas las fichas de esta selección.</p><p><button class="main" id="again" type="button">Volver al inicio</button></p></div>`;
+    $('again').onclick=()=>show('start');
+    btns.forEach(x=>$(x).disabled=true); return;
+  }
+  btns.forEach(x=>$(x).disabled=false);
+  $('bHint').disabled=S.hint||S.sol;
+  $('bSol').disabled=S.sol;
+  $('bNext').textContent = S.idx+1<S.order.length ? 'Siguiente ficha' : 'Terminar';
+  b.innerHTML=`
+    <div class="meta"><span class="chip">${esc(CUR[f.curso])}</span><span class="chip">${esc(f.tema)}</span><span class="chip">${esc(NIV[f.nivel]||'')}</span><span>Ficha ${S.idx+1} de ${S.order.length}</span></div>
+    <div class="game">
+      <ol class="qs">${(f.q||[]).map((q,i)=>`<li><span class="hex">${i+1}</span><span>${esc(q.p)}${S.sol?`<span class="ans">${esc(q.r)}</span>`:''}</span></li>`).join('')}</ol>
+      <div class="side"><div class="timer"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="${R}" fill="rgba(21,18,43,.55)" stroke="rgba(216,180,106,.25)" stroke-width="8"/><circle class="arc" cx="60" cy="60" r="${R}" fill="none" stroke="var(--gold)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="0"/></svg><div class="t"></div></div></div>
+    </div>
+    ${S.hint?`<div class="box hint"><b>Pista</b>${esc(f.pista)}</div>`:''}
+    ${S.sol?`<div class="box sol"><b>Vínculo</b><div class="v">${esc(f.vinculo)}</div></div>`:''}`;
+  drawTimer();
+}
+function doHint(){ if(S.hint||S.sol||!cur()) return; S.hint=true; renderGame(); startTimer(30); }
+function doSol(){ if(S.sol||!cur()) return; S.sol=true; stop(); renderGame(); }
+function doNext(){ if(!cur()) return; S.idx++; newFicha(); }
+function doPause(){ if(left===0||S.sol) return; run=!run; drawTimer(); }
+$('bHint').onclick=doHint; $('bSol').onclick=doSol; $('bNext').onclick=doNext; $('bPause').onclick=doPause;
+addEventListener('keydown', e=>{
+  if(S.view!=='game' || !$('ovRules').hidden || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  const k=e.key.toLowerCase();
+  if(k===' '){ e.preventDefault(); doPause(); } else if(k==='p') doHint(); else if(k==='s') doSol(); else if(k==='n'||k==='arrowright') doNext();
+});
+
+/* --- editor --- */
+$('fQs').innerHTML=[0,1,2,3].map(i=>`<div class="qrow" style="margin-bottom:10px"><span class="hex">${i+1}</span><div><label for="fP${i}">Pregunta ${i+1}</label><input id="fP${i}" required></div><div><label for="fR${i}">Respuesta</label><input id="fR${i}" required></div></div>`).join('');
+function renderList(){
+  const c=$('eFilt').value, list=fichas.filter(f=>!c||f.curso===c).sort((a,b)=>(a.curso+a.tema+a.vinculo).localeCompare(b.curso+b.tema+b.vinculo,'es'));
+  $('eList').innerHTML = !loaded ? '<p class="note">Cargando fichas…</p>' : list.length ? list.map(f=>`<div class="row${editing===f.id?' on':''}"><div><strong>${esc(f.vinculo)}${f.ejemplo?'<span class="tag">ejemplo</span>':''}</strong><span>${esc(CUR[f.curso])} · ${esc(f.tema)} · ${esc(NIV[f.nivel]||'')}</span></div><button type="button" data-ed="${esc(f.id)}">Editar</button></div>`).join('') : '<p class="note">Todavía no hay fichas. Crea la primera con el formulario.</p>';
+  $('temasList').innerHTML=temas($('fCurso').value).map(t=>`<option value="${esc(t)}">`).join('');
+}
+$('eFilt').onchange=renderList;
+$('fCurso').onchange=renderList;
+$('eList').addEventListener('click', e=>{ const id=e.target.dataset?.ed; if(id) load(fichas.find(f=>f.id===id)); });
+function load(f){
+  editing=f?f.id:null; delArm=false;
+  $('eTitle').textContent=f?'Editar ficha':'Nueva ficha';
+  $('fCurso').value=f?.curso||$('eFilt').value||'1'; $('fTema').value=f?.tema||''; $('fNivel').value=f?.nivel||'facil';
+  for(let i=0;i<4;i++){ $('fP'+i).value=f?.q?.[i]?.p||''; $('fR'+i).value=f?.q?.[i]?.r||''; }
+  $('fPista').value=f?.pista||''; $('fVinc').value=f?.vinculo||'';
+  $('fDel').hidden=!f; $('fDel').textContent='Borrar'; $('fNote').textContent='';
+  renderList();
+}
+$('eNew').onclick=()=>{ load(null); $('fTema').focus(); };
+$('fCancel').onclick=()=>load(null);
+$('eForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  if(!db){ toast('No se puede guardar: no hay conexión con el almacén de fichas'); return; }
+  const id = editing || ('f'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
+  const old = fichas.find(f=>f.id===id);
+  const doc={id, curso:$('fCurso').value, tema:$('fTema').value.trim(), nivel:$('fNivel').value,
+    q:[0,1,2,3].map(i=>({p:$('fP'+i).value.trim(), r:$('fR'+i).value.trim()})),
+    pista:$('fPista').value.trim(), vinculo:$('fVinc').value.trim(), ejemplo:false, creada:old?.creada||Date.now()};
+  $('fSave').disabled=true;
+  try{ await db.doc('fichas/'+id).set(doc); editing=id; $('fNote').textContent='Ficha guardada.'; $('eTitle').textContent='Editar ficha'; $('fDel').hidden=false; }
+  catch(err){ $('fNote').textContent='No se pudo guardar la ficha. Inténtalo de nuevo.'; }
+  $('fSave').disabled=false;
+});
+$('fDel').onclick=async()=>{
+  if(!editing||!db) return;
+  if(!delArm){ delArm=true; $('fDel').textContent='¿Seguro? Pulsa otra vez'; return; }
+  try{ await db.doc('fichas/'+editing).delete(); load(null); toast('Ficha borrada'); }
+  catch(err){ $('fNote').textContent='No se pudo borrar la ficha.'; }
+};
+
+/* --- exportar e importar --- */
+let pend=null;
+const today=()=>{ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+$('eExp').onclick=async()=>{
+  const data=JSON.stringify({app:'LOGOS', version:1, exportada:today(), fichas}, null, 2);
+  let dl=null; try{ dl=await window.claude?.use?.('downloads'); }catch(err){}
+  if(dl){
+    try{ await dl.save({filename:`logos-fichas-${today()}.json`, data}); $('eIoNote').textContent=`Exportadas ${fichas.length} fichas.`; return; }
+    catch(err){ $('eIoNote').textContent='No se descargó el archivo.'; return; }
+  }
+  try{ await navigator.clipboard.writeText(data); $('eIoNote').textContent='No se puede descargar aquí: he copiado las fichas al portapapeles. Pégalas en un archivo .json.'; }
+  catch(err){ $('eIoNote').textContent='No se pudo exportar desde esta vista.'; }
+};
+$('eImpB').onclick=()=>$('eImp').click();
+const valid=f=>f&&typeof f==='object'&&(f.curso==='1'||f.curso==='2')&&f.tema&&Array.isArray(f.q)&&f.q.length===4&&f.q.every(q=>q&&q.p&&q.r)&&f.vinculo;
+$('eImp').onchange=async e=>{
+  const file=e.target.files[0]; e.target.value=''; if(!file) return;
+  try{
+    const j=JSON.parse(await file.text()), list=Array.isArray(j)?j:j.fichas;
+    const ok=(list||[]).filter(valid);
+    if(!ok.length){ $('eIoNote').textContent='El archivo no contiene fichas válidas.'; return; }
+    const ids=new Set(fichas.map(f=>f.id)), rep=ok.filter(f=>f.id&&ids.has(String(f.id))).length;
+    pend=ok;
+    $('impTxt').textContent=`El archivo tiene ${ok.length} fichas. ${rep?rep+' sustituirán a fichas que ya tienes y '+(ok.length-rep)+' son nuevas.':'Todas son nuevas.'}`+((list.length-ok.length)?` Se ignorarán ${list.length-ok.length} incompletas.`:'');
+    $('impBox').hidden=false; $('eIoNote').textContent='';
+  }catch(err){ $('eIoNote').textContent='No se pudo leer el archivo. Debe ser un .json exportado desde LOGOS.'; }
+};
+$('impNo').onclick=()=>{ pend=null; $('impBox').hidden=true; };
+$('impOk').onclick=async()=>{
+  if(!pend||!db) return;
+  $('impOk').disabled=true; let n=0;
+  for(const f of pend){
+    const id=String(f.id||('f'+Date.now().toString(36)+Math.random().toString(36).slice(2,6))).replace(/[^\w-]/g,'_');
+    const doc={id, curso:f.curso, tema:String(f.tema), nivel:NIV[f.nivel]?f.nivel:'medio', q:f.q.map(q=>({p:String(q.p),r:String(q.r)})), pista:String(f.pista||''), vinculo:String(f.vinculo), ejemplo:!!f.ejemplo, creada:f.creada||Date.now()};
+    try{ await db.doc('fichas/'+id).set(doc); n++; }catch(err){}
+  }
+  $('impOk').disabled=false; $('impBox').hidden=true; pend=null;
+  $('eIoNote').textContent=`Importadas ${n} fichas.`;
+};
+
+/* --- estado entre versiones --- */
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({S}));
+const boot=d=>{ if(d?.S?.view){ S=d.S; } show(S.view==='game'?'start':S.view); if(d?.S?.view==='game'){ show('game'); renderGame(); if(cur()&&!S.sol) startTimer(S.hint?30:60); } };
+
+/* --- fichas desde fichas.json (versión web, sin inicio de sesión) --- */
+fillTemas();
+fetch('fichas.json',{cache:'no-store'}).then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(j=>{
+  fichas=(Array.isArray(j)?j:j.fichas||[]).filter(f=>f&&f.vinculo&&Array.isArray(f.q)).map(f=>({...f,id:String(f.id)}));
+  loaded=true; fillTemas();
+}).catch(()=>{ loaded=true; $('sCount').textContent='No se han podido cargar las fichas.'; $('sGo').disabled=true; });
+hot?.ready ? hot.ready(boot) : boot(hot?.data);
+}
+</script>
+</body>
+</html>
