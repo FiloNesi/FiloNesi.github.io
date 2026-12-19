@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>Ergo en clase · juego, luego existo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="title-plate">
+      <span class="title">Ergo</span>
+      <span class="subtitle">juego, luego existo · clase de lógica</span>
+    </div>
+    <div class="round-plate" id="roundPlate">Ronda 1</div>
+    <nav class="top-actions">
+      <button class="btn" id="btnUndo" title="Deshacer la última acción">↶ Deshacer</button>
+      <button class="btn" id="btnRules">📜 Reglas</button>
+      <button class="btn" id="btnFull" title="Pantalla completa">⛶</button>
+      <button class="btn" id="btnNew">Nueva partida</button>
+      <button class="btn btn-accent" id="btnFinish">Finalizar partida</button>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <!-- Panel izquierdo: turnos -->
+    <aside class="panel left-panel">
+      <h2 class="panel-title">Turnos</h2>
+      <div class="wheel" id="wheel"></div>
+      <div class="turn-box" id="turnBox"></div>
+      <div class="turn-actions">
+        <button class="btn btn-wide" id="btnEndTurn">Terminar turno ⟶</button>
+        <button class="btn btn-wide btn-soft" id="btnDeckOut">Se acabó el mazo: cerrar ronda</button>
+      </div>
+      <h3 class="panel-subtitle">Lo último que ha pasado</h3>
+      <ol class="log" id="log"></ol>
+    </aside>
+
+    <!-- Centro: la demostración -->
+    <section class="board-wrap">
+      <div class="hint-bar" id="hintBar">
+        <span id="hintText"></span>
+        <button class="btn btn-small" id="btnCancel" hidden>Cancelar</button>
+      </div>
+      <div class="board" id="board"></div>
+    </section>
+
+    <!-- Panel derecho: montones y puntos -->
+    <aside class="panel right-panel">
+      <h2 class="panel-title">Cartas en juego <span class="total-left" id="totalLeft"></span></h2>
+      <div class="piles" id="piles"></div>
+      <h2 class="panel-title">Puntos</h2>
+      <div class="scores" id="scores"></div>
+    </aside>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+  </div>
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
