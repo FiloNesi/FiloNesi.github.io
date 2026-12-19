@@ -52,6 +52,15 @@ main{padding:clamp(16px,3vw,36px) max(3vw,16px)}
 .form{display:grid;gap:16px;background:rgba(21,18,43,.55);border:1px solid rgba(216,180,106,.4);border-radius:16px;padding:22px}
 .count{font-family:Cinzel,serif;color:var(--gold2);font-size:18px}
 
+.temas{border:0;padding:0;margin:0}
+.temas legend{color:var(--muted);font-size:15px;margin-bottom:6px;padding:0}
+#sTema{display:grid;gap:6px}
+.tchk{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 12px;border-radius:8px;border:1.5px solid #5d568a;background:#17142f;color:var(--ink);cursor:pointer;margin:0;font-size:16px}
+.tchk input{width:20px;height:20px;min-height:0;accent-color:var(--gold);flex:none}
+.tchk span{flex:1}.tchk small{color:var(--muted)}
+.tchk:has(input:checked){border-color:var(--gold);background:rgba(216,180,106,.14)}
+.temas .ghost{min-height:36px;padding:4px 0;justify-self:start}
+
 /* juego */
 .game{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(16px,3vw,40px);align-items:start}
 .meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:16px;margin-bottom:18px}
@@ -150,7 +159,7 @@ ol.qs .hex{font-size:clamp(16px,1.6vw,22px);margin-top:.1em}
       <form class="form" id="startForm">
         <div><label for="sCurso">Curso</label>
           <select id="sCurso"><option value="1">1º Bachillerato · Filosofía</option><option value="2">2º Bachillerato · Historia de la Filosofía</option></select></div>
-        <div><label for="sTema">Tema</label><select id="sTema"></select></div>
+        <fieldset class="temas"><legend>Temas <span class="note">(ninguno marcado = todos)</span></legend><div id="sTema"></div><button type="button" class="ghost" id="sTodos">Marcar todos</button></fieldset>
         <div><label for="sNivel">Nivel</label>
           <select id="sNivel"><option value="">Mezcla</option><option value="facil">Fácil</option><option value="medio">Medio</option><option value="dificil">Difícil</option></select></div>
         <div class="count" id="sCount">Cargando fichas…</div>
@@ -260,13 +269,12 @@ function toast(t){ const m=$('msg'); m.textContent=t; m.hidden=false; clearTimeo
 
 /* --- datos --- */
 function temas(c){ const s=new Set(BASE[c]||[]); fichas.filter(f=>f.curso===c).forEach(f=>f.tema&&s.add(f.tema)); return [...s]; }
-function pick(sel){ return fichas.filter(f=>f.curso===sel.curso && (!sel.tema||f.tema===sel.tema) && (!sel.nivel||f.nivel===sel.nivel)); }
+function pick(sel){ const ts=[].concat(sel.tema||[]).filter(Boolean); return fichas.filter(f=>f.curso===sel.curso && (!ts.length||ts.includes(f.tema)) && (!sel.nivel||f.nivel===sel.nivel)); }
 
 /* --- inicio --- */
 function fillTemas(){
-  const c=$('sCurso').value, cur=$('sTema').value;
-  $('sTema').innerHTML='<option value="">Todos los temas</option>'+temas(c).map(t=>`<option>${esc(t)}</option>`).join('');
-  if([...$('sTema').options].some(o=>o.value===cur)) $('sTema').value=cur;
+  const c=$('sCurso').value, cur=new Set(curTemas());
+  $('sTema').innerHTML=temas(c).map((t,i)=>{ const n=fichas.filter(f=>f.curso===c&&f.tema===t).length; return `<label class="tchk"><input type="checkbox" id="sT${i}" value="${esc(t)}"${cur.has(t)?' checked':''}><span>${esc(t)}</span><small>${n}</small></label>`; }).join('');
   countStart();
 }
 function countStart(){
@@ -275,8 +283,10 @@ function countStart(){
   $('sCount').textContent = n ? `${n} ficha${n>1?'s':''} disponible${n>1?'s':''}` : 'No hay fichas con esta selección. Créalas en el editor.';
   $('sGo').disabled = !n;
 }
-const curSel = () => ({curso:$('sCurso').value, tema:$('sTema').value, nivel:$('sNivel').value});
-$('sCurso').addEventListener('change', fillTemas);
+const curTemas = () => [...document.querySelectorAll('#sTema input:checked')].map(i=>i.value);
+const curSel = () => ({curso:$('sCurso').value, tema:curTemas(), nivel:$('sNivel').value});
+$('sTodos').onclick=()=>{ const all=[...document.querySelectorAll('#sTema input')], on=all.every(i=>i.checked); all.forEach(i=>i.checked=!on); $('sTodos').textContent=on?'Marcar todos':'Desmarcar todos'; countStart(); };
+$('sCurso').addEventListener('change', ()=>{ document.querySelectorAll('#sTema input').forEach(i=>i.checked=false); fillTemas(); });
 $('sTema').addEventListener('change', countStart);
 $('sNivel').addEventListener('change', countStart);
 $('startForm').addEventListener('submit', e=>{
